@@ -1,2 +1,13 @@
 skills/
 node_modules/
+
+# Vercel
+.vercel/
+
+# Local env (never commit real credentials)
+.env
+.env.local
+.env.*.local
+
+# Local SQLite (legacy from earlier prototyping)
+db/*.db
