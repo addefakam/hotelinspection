@@ -1,0 +1,332 @@
+// ============================================================================
+//  Hotel Star-Rating Inspection System — Prisma Schema
+//  Target: Vercel Postgres (Neon) — PostgreSQL 14+
+//  Version: 2.0
+//
+//  Mirrors download/schema.sql. Use this with `prisma migrate` for the
+//  Next.js + Prisma layer; the raw SQL is provided for manual / DBA setup.
+// ============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")   // needed for Vercel Postgres pooled + direct
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+enum UserRole {
+  admin
+  director
+  senior_inspector
+  inspector
+  viewer
+}
+
+enum HotelStatus {
+  active
+  suspended
+  closed
+  delisted
+}
+
+enum CriteriaSetStatus {
+  draft
+  active
+  retired
+}
+
+enum ItemKind {
+  yes_no
+  na
+}
+
+enum InspectionStatus {
+  draft
+  submitted
+  under_review
+  approved
+  rejected
+  certified
+  revoked
+}
+
+enum ItemResult {
+  yes
+  no
+  na
+}
+
+enum FindingType {
+  strength
+  correction
+}
+
+// ---------------------------------------------------------------------------
+// Users
+// ---------------------------------------------------------------------------
+model User {
+  id            String     @id @default(uuid()) @db.Uuid
+  email         String     @unique
+  fullName      String
+  phone         String?
+  role          UserRole   @default(inspector)
+  region        String?
+  isActive      Boolean    @default(true) @map("is_active")
+  passwordHash  String?    @map("password_hash")
+  lastLoginAt   DateTime?  @map("last_login_at")
+  createdAt     DateTime   @default(now()) @map("created_at")
+  updatedAt     DateTime   @updatedAt @map("updated_at")
+
+  inspections   Inspection[]
+  approvals     Approval[]
+
+  @@map("users")
+}
+
+// ---------------------------------------------------------------------------
+// Hotels
+// ---------------------------------------------------------------------------
+model Hotel {
+  id               String       @id @default(uuid()) @db.Uuid
+  name             String
+  brandName        String?      @map("brand_name")
+  ownerName        String       @map("owner_name")
+  ownerNationality String?      @map("owner_nationality")
+  starApplied      Int          @map("star_applied")
+  licenseNo        String?      @unique @map("license_no")
+  addressLine      String?      @map("address_line")
+  city             String
+  woreda           String?
+  region           String?
+  phone            String?
+  fax              String?
+  email            String?
+  website          String?
+  // PostGIS geography(POINT,4326) — store as raw via Unsupported, or use lat/lng
+  latitude         Float?
+  longitude        Float?
+  yearStarted      Int?         @map("year_started")
+  roomInventory    Json?        @map("room_inventory")
+  staffCount       Json?        @map("staff_count")
+  status           HotelStatus  @default(active)
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+
+  inspections      Inspection[]
+  certificates     Certificate[]
+
+  @@index([region])
+  @@index([city])
+  @@index([status])
+  @@map("hotels")
+}
+
+// ---------------------------------------------------------------------------
+// Criteria sets (versioned)
+// ---------------------------------------------------------------------------
+model CriteriaSet {
+  id            String             @id @default(uuid()) @db.Uuid
+  version       String             @unique
+  effectiveDate DateTime           @map("effective_date")
+  status        CriteriaSetStatus  @default(draft)
+  notes         String?
+  createdAt     DateTime           @default(now()) @map("created_at")
+  updatedAt     DateTime           @updatedAt @map("updated_at")
+
+  sections      Section[]
+  criteria      Criterion[]
+  thresholds    StarThreshold[]
+  inspections   Inspection[]
+
+  @@map("criteria_sets")
+}
+
+model Section {
+  id            String     @id @default(uuid()) @db.Uuid
+  criteriaSetId String     @map("criteria_set_id") @db.Uuid
+  code          String
+  nameOr        String     @map("name_or")
+  nameAm        String?    @map("name_am")
+  nameEn        String?    @map("name_en")
+  displayOrder  Int        @map("display_order")
+
+  criteriaSet   CriteriaSet @relation(fields: [criteriaSetId], references: [id], onDelete: Cascade)
+  criteria      Criterion[]
+
+  @@unique([criteriaSetId, code])
+  @@map("sections")
+}
+
+model Criterion {
+  id                String    @id @default(uuid()) @db.Uuid
+  criteriaSetId     String    @map("criteria_set_id") @db.Uuid
+  sectionId         String    @map("section_id") @db.Uuid
+  globalNo          Int       @map("global_no")
+  itemNoInSection   Int       @map("item_no_in_section")
+  textOr            String    @map("text_or")
+  textAm            String?   @map("text_am")
+  textEn            String?   @map("text_en")
+  mandatory         Boolean   @default(false)
+  weight            Int       @default(1)
+  kind              ItemKind  @default(yes_no)
+
+  criteriaSet       CriteriaSet @relation(fields: [criteriaSetId], references: [id], onDelete: Cascade)
+  section           Section      @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  inspectionItems   InspectionItem[]
+
+  @@unique([criteriaSetId, globalNo])
+  @@index([criteriaSetId])
+  @@index([sectionId])
+  @@map("criteria")
+}
+
+model StarThreshold {
+  id                  String     @id @default(uuid()) @db.Uuid
+  criteriaSetId       String     @map("criteria_set_id") @db.Uuid
+  starLevel           Int        @map("star_level")
+  minScore            Decimal    @map("min_score") @db.Decimal(5,2)
+  requiresAllMandatory Boolean   @default(true) @map("requires_all_mandatory")
+
+  criteriaSet         CriteriaSet @relation(fields: [criteriaSetId], references: [id], onDelete: Cascade)
+
+  @@unique([criteriaSetId, starLevel])
+  @@map("star_thresholds")
+}
+
+// ---------------------------------------------------------------------------
+// Inspections
+// ---------------------------------------------------------------------------
+model Inspection {
+  id              String             @id @default(uuid()) @db.Uuid
+  hotelId         String             @map("hotel_id") @db.Uuid
+  inspectorId     String             @map("inspector_id") @db.Uuid
+  criteriaSetId   String             @map("criteria_set_id") @db.Uuid
+  status          InspectionStatus   @default(draft)
+
+  startedAt       DateTime           @default(now()) @map("started_at")
+  submittedAt     DateTime?          @map("submitted_at")
+  reviewedAt      DateTime?          @map("reviewed_at")
+  certifiedAt     DateTime?          @map("certified_at")
+  revokedAt       DateTime?          @map("revoked_at")
+
+  inspectionDate  DateTime           @map("inspection_date")
+  inspectionTime  String?            @map("inspection_time")
+  latitude        Float?
+  longitude       Float?
+  deviceId        String?            @map("device_id")
+
+  mandatoryPassed Boolean?           @map("mandatory_passed")
+  weightedScore   Decimal?           @map("weighted_score") @db.Decimal(5,2)
+  recommendedStar Int?               @map("recommended_star")
+  finalStar       Int?               @map("final_star")
+
+  hotelSnapshot   Json?              @map("hotel_snapshot")
+
+  createdAt       DateTime           @default(now()) @map("created_at")
+  updatedAt       DateTime           @updatedAt @map("updated_at")
+
+  hotel           Hotel              @relation(fields: [hotelId], references: [id])
+  inspector       User               @relation(fields: [inspectorId], references: [id])
+  criteriaSet     CriteriaSet        @relation(fields: [criteriaSetId], references: [id])
+  items           InspectionItem[]
+  findings        Finding[]
+  approvals       Approval[]
+  certificate     Certificate?
+
+  @@index([hotelId])
+  @@index([status])
+  @@index([inspectionDate(sort: Desc)])
+  @@map("inspections")
+}
+
+model InspectionItem {
+  id            String      @id @default(uuid()) @db.Uuid
+  inspectionId  String      @map("inspection_id") @db.Uuid
+  criterionId   String      @map("criterion_id") @db.Uuid
+  result        ItemResult?
+  note          String?
+  photoUrls     String[]    @map("photo_urls")
+  latitude      Float?
+  longitude     Float?
+  capturedAt    DateTime    @default(now()) @map("captured_at")
+  deviceId      String?     @map("device_id")
+  createdAt     DateTime    @default(now()) @map("created_at")
+
+  inspection    Inspection  @relation(fields: [inspectionId], references: [id], onDelete: Cascade)
+  criterion     Criterion   @relation(fields: [criterionId], references: [id])
+
+  @@unique([inspectionId, criterionId])
+  @@index([inspectionId])
+  @@index([criterionId])
+  @@map("inspection_items")
+}
+
+model Finding {
+  id            String      @id @default(uuid()) @db.Uuid
+  inspectionId  String      @map("inspection_id") @db.Uuid
+  type          FindingType
+  textOr        String?     @map("text_or")
+  textAm        String?     @map("text_am")
+  textEn        String?     @map("text_en")
+  createdAt     DateTime    @default(now()) @map("created_at")
+
+  inspection    Inspection  @relation(fields: [inspectionId], references: [id], onDelete: Cascade)
+
+  @@index([inspectionId])
+  @@map("findings")
+}
+
+model Approval {
+  id            String      @id @default(uuid()) @db.Uuid
+  inspectionId  String      @map("inspection_id") @db.Uuid
+  role          UserRole
+  userId        String      @map("user_id") @db.Uuid
+  decision      String      // 'approve' | 'reject' | 'request_changes'
+  comment       String?
+  signatureHash String      @map("signature_hash")
+  decidedAt     DateTime    @default(now()) @map("decided_at")
+
+  inspection    Inspection  @relation(fields: [inspectionId], references: [id], onDelete: Cascade)
+  user          User        @relation(fields: [userId], references: [id])
+
+  @@unique([inspectionId, role, userId])
+  @@map("approvals")
+}
+
+model Certificate {
+  id            String    @id @default(uuid()) @db.Uuid
+  inspectionId  String    @unique @map("inspection_id") @db.Uuid
+  hotelId       String    @map("hotel_id") @db.Uuid
+  starGranted   Int       @map("star_granted")
+  certificateNo String    @unique @map("certificate_no")
+  issuedAt      DateTime  @default(now()) @map("issued_at")
+  validUntil    DateTime  @map("valid_until")
+  revokedAt     DateTime? @map("revoked_at")
+  revokeReason  String?   @map("revoke_reason")
+
+  inspection    Inspection @relation(fields: [inspectionId], references: [id])
+  hotel         Hotel      @relation(fields: [hotelId], references: [id])
+
+  @@index([hotelId])
+  @@map("certificates")
+}
+
+model AuditLog {
+  id        BigInt   @id @default(autoincrement())
+  entity    String
+  entityId  String?  @map("entity_id") @db.Uuid
+  action    String
+  actorId   String?  @map("actor_id") @db.Uuid
+  diff      Json?
+  at        DateTime @default(now())
+
+  actor     User?    @relation(fields: [actorId], references: [id])
+
+  @@map("audit_log")
+}

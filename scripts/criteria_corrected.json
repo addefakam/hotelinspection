@@ -1,0 +1,3785 @@
+{
+  "version": "2.0",
+  "source": "Tài liệu-0.docx (Ministry of Tourism, Ethiopia — 1 & 2 star hotel inspection form)",
+  "language_primary": "Afaan Oromoo (Latin)",
+  "language_secondary": "English",
+  "fixes_applied": [
+    "Deduplicated items that appeared twice (147-150 under sec 9.3 and sec 10; 186 and 192 with merged text).",
+    "Closed the missing-section-14 gap; section 14 (Fire safety system) inserted with 6 new criteria.",
+    "Fixed stray '13 .' label and duplicated '18. 18.' label.",
+    "Inserted missing item 97 (between 96 and 98).",
+    "Renumbered every item as a continuous global sequence 1..N plus per-section numbering.",
+    "Added English translation of every criterion.",
+    "Added mandatory-flag and weight metadata for scoring."
+  ],
+  "stats": {
+    "sections": 24,
+    "criteria_total": 187,
+    "criteria_mandatory": 54,
+    "criteria_optional": 133,
+    "total_weight": 259
+  },
+  "scoring_rules": {
+    "result_values": [
+      "yes",
+      "no",
+      "na"
+    ],
+    "mandatory_gate": "Any mandatory criterion = 'no' -> hotel is NOT eligible for the applied star rating, regardless of total score.",
+    "weighted_score": "score = sum(weight for items answered 'yes') / sum(weight for items answered 'yes' or 'no') * 100",
+    "star_thresholds": {
+      "1_star": "score >= 60 AND all mandatory items = yes",
+      "2_star": "score >= 75 AND all mandatory items = yes",
+      "rejected": "any mandatory item = no, OR score < 60"
+    }
+  },
+  "sections": [
+    {
+      "code": "1.1",
+      "name_or": "Ala hoteelichaa",
+      "name_am": "የሆቴሉ ውጪ ገጽታ",
+      "name_en": "Hotel exterior",
+      "criteria": [
+        [
+          "Hoteelli kun karaa seensaa keessummoonni salphaatti itti argatan, mallattoo kallattii fi maqaan hoteelichaa ifatti mul'ata.",
+          "The hotel is easily accessible to guests at the entrance, with clear directional signage and the hotel name visibly displayed.",
+          false,
+          1
+        ],
+        [
+          "Qabeenyi, bareedinni fi ilaalchi mooraa hoteelichaa nageenya, mijataa fi tajaajila keessummootaaf akka gaariitti ilaalama.",
+          "The hotel grounds, landscaping and upkeep are well maintained for guest safety, comfort and service.",
+          false,
+          1
+        ],
+        [
+          "Hoteelli kun seensaa fi ba'iinsa guddaa keessummoota qofaaf, seensaa fi ba'iinsa addaa hojjettootaa fi dhiyeessii qaba.",
+          "The hotel has a main guest entrance/exit and separate entrances for staff and deliveries.",
+          true,
+          2
+        ],
+        [
+          "Gamoon kun itti fayyadama hoteelaaf kan qophaa'edha.",
+          "The building is dedicated to hotel use.",
+          false,
+          2
+        ],
+        [
+          "Haala gahaa ta'een kan ijaarame, kunuunfamee fi dallaa kan qabuu fi bakka konkolaataa dhaabuu gahaa ta'een nageenya sa'aatii 24f akka bal'inaafi sadarkaa tajaajila hoteeliitti.",
+          "Adequately constructed and maintained, with a perimeter wall and sufficient parking, with 24-hour security proportional to the hotel's size and service level.",
+          true,
+          2
+        ],
+        [
+          "Bakki seensaa fi ba'uu keessummoota seenanii fi ba'aniif mijataa fi warra fedhii addaa qabaniif mijataa dha.",
+          "The entrance/exit is suitable for arriving and departing guests, including those with special needs.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "1.2",
+      "name_or": "Bifa gamoo sanaa",
+      "name_am": "የሕንጻው አውድ ስፋት",
+      "name_en": "Building form",
+      "criteria": [
+        [
+          "Ijaarsi gamoo akkaataa dambii gamootiin ta'uu isaa qaama dhimmi ilaallatu irraa ragaa.",
+          "Proof from the relevant authority that the building construction complies with building codes.",
+          true,
+          2
+        ],
+        [
+          "Dizaayiniin, bocni fi ijaarsi gamoo, ilaalchi, halluun isaa fudhatama qaba.",
+          "The design, layout, construction, appearance and colour of the building are acceptable.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "1.3",
+      "name_or": "Kutaawwan faayidaa waliigalaa / Iddoo Uummataa",
+      "name_am": "የጋራ አገልግሎት ክፍሎች / የህዝብ ቦታ",
+      "name_en": "Public & service areas",
+      "criteria": [
+        [
+          "Keessi, qophiin fi qulqullinni meeshaalee faayaafi faayidaa qaban sadarkaa gaarii irra jira.",
+          "The condition, supply and cleanliness of sanitary and utility fixtures are at a good standard.",
+          false,
+          1
+        ],
+        [
+          "Lafti, foddaan, dallaan, foddaan, balbalaa fi foddaan qulqullina gaarii qaba.",
+          "Floors, windows, walls, doors and ceilings are in good, clean condition.",
+          false,
+          1
+        ],
+        [
+          "Yoo gamoon sun darbii sadii ol (G+3) ta'e, liftii tokko kan yoo xiqqaate namoota 6 qabachuu danda'u qaba.",
+          "If the building is more than three storeys (G+3), it has at least one lift capable of carrying at least 6 people.",
+          true,
+          3
+        ],
+        [
+          "Koridoorichi sagalee alaa gara keessaa akkasumas keessaa gara alaatti akka hin jeeqneef ijaaramuu isaa.",
+          "Corridors are constructed so that outside noise does not enter in and inside noise does not escape out.",
+          false,
+          1
+        ],
+        [
+          "Gullalleen gara kutaa ciisichaa geessu haala gaarii irra hin jiru.",
+          "Staircases leading to guest rooms are in good, safe condition.",
+          false,
+          1
+        ],
+        [
+          "Bakki itti bahu fi naannoon sun nageenya keessummootaaf jecha nageenya kan qabuu fi sirnaan kan kunuunfame dha.",
+          "The parking area and its surroundings are secure for guests and regularly maintained.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "2",
+      "name_or": "Loobii",
+      "name_am": "ሎቢ",
+      "name_en": "Lobby",
+      "criteria": [
+        [
+          "Mana keessummootaa haala ammayyaatiin qindaa'e qaba.",
+          "The guest waiting area is arranged in a modern style.",
+          false,
+          1
+        ],
+        [
+          "Teessoo mijataa; Minjaala fi televijiinii qaba.",
+          "Suitable seating; has a desk and a television.",
+          false,
+          1
+        ],
+        [
+          "Bakka simannaa sanatti mana dhugaatii loobii (lobby bar) jira.",
+          "A lobby bar is available at the reception area.",
+          false,
+          1
+        ],
+        [
+          "Giddugala daldalaa tajaajila interneetii fi barreeffamaa kennu qaba.",
+          "A business centre offering internet and printing services is available.",
+          false,
+          1
+        ],
+        [
+          "Lafti, dallaan fi foddaan nageenya, mijataa fi tajaajila keessummootaaf haala gaarii hin qaban, kutaan sun ifa gahaa fi qilleensa uumamaa qaba.",
+          "Floors, walls and windows are clean, comfortable and well serviced; the area has adequate lighting and natural ventilation.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "3",
+      "name_or": "Waajjira fuulduraa ykn simannaa",
+      "name_am": "የቀዳሚ ወይም መቀበያ ቢሮ",
+      "name_en": "Front office / reception",
+      "criteria": [
+        [
+          "Sirna reservation, reception, herregaa fi bulchiinsa odeeffannoo kompiitaraan deeggaramu, kutaa simannaa seeraa fi dambiiwwan mala bulchiinsa iddoo kutaa ciisichaa fi (Reservation) kaffaltii iftoominaa fi hojimaata seeraa hordofuun agarsiisan qabu.",
+          "A computerised reservation, reception, billing and information-management system, with the reception area complying with laws and regulations on accommodation and billing transparency.",
+          true,
+          3
+        ],
+        [
+          "Sirna iftoomina qabu komii fi yaada keessummootaa (Guest Relation service).",
+          "A transparent system for guest complaints and feedback (Guest Relation service).",
+          false,
+          1
+        ],
+        [
+          "Qabeenya imaanaa keessummootaa fi saanduqa maallaqaa nagahee waliin.",
+          "Secure storage for guest valuables and a safe for money.",
+          true,
+          2
+        ],
+        [
+          "Kutaan simannaa sa'aatii 24 banaadha.",
+          "The reception desk is open 24 hours.",
+          true,
+          3
+        ],
+        [
+          "Hojjettoota dandeettii fi hojimaata keessummeessitootaa sirrii ta'e hordofuun dandeettii tajaajila kennuu qaban, gad of qabuu, ilaalchaa fi gahumsa sirrii ta'e hordofuun.",
+          "Staff providing direct guest service follow proper conduct, courtesy and effective service standards.",
+          false,
+          1
+        ],
+        [
+          "Meeshaa gargaarsa jalqabaa guutuu ta'e.",
+          "A complete first-aid kit is available.",
+          true,
+          2
+        ],
+        [
+          "Qulqullinni tajaajila bakka simannaa gaarii ta'ee fudhatama.",
+          "Cleanliness of reception-area service is good and acceptable.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "4.1",
+      "name_or": "Kutaa siree keessummootaa",
+      "name_am": "የእንግዲ ክፍል መኝታ",
+      "name_en": "Guest bedrooms",
+      "criteria": [
+        [
+          "Sireen mijataa fi firaasha sadarkaa isaa eeggate kan barcuma mijaawaa qabu qaba.",
+          "Beds are suitable with mattresses of the appropriate standard and comfortable bedding.",
+          false,
+          2
+        ],
+        [
+          "Sheet guyyaa guyyaan ni jijjiirama.",
+          "Bed sheets are changed daily.",
+          false,
+          1
+        ],
+        [
+          "Kutaawwan keessatti ibsaan gahaan haguugamee jira.",
+          "Rooms are adequately described/labelled.",
+          false,
+          1
+        ],
+        [
+          "Tokkoon tokkoon siree ibsaa siree lamaa fi minjaala siree cinaa qaba.",
+          "Each bed has two pillows and a bedside table.",
+          false,
+          1
+        ],
+        [
+          "Balbalaa fi siree cinaatti ibsaan ibsaa jira.",
+          "Labels are placed on the door and beside the bed.",
+          false,
+          1
+        ],
+        [
+          "Socket elektirikii gahaadha.",
+          "Electrical sockets are adequate.",
+          false,
+          1
+        ],
+        [
+          "Siree cinatti miila miila.",
+          "A footrest is provided beside the bed.",
+          false,
+          1
+        ],
+        [
+          "Golee fi kaarpeeti kutaa sanaaf mijatu.",
+          "Curtains and carpet suited to the room.",
+          false,
+          1
+        ],
+        [
+          "Balballi kutaalee sanaa keessaa hanga alaatti boolla ilaalchaa kan qabu yoo ta'u, lakkoofsi kutaa balbala alaa irratti ifatti mul'ata.",
+          "Room doors have a viewer, and the room number is clearly visible on the outside of the door.",
+          false,
+          1
+        ],
+        [
+          "Kutaan ciisichaa tokkoon tokkoon isaa foddaa banaa qaba.",
+          "Each guest room has an openable window.",
+          false,
+          1
+        ],
+        [
+          "Bakki kutaan balbala kutaa sanaa keessa jiru ibiddi ni miliqa. Karoora seensaa fi ba'iinsa hoteelichaa agarsiisu, akka barbaachisummaa isaatti Afaan Ingiliffaa, Amaaraa fi afaanota naannootiin barreeffame, waa'ee tartiiba keessummoonni yeroo balaan tasaa hordofuu qaban.",
+          "The area around the room door is fire-safe. An evacuation plan for entering and leaving the hotel, written in English, Amharic and the regional language as appropriate, showing the order guests must follow in an emergency.",
+          true,
+          2
+        ],
+        [
+          "Odeeffannoo ibsa kutaalee tajaajila hoteelichaa, gatii tajaajilaa, tarree nyaataa fi dhugaatii (menu) of keessaa qabu akka barbaachisummaa isaatti afaanota naannootiin Afaan Ingiliffaa fi Amaaraatiin barreeffame.",
+          "An information folder describing hotel services, service prices, and food & drink menus, written in English and Amharic and the regional language as appropriate.",
+          false,
+          1
+        ],
+        [
+          "Teessoo fi minjaala qulqullina gaarii qabu akka gosa kutaa fi baay'ina sireetti gahaa ta'e; kan qabu.",
+          "Furniture and desks of good cleanliness, adequate for the room type and number of beds.",
+          false,
+          1
+        ],
+        [
+          "Minjaala uffannaa ykn uffannaa daawwitii qabu.",
+          "A wardrobe or dressing mirror is provided.",
+          false,
+          1
+        ],
+        [
+          "Deeskii fi minjaala bunaa, bakka mi'a itti kuusan.",
+          "A coffee desk and table, and a place to store items.",
+          false,
+          1
+        ],
+        [
+          "Mini bar kan qabu yoo ta'u, bishaan dhugaatii qaruuraa lama kan koochoo qabu dhiyeessa.",
+          "If a minibar is provided, it offers at least two chilled bottled drinks.",
+          false,
+          1
+        ],
+        [
+          "Kaabatii keessatti ijaarame kan fannifamu, baafata fi sheelfota qabu.",
+          "A wardrobe built into the room, with drawers and shelves.",
+          false,
+          1
+        ],
+        [
+          "Baaskitii miiccaa/baaskii balfaa.",
+          "A laundry basket and waste bin.",
+          false,
+          1
+        ],
+        [
+          "Keessummoonni boqochuu yoo barbaadan mallattoon (Kutaa hin jeeqinaa/hin tolchine) ni jira.",
+          "A 'Do not disturb' sign is available for guests who wish to rest.",
+          false,
+          1
+        ],
+        [
+          "Kutaa ciisichaa fi kutaa jireenyaa keessa bilbilli jira.",
+          "A telephone is available in the bedroom and living area.",
+          false,
+          1
+        ],
+        [
+          "Keessummaan kun kutaa keessatti tajaajila nyaataa fi dhugaatii sa'aatii 24 argachuu danda'a.",
+          "The guest can obtain food and drink service in the room 24 hours a day.",
+          false,
+          1
+        ],
+        [
+          "TV iskiriinii diriiraa kutaa hunda keessatti chaanaalii adda addaa qabu.",
+          "A flat-screen TV with multiple channels in every room.",
+          false,
+          1
+        ],
+        [
+          "Kutaan kun sagaleen akka hin baane ykn kutaa keessa akka hin seenne kan qophaa'edha.",
+          "The room is soundproofed so that noise does not leave or enter.",
+          false,
+          1
+        ],
+        [
+          "Tajaajilli interneetii Wifi ni argama.",
+          "Wi-Fi internet service is available.",
+          false,
+          1
+        ],
+        [
+          "Toora hoomaa awwaannisaa bakka barbaachisaa ta'etti sirnaan fannifame.",
+          "Hangers are properly provided where needed.",
+          false,
+          1
+        ],
+        [
+          "Kutaan ciisichaa keessummootaa bareedaadha, foddaa, foddaa fi balbala isaa qaba; Qulqullinni meeshaalee fi qophiin kutaa sanaa nageenyaafi mijataa keessummootaaf sadarkaa gaarii irra jira.",
+          "Guest rooms are clean, with curtains, windows and doors; the cleanliness of fixtures and supplies is at a good, safe and appropriate standard for guests.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "4.2",
+      "name_or": "Kutaa dhiqannaa",
+      "name_am": "የመታጠቢያ ክፍል",
+      "name_en": "Guest bathrooms",
+      "criteria": [
+        [
+          "Dallaa mana fincaanii, foddaa fi lafti guyyaa guyyaan ni qulqullaa'a.",
+          "Bathroom walls, windows and floor are cleaned daily.",
+          false,
+          1
+        ],
+        [
+          "Meeshaalee qulqullinaa qulqullina gaarii qaban kanneen akka saamunaa gahaa, waraqaa mana fincaanii, rifeesa goggogsuu, daawwitii.",
+          "Adequate cleaning supplies such as soap, toilet paper, hair-dryer and towels.",
+          false,
+          1
+        ],
+        [
+          "Kutaawwan ciisichaa hundi mana fincaanii fi mana fincaanii mataa isaanii qabu.",
+          "All guest rooms have their own private bathroom.",
+          true,
+          2
+        ],
+        [
+          "Harkaa fi fuula dhiqachuu fi teessoo mana fincaanii.",
+          "Hand- and face-washing basin and a bathroom mirror.",
+          false,
+          1
+        ],
+        [
+          "Yeroo kamiyyuu tajaajila bishaan ho'aa fi qabbanaawaa qaba, akkasumas shawaariin qaba.",
+          "Hot and cold water is always available, and a shower is provided.",
+          true,
+          2
+        ],
+        [
+          "Golee ykn balbala cufamuu fi banamuu danda'u qabaachuu.",
+          "A lockable curtain or door is provided.",
+          false,
+          1
+        ],
+        [
+          "Rugs fi tubs mana fincaanii kan hin siqnedha.",
+          "Bathroom rugs and tubs are non-slip.",
+          true,
+          2
+        ],
+        [
+          "Lafti fi dallaan isaa seraamikiidhaan kan haguugamedha.",
+          "Floor and walls are tiled with ceramic.",
+          false,
+          1
+        ],
+        [
+          "Balballi qulfii qabuu fi kutaa ciisichaa fi mana fincaanii adda baasu jira.",
+          "A lockable door separating the bedroom and bathroom is provided.",
+          false,
+          1
+        ],
+        [
+          "Lafti mana fincaanii fi lafti kutaa ciisichaa tokko.",
+          "The bathroom floor and the bedroom floor are level (no step).",
+          false,
+          1
+        ],
+        [
+          "Daawwitii mudhii olitti mul'atu waliin.",
+          "A towel rail/hook is mounted at an appropriate height.",
+          false,
+          1
+        ],
+        [
+          "Kutaawwan qulqulluu fi haala gaariin kan kunuunfamaniidha.",
+          "Bathrooms are clean and well maintained.",
+          false,
+          1
+        ],
+        [
+          "Bakka haalluu itti kaa'an ykn sheelfii.",
+          "A shelf or place to put clothes.",
+          false,
+          1
+        ],
+        [
+          "Meeshaa uffata itti fannifamu ykn fannifamu.",
+          "A drying rack or drying facility for clothes.",
+          false,
+          1
+        ],
+        [
+          "Balfaa waliin.",
+          "A waste bin with a lid.",
+          false,
+          1
+        ],
+        [
+          "Ifa fi socket gahaan jira.",
+          "Adequate lighting and sockets.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "5",
+      "name_or": "Mana nyaataa",
+      "name_am": "ምግብ ቤት",
+      "name_en": "Restaurant",
+      "criteria": [
+        [
+          "Mana nyaataa ciree, laaqanaa fi irbaata dhiyeessuu danda'u qaba.",
+          "The restaurant offers crockery, cutlery and linen.",
+          false,
+          1
+        ],
+        [
+          "Manni nyaataa sanatti dhihoo kan jiru, bakki dhiqannaa fi mana fincaanii dandeettii mana nyaataa sanaa wajjin walmadaalu jira.",
+          "A nearby hand-wash area and toilets whose capacity matches the restaurant's seating capacity.",
+          true,
+          2
+        ],
+        [
+          "Nyaataa fi dhugaatii biyya keessaa fi idil-addunyaa filannoo bal'aa dhiyeessuu kan danda'u.",
+          "Able to offer a wide choice of local and international food and drink.",
+          false,
+          1
+        ],
+        [
+          "Menu guyyaa guyyaa qaba.",
+          "A daily menu is available.",
+          false,
+          1
+        ],
+        [
+          "Teessoo fi minjaala qulqullina gaarii qabuu fi mijataa fi jabaa ta'een, guddinni fi bakki teessoo fi minjaalotaa bal'ina mana nyaataa wajjin walmadaala.",
+          "Good-quality, sturdy and suitable furniture and tables, with the size and layout matching the restaurant's area.",
+          false,
+          1
+        ],
+        [
+          "Buufata tajaajilaa gahumsa kenniinsa tajaajilaa gargaaru qaba.",
+          "A service station that supports service delivery.",
+          false,
+          1
+        ],
+        [
+          "Nyaata qulqullina gaarii qabu kan hin cufamne. Meeshaalee dhugaatii fi tajaajilaa wajjin.",
+          "Quality food that does not run out, with drinks and service equipment.",
+          false,
+          1
+        ],
+        [
+          "Lafti, dallaan, foddaan, balballi, foddaa fi keessa mana nyaataa nageenya, tajaajilaa fi mijataa keessummootaaf qulqullina gaarii qaba.",
+          "Floors, walls, windows, doors and ceiling of the restaurant are clean, safe, well-serviced and comfortable for guests.",
+          false,
+          1
+        ],
+        [
+          "Keessummoota fedhii addaa qabaniif kan mijatu.",
+          "Suitable for guests with special dietary needs.",
+          false,
+          1
+        ],
+        [
+          "Qulqullinni huccuu minjaalaa fi meeshaaleen biroo sadarkaa gaarii irra jira.",
+          "Cleanliness of table linen and other equipment is at a good standard.",
+          false,
+          1
+        ],
+        [
+          "Hojjettoota gahumsa ogummaa qaban, gahumsa qabaniifi amala gaarii qaban sirna dhiheessi nyaataa fi dhugaatii sirrii ta'e hordofuun keessummeessuu danda'an.",
+          "Trained, competent and well-conducted staff able to serve food and drink following proper service standards.",
+          false,
+          1
+        ],
+        [
+          "Meeshaalee qulqullina olaanaa qaban kanneen akka bakka dhugaatii fi firijii, maashinii bunaa, kaawuntarii mana dhugaatii, sinqii, fi bakka keessummeessitootaa kan qabudha.",
+          "High-cleanliness equipment such as drinks and fridge area, coffee machine, drinks counter, sink and serving area.",
+          false,
+          1
+        ],
+        [
+          "Dhiyeessii nyaataa fi dhugaatii mana nyaataa kanaa fi keessummeessitoonni qulqullina gaarii qabu.",
+          "The restaurant's food and drink servers have good cleanliness.",
+          false,
+          1
+        ],
+        [
+          "Qilleensa qulqulluu uumamaa seenuu kan danda'u.",
+          "Natural clean air can enter.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "6",
+      "name_or": "Bar",
+      "name_am": "ባር",
+      "name_en": "Bar",
+      "criteria": [
+        [
+          "Haala gaariin ijaaramee fi haala gaariin qindaa'ee fi dhugaatii alkoolii fi alkoolii hin qabne qulqullina gaarii qabu.",
+          "Well-built and well-arranged, serving alcoholic and non-alcoholic drinks of good quality.",
+          false,
+          1
+        ],
+        [
+          "Nyaataa fi dhugaatii salphaa biyya keessaa fi biyya alaa ni dhiheessa.",
+          "Serves light local and international food and drinks.",
+          false,
+          1
+        ],
+        [
+          "Menuu tarree dhugaatii agarsiisu qaba.",
+          "A menu showing the drinks list.",
+          false,
+          1
+        ],
+        [
+          "Kan tajaajila barbaadamuuf mijatuu fi sirnaan kunuunfaman.",
+          "Suitable for the required service and regularly maintained.",
+          false,
+          1
+        ],
+        [
+          "Sheelfiin meeshaalee irraa hojjetame jira.",
+          "Shelving made of suitable material is provided.",
+          false,
+          1
+        ],
+        [
+          "Firijii qulqullina olaanaa qabu, maashinii bunaa, kaawuntarii mana dhugaatii, meeshaa mi'a dhiqachuu.",
+          "High-cleanliness fridge, coffee machine, drinks counter and washing equipment.",
+          false,
+          1
+        ],
+        [
+          "Fi mijaa'ina.",
+          "Comfortable and suitable.",
+          false,
+          1
+        ],
+        [
+          "Minjaala mijataa fi qulqullina olaanaa qabu.",
+          "Suitable tables of high cleanliness.",
+          false,
+          1
+        ],
+        [
+          "Lafti, dallaan, foddaan, foddaa fi balballi mana dhugaatii nageenya, mijataa fi tajaajila keessummootaaf haala gaarii irra jira.",
+          "Floors, walls, windows, ceiling and doors of the bar are clean, safe and well-serviced for guests.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "7",
+      "name_or": "Galma dalagaa",
+      "name_am": "ኮንፈረንስ አዳራሽ",
+      "name_en": "Conference hall",
+      "criteria": [
+        [
+          "Galma tajaajila hoteelichaa wajjin wal madaalu fi guddaa ta'ee fi walgahiidhaaf tajaajila kaayyoo hedduu kennuu danda'u.",
+          "A hall proportional to the hotel's services, large, and able to provide multi-purpose service for meetings.",
+          false,
+          2
+        ],
+        [
+          "Lafti fi dallaan isaas injinariingiidhaan kan hojjetamedha.",
+          "Its floor and walls are engineered.",
+          false,
+          1
+        ],
+        [
+          "Teessoowwanii fi minjaala mijataa galmichaan walsimu.",
+          "Its seating and tables are suitable and match the hall.",
+          false,
+          1
+        ],
+        [
+          "Mana fincaanii dhiiraa fi dubartootaa kan baay'ina namoota galmi sun keessummeessuu wajjin walmadaalu.",
+          "Male and female toilets whose capacity matches the number of people the hall can host.",
+          true,
+          2
+        ]
+      ]
+    },
+    {
+      "code": "8",
+      "name_or": "Kushina",
+      "name_am": "ኩሽና",
+      "name_en": "Kitchen & storage",
+      "criteria": [
+        [
+          "Kutaa nyaata itti bilcheessan guddaa qaba.",
+          "A large food-preparation area.",
+          true,
+          2
+        ],
+        [
+          "Qulqullinni kutaa sanaa gaarii dha, iddoo ibiddaa gaazii fi elektirikii, firijii adda addaa gosa nyaataa adda addaatiif, fi firijii ykn sinqii kutaa qorraa keessa deemuu.",
+          "Good cleanliness of the area, with gas and electrical fire points, separate fridges for different food types, and a fridge or cold-room.",
+          true,
+          2
+        ],
+        [
+          "Liftii addaa irratti kan argamu qabu yoo ta'e.",
+          "A dedicated service lift where required.",
+          false,
+          1
+        ],
+        [
+          "Balbala keessoo meeshaalee jallisii itti fudhatan, balfa itti gatuuf, akkasumas hojjettoota seensaa fi ba'an qaba.",
+          "An internal door for receiving goods, for disposing of refuse, and for staff entry and exit.",
+          true,
+          2
+        ],
+        [
+          "Bakka bakka gahaa qabu, guddina tajaajila hoteelichaa, sadarkaa fi baay'ina kutaalee nyaataa irratti hundaa'uun, meeshaalee fi meeshaalee nyaata qopheessuuf itti kuufamuu fi hojjettoonni salphaatti akka socho'an kan taasisu.",
+          "Adequate storage, proportional to the hotel's size and number of food sections, where food-preparation equipment is stored and staff can move easily.",
+          false,
+          1
+        ],
+        [
+          "Firijii, sheelfota fi baafata nyaata itti kuusan adda addaa qaba.",
+          "Separate fridges, shelves and food-storage racks.",
+          false,
+          1
+        ],
+        [
+          "Kutaa miiccaa meeshaalee gahaa qabu.",
+          "A dish-washing area with adequate equipment.",
+          false,
+          1
+        ],
+        [
+          "Kutaan sun qilleensaa fi ifa gahaa akka seenu foddaa qaba.",
+          "The area has windows for adequate ventilation and light.",
+          false,
+          1
+        ],
+        [
+          "Bakka balfi itti gatamu sirnaan haguugame qaba.",
+          "A properly covered refuse-disposal area.",
+          true,
+          2
+        ],
+        [
+          "Qabiyyee tajaajila hoteelichaa, guddinaa fi sadarkaa isaa irratti hundaa'uun dhiyeessii bishaanii, ibsaa fi gaazii amanamaa qaba.",
+          "Reliable water, electricity and gas supply proportional to the hotel's capacity and size.",
+          true,
+          2
+        ],
+        [
+          "Dallaan isaa seraamikii adiin kan haguugame yoo ta'u, lafti kan dhiqamuu fi kan hin siqne yoo ta'u, yeroo hunda qulqulluu ta'ee kan eegamudha.",
+          "Walls covered with white ceramic tile, washable non-slip floor, kept clean at all times.",
+          false,
+          1
+        ],
+        [
+          "Bishaan ho'aa fi qabbanaawaa fi saamunaadhaan harka dhiqachuu.",
+          "Hot and cold water with soap for hand-washing.",
+          true,
+          2
+        ],
+        [
+          "Meeshaalee ibidda dhaamsuu gahaa fi gargaarsa jalqabaa guutuu. Sanduuqa gargaarsa yaalaa qaba.",
+          "Adequate fire-fighting equipment and a complete first-aid kit, including a medical-aid box.",
+          true,
+          2
+        ],
+        [
+          "Qulqullinni nyaataa fi dhiheessichaa akka gaariitti ilaalama.",
+          "Cleanliness of food and its presentation is properly inspected.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "9.1",
+      "name_or": "Mana qulqulleessuu",
+      "name_am": "የጽዳት ክፍል",
+      "name_en": "Cleaning service",
+      "criteria": [
+        [
+          "Qulqullina kutaalee hoteelichaa adda addaa.",
+          "Cleanliness of the various hotel areas.",
+          false,
+          1
+        ],
+        [
+          "Meeshaalee keessummootaa kan badan ykn dagataman kan itti kuusan/bakka kuusaa ni jira.",
+          "A lost-and-found storage for guest items that are missing or forgotten.",
+          false,
+          1
+        ],
+        [
+          "Meeshaa gargaarsa jalqabaa guutuu.",
+          "A complete first-aid kit.",
+          true,
+          2
+        ],
+        [
+          "Meeshaalee ibidda dhaamsuu.",
+          "Fire-fighting equipment.",
+          true,
+          2
+        ],
+        [
+          "Maanu'alii adeemsa mana qulqulleessuu kan adeemsa qulqulleessuu fi qophii hojii mana qulqulleessuu hoteelichaa ibsu.",
+          "A cleaning-procedure manual describing the cleaning process and the hotel's cleaning-work preparation.",
+          false,
+          1
+        ],
+        [
+          "Qulqullina kutaalee keessummootaa, wiirtuuwwan gurgurtaa fi bakka waliinii.",
+          "Cleanliness of guest rooms, sales points and common areas.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "9.2",
+      "name_or": "Miiccaa uffata",
+      "name_am": "የትራስ ማጠቢያ",
+      "name_en": "Laundry",
+      "criteria": [
+        [
+          "Miiccaa of danda'ee kan meeshaalee ammayyaa miiccaa, gogsuu fi sibiilaa qabu.",
+          "An in-house laundry with modern washing, drying and ironing equipment.",
+          false,
+          2
+        ],
+        [
+          "Kutaa Quncee talbaa kan sheelfota gahaa, bakka uffata itti fannifamu, maashinii huccuu hojjechuu qindeessu.",
+          "A linen room with adequate shelves, a place to iron clothes, and an ironing machine.",
+          false,
+          1
+        ],
+        [
+          "Tajaajila qulqullina goggogaa hoteelichi kennu.",
+          "A dry-cleaning service offered by the hotel.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "9.3",
+      "name_or": "Kutaa Suphaa",
+      "name_am": "የጽዳት ክፍል",
+      "name_en": "Cleaning section",
+      "criteria": [
+        [
+          "Maanuwaalii suphaa qabaachuu.",
+          "A cleaning manual is held.",
+          false,
+          1
+        ],
+        [
+          "Sagantaa suphaa meeshaalee kutaalee adda addaa keessatti qabaachuu.",
+          "A cleaning schedule for the equipment in each area.",
+          false,
+          1
+        ],
+        [
+          "Yeroo hunda sakatta'amuu fi suphamuu isaanii.",
+          "They are always inspected and cleaned.",
+          false,
+          1
+        ],
+        [
+          "Namoota hojii kana irratti bobba'aniif uffata nageenyaa qabaachuun nageenya isaanii eeguun barbaachisaa dha.",
+          "It is essential that staff working in this area wear safety clothing to protect their safety.",
+          true,
+          2
+        ]
+      ]
+    },
+    {
+      "code": "10",
+      "name_or": "Kuusaa",
+      "name_am": "መከታ ክፍል",
+      "name_en": "Storage",
+      "criteria": [
+        [
+          "Manni kuusaa sirnaan qindaa'ee jira.",
+          "The storage room is orderly and well arranged.",
+          false,
+          1
+        ],
+        [
+          "Manni kuusaa ifa gahaa seenuu danda'a.",
+          "Adequate light enters the storage room.",
+          false,
+          1
+        ],
+        [
+          "Meeshaa ibidda dhaamsu.",
+          "Fire-fighting equipment.",
+          true,
+          2
+        ],
+        [
+          "Keessi mana kuusaa, lafti, dallaa fi foddaan isaa sirnaan kan ijaarame yoo ta'u; Sirnaan qindaa'ee fi sirna bulchiinsa qabeenyaa sirrii ta'e hordofuu.",
+          "The storage room's interior, floor, walls and windows are properly constructed; orderly and following a proper property-management system.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "11",
+      "name_or": "Kutaa dhiqannaa ummataa",
+      "name_am": "የህዝብ መታጠቢያ ክፍል",
+      "name_en": "Public toilets",
+      "criteria": [
+        [
+          "Kutaa keessummootaa fi naannoo galma kaayyoo hedduu qabu keessatti bishaan ho'aa fi qabbanaawaa adda ta'e dhiiraa fi dubartootaaf gahaa ta'e (mana fincaanii dhiiraa fi dubaraa baay'inaan gahaa ta'e).",
+          "Adequate separate hot and cold water for men and women in guest areas and multi-purpose halls (sufficient male and female toilets).",
+          true,
+          2
+        ],
+        [
+          "Manni fincaanii kun keessummoota fedhii addaa qabaniif mijataa dha.",
+          "The toilets are suitable for guests with special needs.",
+          false,
+          1
+        ],
+        [
+          "Kootii nan fannisa.",
+          "A coat hook is provided.",
+          false,
+          1
+        ],
+        [
+          "Goggogduu harkaa elektirikii, haalluu waraqaa yeroo tokkotti gatamu, waraqaa mana fincaanii haalluu sterilize qabu.",
+          "Electric hand-dryer, single-use paper towels, and sterilised toilet-paper holders.",
+          false,
+          1
+        ],
+        [
+          "Saamunaa dhangala'aa, haalluu, daawwitii fi balfa qaba.",
+          "Liquid soap, towels, mirror and a waste bin.",
+          false,
+          1
+        ],
+        [
+          "Dallaa, sillaasee fi lafti kutaalee, ilaalchi isaanii akka waliigalaatti nageenya, tajaajilaa fi mijataa keessummootaaf sadarkaa gaarii irra jira.",
+          "Walls, ceiling and floors of these areas are overall safe, well-serviced and at a good standard for guests.",
+          false,
+          1
+        ],
+        [
+          "Qilleensa qulqulluu.",
+          "Clean air / ventilation.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "12",
+      "name_or": "Qulqullina",
+      "name_am": "ንፁህነት",
+      "name_en": "Hygiene",
+      "criteria": [
+        [
+          "Hojjettoonni hoteelichaa keessummaa waliin kallattiin qunnamtii qaban ragaa qorannoo fayyaa dhaabbata dhimmi ilaallatu irraa kan qaban yoo ta'u kunis ji'a 6tti haaromfama.",
+          "Staff in direct contact with guests hold a health-research certificate from the relevant authority, renewed every 6 months.",
+          true,
+          3
+        ],
+        [
+          "Tubooleen bishaan ba'u mijatoo ta'an bishaan ba'u sarara guddaa waliin walqunnamsiisu ykn kuufamni bishaanii mijaawaa ta'e isaaf ijaarama.",
+          "Waste-water pipes are suitable and connected to the main sewer line, or a proper septic tank is built.",
+          true,
+          2
+        ],
+        [
+          "Bakka qorichi ilbiisotaa fi farra aramaa yeroo hunda itti biifamu.",
+          "Pest-control (insecticide and rodenticide) bait stations are always placed.",
+          false,
+          1
+        ],
+        [
+          "Sirna kuusaa fi gatuu balfaa sirnaan kunuunfame qaba.",
+          "A properly maintained waste-storage and disposal system.",
+          true,
+          2
+        ],
+        [
+          "Tajaajila qulqullina bishaanii kennuu.",
+          "A water-treatment / clean-water service is provided.",
+          true,
+          2
+        ]
+      ]
+    },
+    {
+      "code": "13",
+      "name_or": "Nageenyaa fi Nageenyaa",
+      "name_am": "ደህንነት",
+      "name_en": "Safety & security",
+      "criteria": [
+        [
+          "Tokkoon tokkoon kutaa tajaajilaa keessatti meeshaalee ibidda dhaamsuu gosa adda addaa gahaa fi sirnaan kunuunfame.",
+          "Adequate and well-maintained fire-fighting equipment of various types in every service area.",
+          true,
+          3
+        ],
+        [
+          "Tokkoon tokkoon kutaa tajaajilaa keessatti bilbilli hatattamaa ni jira.",
+          "An emergency telephone in every service area.",
+          true,
+          2
+        ],
+        [
+          "Gamoon sun dabaree lamaa ol yoo qabaate, sadarkaa hatattamaa ykn miliquu qaba.",
+          "If the building has more than one storey, it has an emergency exit / staircase.",
+          true,
+          3
+        ],
+        [
+          "Tajaajila nageenyaa qindaa'aa sa'aatii 24 kan qabu yoo ta'u, naannoo hoteelichaa hundatti akka seenan kan taasisudha.",
+          "Coordinated 24-hour security service covering the entire hotel premises.",
+          true,
+          3
+        ],
+        [
+          "Meeshaalee mi'a sakatta'uu fi karaa kompiitaraan gargaaraman qaba.",
+          "Computerised item-checking equipment is available.",
+          false,
+          1
+        ],
+        [
+          "Hojjettoonni hoteelichaa itti fayyadama meeshaalee ittisa ibiddaa fi tarkaanfiiwwan gargaarsa jalqabaa yeroo balaa tasaa fudhatamuu qaban irratti leenjii kan fudhatan ta'u ibsameera.",
+          "Hotel staff are trained in the use of fire-extinguishing equipment and first-aid measures to be taken in an emergency.",
+          true,
+          2
+        ],
+        [
+          "Kaameeraa nageenya ammayyaa / Kaameeraa Hordoffii Nageenyaa guutummaatti qindaa'e.",
+          "Modern security cameras / a fully integrated surveillance system.",
+          false,
+          2
+        ],
+        [
+          "Tokkoon tokkoon lafaa reelii hoosii ibiddaa qaba.",
+          "A fire-hose reel on every floor.",
+          true,
+          2
+        ],
+        [
+          "Balbaloonni fi kaarpeetonni kutaa ciisichaa fi wiirtuuwwan tajaajila waliigalaa keessatti argaman yeroo murtaa'eef ibidda kan hin dandeenyedha.",
+          "Doors and carpets in guest rooms and common service areas are fire-resistant for a specified period.",
+          true,
+          2
+        ],
+        [
+          "Kilinika gargaarsa yaalaa waliigalaa guutuu fi ogeessa fayyaa waamicha irratti argamu.",
+          "A complete first-aid clinic and a medical professional on call.",
+          false,
+          2
+        ],
+        [
+          "Keessummoonni hoteelichaa tajaajila dhaabbatichaa fayyadamaa osoo jiranii balaan yoo mudate miidhaa fi ibiddi akka isaan mudatu inshuraansii ni qabaatu.",
+          "Insurance covering guests for injury and fire while using the establishment's services.",
+          true,
+          2
+        ],
+        [
+          "Hojjettoonni nageenyaa amala gaarii qabaniifi sirna nageenyaa sirrii ta'e hordofanii fi gahumsaa fi gahumsa qaban gahaadha.",
+          "Security staff are of good conduct, follow proper security procedures, and are adequately trained and competent.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "14",
+      "name_or": "Sirna ibiddaa fi ittisa ibiddaa",
+      "name_am": "የእሳት ስርዓትና መከላከያ",
+      "name_en": "Fire safety system",
+      "criteria": [
+        [
+          "Sirna osoo ibiddi uumame of isaanii dha'anitti addaan bittinnee dhoobessa ibiddaa (smoke detector) hunda kutaa tajaajilaa fi ciisichaa keessatti qaba.",
+          "An automatic fire-detection system with smoke detectors in all service and guest areas.",
+          true,
+          3
+        ],
+        [
+          "Sirni dhoobessa ibiddaa ka'uu ijaarsa hunda irratti dhukaasa bishaan ykn gaazii sirnaan dabarsu qaba.",
+          "The fire-alarm system triggers a sprinkler or gas-suppression system across the building.",
+          true,
+          3
+        ],
+        [
+          "Tarkaanfii safuu fi ittisaa ibiddaa (Fire Safety Plan) barreeffamee hojjettootaf beeksisaa ta'e qabu.",
+          "A written Fire Safety Plan communicated to all staff.",
+          true,
+          2
+        ],
+        [
+          "Qabiyyee ibidda dhaamsuu (baaldariin, extinguiser) waliigalaa fi lakkoofsa isaa akka barbaachisummaa kutaaatti qindeessitame qaba.",
+          "Fire-fighting equipment (blankets, extinguishers) in number and type appropriate to each area.",
+          true,
+          2
+        ],
+        [
+          "Iddoon walitti qabamus ibiddaa (assembly point) adda baasuu fi mallattoon isaa ifatti agarsiifame qaba.",
+          "A designated fire assembly point, clearly signposted.",
+          true,
+          2
+        ],
+        [
+          "Qophiin fi sagantaan boocha ibiddaa (fire drill) waggaatti guyyoota 2 hojjetamee galmeessifama.",
+          "A fire drill is conducted and documented at least twice a year.",
+          true,
+          2
+        ]
+      ]
+    },
+    {
+      "code": "15",
+      "name_or": "Tajaajila gargaarsaa",
+      "name_am": "ተጨማሪ አገልግሎቶች",
+      "name_en": "Additional services",
+      "criteria": [
+        [
+          "Tokkoon tokkoon hoteelaa yoo humni ibsaa addaan cite humni akka kennu jenereetarii sadarkaa isaa eeggate qaba.",
+          "Each hotel has a standby generator sized to its level if mains power is interrupted.",
+          false,
+          2
+        ],
+        [
+          "Oomishaalee keessummootaa qulqullina olaanaa qaban adda addaa kanneen akka soofaa, DVD, kitaabota, barruulee, gaazexaa, minjaala dachaafamuu danda'u, meeshaalee suphaa, kophee qulqulleessan, karameellaa, chokoleetii, kukii fi crackers dabalatee dhiyeessuu.",
+          "A range of high-quality guest amenities such as soap, DVD, books, magazines, newspapers, extra pillows, cleaning items, shoe-cleaner, sweets, chocolate, cookies and crackers.",
+          false,
+          1
+        ],
+        [
+          "Odeeffannoon turistiidhaaf barbaachisu hundi kitaabota, birooshura fi meeshaalee elektirooniksii odeeffannoo dabarsan biroo akkasumas kutaa ciisichaa keessummootaa, kutaa boqonnaa, kutaa boqonnaa fi bakka simannaa keessatti argamu qaba.",
+          "All tourist-relevant information - books, brochures and electronic information media - is available in guest rooms, rest areas, and the reception.",
+          false,
+          1
+        ],
+        [
+          "Taankii kuusaa bishaanii qulqulluu fi gahaa ta'ee fi yoo hanqinni bishaanii yoo mudate yoo xiqqaate guyyoota shan dhiyeessii kennuu danda'u qaba.",
+          "A clean, adequate water-storage tank that can supply at least five days of water if a shortage occurs.",
+          true,
+          2
+        ],
+        [
+          "Sirna qabeenya keessummootaa bade fi dagatame kuusuu fi qabachuu.",
+          "A system for storing and holding lost or forgotten guest property.",
+          false,
+          1
+        ],
+        [
+          "Yoo xiqqaate wiilcheeriin tokko kan bakka namoonni baay'inaan argamanitti muuziqaa mi'aa mijaawaa ta'eef gaaffii irratti kennamuu danda'u.",
+          "At least one wheelchair available on request for places where many people gather.",
+          false,
+          1
+        ],
+        [
+          "Tajaajila saawunaa, jiminaaziyeemii, danfaa dhiqannaa fi masaajii, dhiiraa fi dubartootaaf adda.",
+          "Sauna, gym, steam-bath and massage services, separate for men and women.",
+          false,
+          1
+        ],
+        [
+          "Siree fi firaasha gahaa qaba.",
+          "Adequate beds and bedding (for extra guests).",
+          false,
+          1
+        ],
+        [
+          "Bakka tamboo xuuxuu fi hin xuuxne murtaa'e ifatti agarsiisuu.",
+          "Designated smoking and non-smoking areas are clearly indicated.",
+          true,
+          2
+        ],
+        [
+          "Bakki tapha ijoollee ni jira.",
+          "A children's play area is available.",
+          false,
+          1
+        ],
+        [
+          "Tajaajila adda addaa kan akka saaloonii miidhaginaa, mana miidhaginaa, mana daraaraa, mana keekii fi daabboo, akkasumas manneen daldalaa adda addaa qaba.",
+          "Various services such as a beauty salon, barber, florist, cake/bakery and various shops.",
+          false,
+          1
+        ],
+        [
+          "Taateewwan addaa guyyaa hoteelicha keessatti gaggeeffaman; Barreeffamoonni odeeffannoo waa'ee tajaajila kutaa gurgurtaa agarsiisan jiru.",
+          "Special events held at the hotel; information materials describing the services of the sales areas are available.",
+          false,
+          1
+        ],
+        [
+          "Tajaajila baankii hoteelichi kennu.",
+          "Banking service offered by the hotel.",
+          false,
+          1
+        ],
+        [
+          "Hoteela buufata xiyyaaraa, buufata xiyyaaraa hoteelaa tajaajila geejibaa bilisaa / kennuu kan danda'u.",
+          "Hotel airport shuttle service, free or paid.",
+          false,
+          1
+        ],
+        [
+          "Taaksii argachuun ykn bilbiluun mijataa dha.",
+          "Obtaining or calling a taxi is convenient.",
+          false,
+          1
+        ]
+      ]
+    },
+    {
+      "code": "16",
+      "name_or": "Dandeettii hojjettootaa",
+      "name_am": "የሰራተኞች ብቃት",
+      "name_en": "Staff competence",
+      "criteria": [
+        [
+          "Hojjettoonni ogummaadhaan leenji'an, hojii sanaaf mijatan, sirna dhiheessi nyaataa fi dhugaatii sirrii ta'e hordofanii fi gahumsa, gad of deebisuu, ilaalchaa fi gahumsa barbaachisu, akkasumas amala gaarii qaban gahaadha.",
+          "Staff are professionally trained, suited to their role, follow proper food and drink service standards, and meet the requirements of competence, self-discipline, courtesy and efficiency, with good conduct.",
+          false,
+          1
+        ],
+        [
+          "Hojjettoota hoteelaa hunda keessaa yoo xiqqaate %90 damee hojii isaanii irratti leenji'aniiru.",
+          "At least 90% of all hotel staff are trained in their field.",
+          true,
+          2
+        ],
+        [
+          "Hogganaa Hoteelaa yoo xiqqaate digrii Manaajimantii Hoteelaa dhaabbata leenjii beekamtii qabu irraa fi muuxannoo hojii waggaa 5 kan qabu.",
+          "The Hotel Manager holds at least a degree in Hotel Management from a recognised training institution and has at least 5 years of experience.",
+          true,
+          3
+        ]
+      ]
+    },
+    {
+      "code": "17",
+      "name_or": "Tajaajila hojjettootaa",
+      "name_am": "የሰራተኞች አገልግሎት",
+      "name_en": "Staff services",
+      "criteria": [
+        [
+          "Hojjettoonni hundi yeroo hunda qophii dhuunfaa isaanii eeguu qabu.",
+          "All staff must maintain personal grooming at all times.",
+          false,
+          1
+        ],
+        [
+          "Hojjettoonni tajaajila hoteelichaa uffata qulqullina qabu ni dhiyeessu.",
+          "Staff serving the hotel wear clean uniforms.",
+          false,
+          1
+        ],
+        [
+          "Hojjettoonni eenyummaa isaanii ibsu garaa isaanii irratti waraqaa eenyummaa / baajii / qabu.",
+          "Staff wear an ID badge / pin showing their identity.",
+          false,
+          1
+        ],
+        [
+          "Hojjettoota hoteelichaa uffata uffatan tokkoon tokkoon isaaniif locker tokko.",
+          "Each uniformed staff member has an individual locker.",
+          false,
+          1
+        ],
+        [
+          "Kutaan jijjiirraa dhiiraa fi dubartootaaf adda ta'e jira.",
+          "Separate male and female changing rooms.",
+          true,
+          2
+        ],
+        [
+          "Hojjettoota dhiiraa fi dubaraaf bishaan ho'aa fi qabbanaawaa addaan baasuu, shawaariin, harka dhiqannaa fi daawwitii mana fincaanii waraqaa mana fincaanii, saamunaa fi haalluu.",
+          "Separate hot and cold water for male and female staff, with shower, hand-wash, toilet paper, soap and towels.",
+          true,
+          2
+        ],
+        [
+          "Sadarkaa tajaajilaa fi baay'ina hojjettootaa irratti hundaa'uun hoteelichi konkolaataa geejjibaa hojjettootaaf ta'u qaba.",
+          "The hotel provides staff transport proportional to the service level and number of staff.",
+          false,
+          1
+        ],
+        [
+          "Manni nyaataa hojjettootaa haala gaariin kunuunfame, ijaaramee fi qindaa'ee fi yeroo tokkotti hojjettoota hojiirra jiran keessaa %50 keessummeessuu danda'u qaba.",
+          "A staff canteen, well-maintained and arranged, able to serve at least 50% of on-duty staff at a time.",
+          true,
+          2
+        ]
+      ]
+    },
+    {
+      "code": "18",
+      "name_or": "Odeeffannoo mirgaa fi dirqama hojjettootaa",
+      "name_am": "የሰራተኞች መብትና ግዴታ መረጃ",
+      "name_en": "Employee rights & information",
+      "criteria": [
+        [
+          "Odeeffannoo (Employee hand book) hojjettoonni hoteelichaa mirgaa fi dirqama isaanii kan beekan, naamusaa fi seera hoggansa ogummaan barbaadu qaba.",
+          "An Employee Handbook informing hotel staff of their rights and duties, the code of conduct and the rules of professional management.",
+          true,
+          2
+        ],
+        [
+          "Sirna HR iftoomina qabu kan qacarrii, misooma, jijjiirraa, leenjii, hojii dhaabuu fi kkf. Maanuwaalii bulchiinsaa qaba.",
+          "A transparent HR system covering discipline, development, transfer, training, termination etc., with an administrative manual.",
+          true,
+          2
+        ]
+      ]
+    },
+    {
+      "code": "19",
+      "name_or": "Sirna to'annoo qulqullinaa tajaajilaa",
+      "name_am": "የአገልግሎት ጥራት ቁጥጥር ስርዓት",
+      "name_en": "Service quality-control system",
+      "criteria": [
+        [
+          "Sirna to'annoo/sakatta'iinsa qulqullinaa sirnaan kan qindaa'e yoo ta'u, galmee fi sagantaan isaa barreeffamee hojjettootaaf beekkamtuu ta'e qaba.",
+          "A formal, integrated quality-assurance / monitoring system, with a written document and schedule communicated to staff.",
+          true,
+          3
+        ],
+        [
+          "Galmee yaada keessummootaa (Guest feedback) kuusuu fi xiyyeeffannoo guddisuuf itti fayyadama.",
+          "A guest-feedback record is collected and used for improvement.",
+          false,
+          1
+        ],
+        [
+          "Morkataa (auditor) keessoo ykn alaa waggaa tokkootti qulqullina hoteelichaa sakatta'a.",
+          "An internal or external auditor reviews hotel quality once a year.",
+          false,
+          1
+        ]
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "global_no": 1,
+      "section_code": "1.1",
+      "section_name_or": "Ala hoteelichaa",
+      "section_name_am": "የሆቴሉ ውጪ ገጽታ",
+      "section_name_en": "Hotel exterior",
+      "item_no_in_section": 1,
+      "text_or": "Hoteelli kun karaa seensaa keessummoonni salphaatti itti argatan, mallattoo kallattii fi maqaan hoteelichaa ifatti mul'ata.",
+      "text_am": "የሆቴሉ ውጪ ገጽታ",
+      "text_en": "The hotel is easily accessible to guests at the entrance, with clear directional signage and the hotel name visibly displayed.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 2,
+      "section_code": "1.1",
+      "section_name_or": "Ala hoteelichaa",
+      "section_name_am": "የሆቴሉ ውጪ ገጽታ",
+      "section_name_en": "Hotel exterior",
+      "item_no_in_section": 2,
+      "text_or": "Qabeenyi, bareedinni fi ilaalchi mooraa hoteelichaa nageenya, mijataa fi tajaajila keessummootaaf akka gaariitti ilaalama.",
+      "text_am": "የሆቴሉ ውጪ ገጽታ",
+      "text_en": "The hotel grounds, landscaping and upkeep are well maintained for guest safety, comfort and service.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 3,
+      "section_code": "1.1",
+      "section_name_or": "Ala hoteelichaa",
+      "section_name_am": "የሆቴሉ ውጪ ገጽታ",
+      "section_name_en": "Hotel exterior",
+      "item_no_in_section": 3,
+      "text_or": "Hoteelli kun seensaa fi ba'iinsa guddaa keessummoota qofaaf, seensaa fi ba'iinsa addaa hojjettootaa fi dhiyeessii qaba.",
+      "text_am": "የሆቴሉ ውጪ ገጽታ",
+      "text_en": "The hotel has a main guest entrance/exit and separate entrances for staff and deliveries.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 4,
+      "section_code": "1.1",
+      "section_name_or": "Ala hoteelichaa",
+      "section_name_am": "የሆቴሉ ውጪ ገጽታ",
+      "section_name_en": "Hotel exterior",
+      "item_no_in_section": 4,
+      "text_or": "Gamoon kun itti fayyadama hoteelaaf kan qophaa'edha.",
+      "text_am": "የሆቴሉ ውጪ ገጽታ",
+      "text_en": "The building is dedicated to hotel use.",
+      "mandatory": false,
+      "weight": 2
+    },
+    {
+      "global_no": 5,
+      "section_code": "1.1",
+      "section_name_or": "Ala hoteelichaa",
+      "section_name_am": "የሆቴሉ ውጪ ገጽታ",
+      "section_name_en": "Hotel exterior",
+      "item_no_in_section": 5,
+      "text_or": "Haala gahaa ta'een kan ijaarame, kunuunfamee fi dallaa kan qabuu fi bakka konkolaataa dhaabuu gahaa ta'een nageenya sa'aatii 24f akka bal'inaafi sadarkaa tajaajila hoteeliitti.",
+      "text_am": "የሆቴሉ ውጪ ገጽታ",
+      "text_en": "Adequately constructed and maintained, with a perimeter wall and sufficient parking, with 24-hour security proportional to the hotel's size and service level.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 6,
+      "section_code": "1.1",
+      "section_name_or": "Ala hoteelichaa",
+      "section_name_am": "የሆቴሉ ውጪ ገጽታ",
+      "section_name_en": "Hotel exterior",
+      "item_no_in_section": 6,
+      "text_or": "Bakki seensaa fi ba'uu keessummoota seenanii fi ba'aniif mijataa fi warra fedhii addaa qabaniif mijataa dha.",
+      "text_am": "የሆቴሉ ውጪ ገጽታ",
+      "text_en": "The entrance/exit is suitable for arriving and departing guests, including those with special needs.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 7,
+      "section_code": "1.2",
+      "section_name_or": "Bifa gamoo sanaa",
+      "section_name_am": "የሕንጻው አውድ ስፋት",
+      "section_name_en": "Building form",
+      "item_no_in_section": 1,
+      "text_or": "Ijaarsi gamoo akkaataa dambii gamootiin ta'uu isaa qaama dhimmi ilaallatu irraa ragaa.",
+      "text_am": "የሕንጻው አውድ ስፋት",
+      "text_en": "Proof from the relevant authority that the building construction complies with building codes.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 8,
+      "section_code": "1.2",
+      "section_name_or": "Bifa gamoo sanaa",
+      "section_name_am": "የሕንጻው አውድ ስፋት",
+      "section_name_en": "Building form",
+      "item_no_in_section": 2,
+      "text_or": "Dizaayiniin, bocni fi ijaarsi gamoo, ilaalchi, halluun isaa fudhatama qaba.",
+      "text_am": "የሕንጻው አውድ ስፋት",
+      "text_en": "The design, layout, construction, appearance and colour of the building are acceptable.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 9,
+      "section_code": "1.3",
+      "section_name_or": "Kutaawwan faayidaa waliigalaa / Iddoo Uummataa",
+      "section_name_am": "የጋራ አገልግሎት ክፍሎች / የህዝብ ቦታ",
+      "section_name_en": "Public & service areas",
+      "item_no_in_section": 1,
+      "text_or": "Keessi, qophiin fi qulqullinni meeshaalee faayaafi faayidaa qaban sadarkaa gaarii irra jira.",
+      "text_am": "የጋራ አገልግሎት ክፍሎች / የህዝብ ቦታ",
+      "text_en": "The condition, supply and cleanliness of sanitary and utility fixtures are at a good standard.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 10,
+      "section_code": "1.3",
+      "section_name_or": "Kutaawwan faayidaa waliigalaa / Iddoo Uummataa",
+      "section_name_am": "የጋራ አገልግሎት ክፍሎች / የህዝብ ቦታ",
+      "section_name_en": "Public & service areas",
+      "item_no_in_section": 2,
+      "text_or": "Lafti, foddaan, dallaan, foddaan, balbalaa fi foddaan qulqullina gaarii qaba.",
+      "text_am": "የጋራ አገልግሎት ክፍሎች / የህዝብ ቦታ",
+      "text_en": "Floors, windows, walls, doors and ceilings are in good, clean condition.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 11,
+      "section_code": "1.3",
+      "section_name_or": "Kutaawwan faayidaa waliigalaa / Iddoo Uummataa",
+      "section_name_am": "የጋራ አገልግሎት ክፍሎች / የህዝብ ቦታ",
+      "section_name_en": "Public & service areas",
+      "item_no_in_section": 3,
+      "text_or": "Yoo gamoon sun darbii sadii ol (G+3) ta'e, liftii tokko kan yoo xiqqaate namoota 6 qabachuu danda'u qaba.",
+      "text_am": "የጋራ አገልግሎት ክፍሎች / የህዝብ ቦታ",
+      "text_en": "If the building is more than three storeys (G+3), it has at least one lift capable of carrying at least 6 people.",
+      "mandatory": true,
+      "weight": 3
+    },
+    {
+      "global_no": 12,
+      "section_code": "1.3",
+      "section_name_or": "Kutaawwan faayidaa waliigalaa / Iddoo Uummataa",
+      "section_name_am": "የጋራ አገልግሎት ክፍሎች / የህዝብ ቦታ",
+      "section_name_en": "Public & service areas",
+      "item_no_in_section": 4,
+      "text_or": "Koridoorichi sagalee alaa gara keessaa akkasumas keessaa gara alaatti akka hin jeeqneef ijaaramuu isaa.",
+      "text_am": "የጋራ አገልግሎት ክፍሎች / የህዝብ ቦታ",
+      "text_en": "Corridors are constructed so that outside noise does not enter in and inside noise does not escape out.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 13,
+      "section_code": "1.3",
+      "section_name_or": "Kutaawwan faayidaa waliigalaa / Iddoo Uummataa",
+      "section_name_am": "የጋራ አገልግሎት ክፍሎች / የህዝብ ቦታ",
+      "section_name_en": "Public & service areas",
+      "item_no_in_section": 5,
+      "text_or": "Gullalleen gara kutaa ciisichaa geessu haala gaarii irra hin jiru.",
+      "text_am": "የጋራ አገልግሎት ክፍሎች / የህዝብ ቦታ",
+      "text_en": "Staircases leading to guest rooms are in good, safe condition.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 14,
+      "section_code": "1.3",
+      "section_name_or": "Kutaawwan faayidaa waliigalaa / Iddoo Uummataa",
+      "section_name_am": "የጋራ አገልግሎት ክፍሎች / የህዝብ ቦታ",
+      "section_name_en": "Public & service areas",
+      "item_no_in_section": 6,
+      "text_or": "Bakki itti bahu fi naannoon sun nageenya keessummootaaf jecha nageenya kan qabuu fi sirnaan kan kunuunfame dha.",
+      "text_am": "የጋራ አገልግሎት ክፍሎች / የህዝብ ቦታ",
+      "text_en": "The parking area and its surroundings are secure for guests and regularly maintained.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 15,
+      "section_code": "2",
+      "section_name_or": "Loobii",
+      "section_name_am": "ሎቢ",
+      "section_name_en": "Lobby",
+      "item_no_in_section": 1,
+      "text_or": "Mana keessummootaa haala ammayyaatiin qindaa'e qaba.",
+      "text_am": "ሎቢ",
+      "text_en": "The guest waiting area is arranged in a modern style.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 16,
+      "section_code": "2",
+      "section_name_or": "Loobii",
+      "section_name_am": "ሎቢ",
+      "section_name_en": "Lobby",
+      "item_no_in_section": 2,
+      "text_or": "Teessoo mijataa; Minjaala fi televijiinii qaba.",
+      "text_am": "ሎቢ",
+      "text_en": "Suitable seating; has a desk and a television.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 17,
+      "section_code": "2",
+      "section_name_or": "Loobii",
+      "section_name_am": "ሎቢ",
+      "section_name_en": "Lobby",
+      "item_no_in_section": 3,
+      "text_or": "Bakka simannaa sanatti mana dhugaatii loobii (lobby bar) jira.",
+      "text_am": "ሎቢ",
+      "text_en": "A lobby bar is available at the reception area.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 18,
+      "section_code": "2",
+      "section_name_or": "Loobii",
+      "section_name_am": "ሎቢ",
+      "section_name_en": "Lobby",
+      "item_no_in_section": 4,
+      "text_or": "Giddugala daldalaa tajaajila interneetii fi barreeffamaa kennu qaba.",
+      "text_am": "ሎቢ",
+      "text_en": "A business centre offering internet and printing services is available.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 19,
+      "section_code": "2",
+      "section_name_or": "Loobii",
+      "section_name_am": "ሎቢ",
+      "section_name_en": "Lobby",
+      "item_no_in_section": 5,
+      "text_or": "Lafti, dallaan fi foddaan nageenya, mijataa fi tajaajila keessummootaaf haala gaarii hin qaban, kutaan sun ifa gahaa fi qilleensa uumamaa qaba.",
+      "text_am": "ሎቢ",
+      "text_en": "Floors, walls and windows are clean, comfortable and well serviced; the area has adequate lighting and natural ventilation.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 20,
+      "section_code": "3",
+      "section_name_or": "Waajjira fuulduraa ykn simannaa",
+      "section_name_am": "የቀዳሚ ወይም መቀበያ ቢሮ",
+      "section_name_en": "Front office / reception",
+      "item_no_in_section": 1,
+      "text_or": "Sirna reservation, reception, herregaa fi bulchiinsa odeeffannoo kompiitaraan deeggaramu, kutaa simannaa seeraa fi dambiiwwan mala bulchiinsa iddoo kutaa ciisichaa fi (Reservation) kaffaltii iftoominaa fi hojimaata seeraa hordofuun agarsiisan qabu.",
+      "text_am": "የቀዳሚ ወይም መቀበያ ቢሮ",
+      "text_en": "A computerised reservation, reception, billing and information-management system, with the reception area complying with laws and regulations on accommodation and billing transparency.",
+      "mandatory": true,
+      "weight": 3
+    },
+    {
+      "global_no": 21,
+      "section_code": "3",
+      "section_name_or": "Waajjira fuulduraa ykn simannaa",
+      "section_name_am": "የቀዳሚ ወይም መቀበያ ቢሮ",
+      "section_name_en": "Front office / reception",
+      "item_no_in_section": 2,
+      "text_or": "Sirna iftoomina qabu komii fi yaada keessummootaa (Guest Relation service).",
+      "text_am": "የቀዳሚ ወይም መቀበያ ቢሮ",
+      "text_en": "A transparent system for guest complaints and feedback (Guest Relation service).",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 22,
+      "section_code": "3",
+      "section_name_or": "Waajjira fuulduraa ykn simannaa",
+      "section_name_am": "የቀዳሚ ወይም መቀበያ ቢሮ",
+      "section_name_en": "Front office / reception",
+      "item_no_in_section": 3,
+      "text_or": "Qabeenya imaanaa keessummootaa fi saanduqa maallaqaa nagahee waliin.",
+      "text_am": "የቀዳሚ ወይም መቀበያ ቢሮ",
+      "text_en": "Secure storage for guest valuables and a safe for money.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 23,
+      "section_code": "3",
+      "section_name_or": "Waajjira fuulduraa ykn simannaa",
+      "section_name_am": "የቀዳሚ ወይም መቀበያ ቢሮ",
+      "section_name_en": "Front office / reception",
+      "item_no_in_section": 4,
+      "text_or": "Kutaan simannaa sa'aatii 24 banaadha.",
+      "text_am": "የቀዳሚ ወይም መቀበያ ቢሮ",
+      "text_en": "The reception desk is open 24 hours.",
+      "mandatory": true,
+      "weight": 3
+    },
+    {
+      "global_no": 24,
+      "section_code": "3",
+      "section_name_or": "Waajjira fuulduraa ykn simannaa",
+      "section_name_am": "የቀዳሚ ወይም መቀበያ ቢሮ",
+      "section_name_en": "Front office / reception",
+      "item_no_in_section": 5,
+      "text_or": "Hojjettoota dandeettii fi hojimaata keessummeessitootaa sirrii ta'e hordofuun dandeettii tajaajila kennuu qaban, gad of qabuu, ilaalchaa fi gahumsa sirrii ta'e hordofuun.",
+      "text_am": "የቀዳሚ ወይም መቀበያ ቢሮ",
+      "text_en": "Staff providing direct guest service follow proper conduct, courtesy and effective service standards.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 25,
+      "section_code": "3",
+      "section_name_or": "Waajjira fuulduraa ykn simannaa",
+      "section_name_am": "የቀዳሚ ወይም መቀበያ ቢሮ",
+      "section_name_en": "Front office / reception",
+      "item_no_in_section": 6,
+      "text_or": "Meeshaa gargaarsa jalqabaa guutuu ta'e.",
+      "text_am": "የቀዳሚ ወይም መቀበያ ቢሮ",
+      "text_en": "A complete first-aid kit is available.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 26,
+      "section_code": "3",
+      "section_name_or": "Waajjira fuulduraa ykn simannaa",
+      "section_name_am": "የቀዳሚ ወይም መቀበያ ቢሮ",
+      "section_name_en": "Front office / reception",
+      "item_no_in_section": 7,
+      "text_or": "Qulqullinni tajaajila bakka simannaa gaarii ta'ee fudhatama.",
+      "text_am": "የቀዳሚ ወይም መቀበያ ቢሮ",
+      "text_en": "Cleanliness of reception-area service is good and acceptable.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 27,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 1,
+      "text_or": "Sireen mijataa fi firaasha sadarkaa isaa eeggate kan barcuma mijaawaa qabu qaba.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "Beds are suitable with mattresses of the appropriate standard and comfortable bedding.",
+      "mandatory": false,
+      "weight": 2
+    },
+    {
+      "global_no": 28,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 2,
+      "text_or": "Sheet guyyaa guyyaan ni jijjiirama.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "Bed sheets are changed daily.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 29,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 3,
+      "text_or": "Kutaawwan keessatti ibsaan gahaan haguugamee jira.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "Rooms are adequately described/labelled.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 30,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 4,
+      "text_or": "Tokkoon tokkoon siree ibsaa siree lamaa fi minjaala siree cinaa qaba.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "Each bed has two pillows and a bedside table.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 31,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 5,
+      "text_or": "Balbalaa fi siree cinaatti ibsaan ibsaa jira.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "Labels are placed on the door and beside the bed.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 32,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 6,
+      "text_or": "Socket elektirikii gahaadha.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "Electrical sockets are adequate.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 33,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 7,
+      "text_or": "Siree cinatti miila miila.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "A footrest is provided beside the bed.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 34,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 8,
+      "text_or": "Golee fi kaarpeeti kutaa sanaaf mijatu.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "Curtains and carpet suited to the room.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 35,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 9,
+      "text_or": "Balballi kutaalee sanaa keessaa hanga alaatti boolla ilaalchaa kan qabu yoo ta'u, lakkoofsi kutaa balbala alaa irratti ifatti mul'ata.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "Room doors have a viewer, and the room number is clearly visible on the outside of the door.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 36,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 10,
+      "text_or": "Kutaan ciisichaa tokkoon tokkoon isaa foddaa banaa qaba.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "Each guest room has an openable window.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 37,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 11,
+      "text_or": "Bakki kutaan balbala kutaa sanaa keessa jiru ibiddi ni miliqa. Karoora seensaa fi ba'iinsa hoteelichaa agarsiisu, akka barbaachisummaa isaatti Afaan Ingiliffaa, Amaaraa fi afaanota naannootiin barreeffame, waa'ee tartiiba keessummoonni yeroo balaan tasaa hordofuu qaban.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "The area around the room door is fire-safe. An evacuation plan for entering and leaving the hotel, written in English, Amharic and the regional language as appropriate, showing the order guests must follow in an emergency.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 38,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 12,
+      "text_or": "Odeeffannoo ibsa kutaalee tajaajila hoteelichaa, gatii tajaajilaa, tarree nyaataa fi dhugaatii (menu) of keessaa qabu akka barbaachisummaa isaatti afaanota naannootiin Afaan Ingiliffaa fi Amaaraatiin barreeffame.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "An information folder describing hotel services, service prices, and food & drink menus, written in English and Amharic and the regional language as appropriate.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 39,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 13,
+      "text_or": "Teessoo fi minjaala qulqullina gaarii qabu akka gosa kutaa fi baay'ina sireetti gahaa ta'e; kan qabu.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "Furniture and desks of good cleanliness, adequate for the room type and number of beds.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 40,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 14,
+      "text_or": "Minjaala uffannaa ykn uffannaa daawwitii qabu.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "A wardrobe or dressing mirror is provided.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 41,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 15,
+      "text_or": "Deeskii fi minjaala bunaa, bakka mi'a itti kuusan.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "A coffee desk and table, and a place to store items.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 42,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 16,
+      "text_or": "Mini bar kan qabu yoo ta'u, bishaan dhugaatii qaruuraa lama kan koochoo qabu dhiyeessa.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "If a minibar is provided, it offers at least two chilled bottled drinks.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 43,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 17,
+      "text_or": "Kaabatii keessatti ijaarame kan fannifamu, baafata fi sheelfota qabu.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "A wardrobe built into the room, with drawers and shelves.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 44,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 18,
+      "text_or": "Baaskitii miiccaa/baaskii balfaa.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "A laundry basket and waste bin.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 45,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 19,
+      "text_or": "Keessummoonni boqochuu yoo barbaadan mallattoon (Kutaa hin jeeqinaa/hin tolchine) ni jira.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "A 'Do not disturb' sign is available for guests who wish to rest.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 46,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 20,
+      "text_or": "Kutaa ciisichaa fi kutaa jireenyaa keessa bilbilli jira.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "A telephone is available in the bedroom and living area.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 47,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 21,
+      "text_or": "Keessummaan kun kutaa keessatti tajaajila nyaataa fi dhugaatii sa'aatii 24 argachuu danda'a.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "The guest can obtain food and drink service in the room 24 hours a day.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 48,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 22,
+      "text_or": "TV iskiriinii diriiraa kutaa hunda keessatti chaanaalii adda addaa qabu.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "A flat-screen TV with multiple channels in every room.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 49,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 23,
+      "text_or": "Kutaan kun sagaleen akka hin baane ykn kutaa keessa akka hin seenne kan qophaa'edha.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "The room is soundproofed so that noise does not leave or enter.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 50,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 24,
+      "text_or": "Tajaajilli interneetii Wifi ni argama.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "Wi-Fi internet service is available.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 51,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 25,
+      "text_or": "Toora hoomaa awwaannisaa bakka barbaachisaa ta'etti sirnaan fannifame.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "Hangers are properly provided where needed.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 52,
+      "section_code": "4.1",
+      "section_name_or": "Kutaa siree keessummootaa",
+      "section_name_am": "የእንግዲ ክፍል መኝታ",
+      "section_name_en": "Guest bedrooms",
+      "item_no_in_section": 26,
+      "text_or": "Kutaan ciisichaa keessummootaa bareedaadha, foddaa, foddaa fi balbala isaa qaba; Qulqullinni meeshaalee fi qophiin kutaa sanaa nageenyaafi mijataa keessummootaaf sadarkaa gaarii irra jira.",
+      "text_am": "የእንግዲ ክፍል መኝታ",
+      "text_en": "Guest rooms are clean, with curtains, windows and doors; the cleanliness of fixtures and supplies is at a good, safe and appropriate standard for guests.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 53,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 1,
+      "text_or": "Dallaa mana fincaanii, foddaa fi lafti guyyaa guyyaan ni qulqullaa'a.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "Bathroom walls, windows and floor are cleaned daily.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 54,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 2,
+      "text_or": "Meeshaalee qulqullinaa qulqullina gaarii qaban kanneen akka saamunaa gahaa, waraqaa mana fincaanii, rifeesa goggogsuu, daawwitii.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "Adequate cleaning supplies such as soap, toilet paper, hair-dryer and towels.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 55,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 3,
+      "text_or": "Kutaawwan ciisichaa hundi mana fincaanii fi mana fincaanii mataa isaanii qabu.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "All guest rooms have their own private bathroom.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 56,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 4,
+      "text_or": "Harkaa fi fuula dhiqachuu fi teessoo mana fincaanii.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "Hand- and face-washing basin and a bathroom mirror.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 57,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 5,
+      "text_or": "Yeroo kamiyyuu tajaajila bishaan ho'aa fi qabbanaawaa qaba, akkasumas shawaariin qaba.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "Hot and cold water is always available, and a shower is provided.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 58,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 6,
+      "text_or": "Golee ykn balbala cufamuu fi banamuu danda'u qabaachuu.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "A lockable curtain or door is provided.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 59,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 7,
+      "text_or": "Rugs fi tubs mana fincaanii kan hin siqnedha.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "Bathroom rugs and tubs are non-slip.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 60,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 8,
+      "text_or": "Lafti fi dallaan isaa seraamikiidhaan kan haguugamedha.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "Floor and walls are tiled with ceramic.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 61,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 9,
+      "text_or": "Balballi qulfii qabuu fi kutaa ciisichaa fi mana fincaanii adda baasu jira.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "A lockable door separating the bedroom and bathroom is provided.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 62,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 10,
+      "text_or": "Lafti mana fincaanii fi lafti kutaa ciisichaa tokko.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "The bathroom floor and the bedroom floor are level (no step).",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 63,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 11,
+      "text_or": "Daawwitii mudhii olitti mul'atu waliin.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "A towel rail/hook is mounted at an appropriate height.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 64,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 12,
+      "text_or": "Kutaawwan qulqulluu fi haala gaariin kan kunuunfamaniidha.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "Bathrooms are clean and well maintained.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 65,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 13,
+      "text_or": "Bakka haalluu itti kaa'an ykn sheelfii.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "A shelf or place to put clothes.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 66,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 14,
+      "text_or": "Meeshaa uffata itti fannifamu ykn fannifamu.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "A drying rack or drying facility for clothes.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 67,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 15,
+      "text_or": "Balfaa waliin.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "A waste bin with a lid.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 68,
+      "section_code": "4.2",
+      "section_name_or": "Kutaa dhiqannaa",
+      "section_name_am": "የመታጠቢያ ክፍል",
+      "section_name_en": "Guest bathrooms",
+      "item_no_in_section": 16,
+      "text_or": "Ifa fi socket gahaan jira.",
+      "text_am": "የመታጠቢያ ክፍል",
+      "text_en": "Adequate lighting and sockets.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 69,
+      "section_code": "5",
+      "section_name_or": "Mana nyaataa",
+      "section_name_am": "ምግብ ቤት",
+      "section_name_en": "Restaurant",
+      "item_no_in_section": 1,
+      "text_or": "Mana nyaataa ciree, laaqanaa fi irbaata dhiyeessuu danda'u qaba.",
+      "text_am": "ምግብ ቤት",
+      "text_en": "The restaurant offers crockery, cutlery and linen.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 70,
+      "section_code": "5",
+      "section_name_or": "Mana nyaataa",
+      "section_name_am": "ምግብ ቤት",
+      "section_name_en": "Restaurant",
+      "item_no_in_section": 2,
+      "text_or": "Manni nyaataa sanatti dhihoo kan jiru, bakki dhiqannaa fi mana fincaanii dandeettii mana nyaataa sanaa wajjin walmadaalu jira.",
+      "text_am": "ምግብ ቤት",
+      "text_en": "A nearby hand-wash area and toilets whose capacity matches the restaurant's seating capacity.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 71,
+      "section_code": "5",
+      "section_name_or": "Mana nyaataa",
+      "section_name_am": "ምግብ ቤት",
+      "section_name_en": "Restaurant",
+      "item_no_in_section": 3,
+      "text_or": "Nyaataa fi dhugaatii biyya keessaa fi idil-addunyaa filannoo bal'aa dhiyeessuu kan danda'u.",
+      "text_am": "ምግብ ቤት",
+      "text_en": "Able to offer a wide choice of local and international food and drink.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 72,
+      "section_code": "5",
+      "section_name_or": "Mana nyaataa",
+      "section_name_am": "ምግብ ቤት",
+      "section_name_en": "Restaurant",
+      "item_no_in_section": 4,
+      "text_or": "Menu guyyaa guyyaa qaba.",
+      "text_am": "ምግብ ቤት",
+      "text_en": "A daily menu is available.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 73,
+      "section_code": "5",
+      "section_name_or": "Mana nyaataa",
+      "section_name_am": "ምግብ ቤት",
+      "section_name_en": "Restaurant",
+      "item_no_in_section": 5,
+      "text_or": "Teessoo fi minjaala qulqullina gaarii qabuu fi mijataa fi jabaa ta'een, guddinni fi bakki teessoo fi minjaalotaa bal'ina mana nyaataa wajjin walmadaala.",
+      "text_am": "ምግብ ቤት",
+      "text_en": "Good-quality, sturdy and suitable furniture and tables, with the size and layout matching the restaurant's area.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 74,
+      "section_code": "5",
+      "section_name_or": "Mana nyaataa",
+      "section_name_am": "ምግብ ቤት",
+      "section_name_en": "Restaurant",
+      "item_no_in_section": 6,
+      "text_or": "Buufata tajaajilaa gahumsa kenniinsa tajaajilaa gargaaru qaba.",
+      "text_am": "ምግብ ቤት",
+      "text_en": "A service station that supports service delivery.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 75,
+      "section_code": "5",
+      "section_name_or": "Mana nyaataa",
+      "section_name_am": "ምግብ ቤት",
+      "section_name_en": "Restaurant",
+      "item_no_in_section": 7,
+      "text_or": "Nyaata qulqullina gaarii qabu kan hin cufamne. Meeshaalee dhugaatii fi tajaajilaa wajjin.",
+      "text_am": "ምግብ ቤት",
+      "text_en": "Quality food that does not run out, with drinks and service equipment.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 76,
+      "section_code": "5",
+      "section_name_or": "Mana nyaataa",
+      "section_name_am": "ምግብ ቤት",
+      "section_name_en": "Restaurant",
+      "item_no_in_section": 8,
+      "text_or": "Lafti, dallaan, foddaan, balballi, foddaa fi keessa mana nyaataa nageenya, tajaajilaa fi mijataa keessummootaaf qulqullina gaarii qaba.",
+      "text_am": "ምግብ ቤት",
+      "text_en": "Floors, walls, windows, doors and ceiling of the restaurant are clean, safe, well-serviced and comfortable for guests.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 77,
+      "section_code": "5",
+      "section_name_or": "Mana nyaataa",
+      "section_name_am": "ምግብ ቤት",
+      "section_name_en": "Restaurant",
+      "item_no_in_section": 9,
+      "text_or": "Keessummoota fedhii addaa qabaniif kan mijatu.",
+      "text_am": "ምግብ ቤት",
+      "text_en": "Suitable for guests with special dietary needs.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 78,
+      "section_code": "5",
+      "section_name_or": "Mana nyaataa",
+      "section_name_am": "ምግብ ቤት",
+      "section_name_en": "Restaurant",
+      "item_no_in_section": 10,
+      "text_or": "Qulqullinni huccuu minjaalaa fi meeshaaleen biroo sadarkaa gaarii irra jira.",
+      "text_am": "ምግብ ቤት",
+      "text_en": "Cleanliness of table linen and other equipment is at a good standard.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 79,
+      "section_code": "5",
+      "section_name_or": "Mana nyaataa",
+      "section_name_am": "ምግብ ቤት",
+      "section_name_en": "Restaurant",
+      "item_no_in_section": 11,
+      "text_or": "Hojjettoota gahumsa ogummaa qaban, gahumsa qabaniifi amala gaarii qaban sirna dhiheessi nyaataa fi dhugaatii sirrii ta'e hordofuun keessummeessuu danda'an.",
+      "text_am": "ምግብ ቤት",
+      "text_en": "Trained, competent and well-conducted staff able to serve food and drink following proper service standards.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 80,
+      "section_code": "5",
+      "section_name_or": "Mana nyaataa",
+      "section_name_am": "ምግብ ቤት",
+      "section_name_en": "Restaurant",
+      "item_no_in_section": 12,
+      "text_or": "Meeshaalee qulqullina olaanaa qaban kanneen akka bakka dhugaatii fi firijii, maashinii bunaa, kaawuntarii mana dhugaatii, sinqii, fi bakka keessummeessitootaa kan qabudha.",
+      "text_am": "ምግብ ቤት",
+      "text_en": "High-cleanliness equipment such as drinks and fridge area, coffee machine, drinks counter, sink and serving area.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 81,
+      "section_code": "5",
+      "section_name_or": "Mana nyaataa",
+      "section_name_am": "ምግብ ቤት",
+      "section_name_en": "Restaurant",
+      "item_no_in_section": 13,
+      "text_or": "Dhiyeessii nyaataa fi dhugaatii mana nyaataa kanaa fi keessummeessitoonni qulqullina gaarii qabu.",
+      "text_am": "ምግብ ቤት",
+      "text_en": "The restaurant's food and drink servers have good cleanliness.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 82,
+      "section_code": "5",
+      "section_name_or": "Mana nyaataa",
+      "section_name_am": "ምግብ ቤት",
+      "section_name_en": "Restaurant",
+      "item_no_in_section": 14,
+      "text_or": "Qilleensa qulqulluu uumamaa seenuu kan danda'u.",
+      "text_am": "ምግብ ቤት",
+      "text_en": "Natural clean air can enter.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 83,
+      "section_code": "6",
+      "section_name_or": "Bar",
+      "section_name_am": "ባር",
+      "section_name_en": "Bar",
+      "item_no_in_section": 1,
+      "text_or": "Haala gaariin ijaaramee fi haala gaariin qindaa'ee fi dhugaatii alkoolii fi alkoolii hin qabne qulqullina gaarii qabu.",
+      "text_am": "ባር",
+      "text_en": "Well-built and well-arranged, serving alcoholic and non-alcoholic drinks of good quality.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 84,
+      "section_code": "6",
+      "section_name_or": "Bar",
+      "section_name_am": "ባር",
+      "section_name_en": "Bar",
+      "item_no_in_section": 2,
+      "text_or": "Nyaataa fi dhugaatii salphaa biyya keessaa fi biyya alaa ni dhiheessa.",
+      "text_am": "ባር",
+      "text_en": "Serves light local and international food and drinks.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 85,
+      "section_code": "6",
+      "section_name_or": "Bar",
+      "section_name_am": "ባር",
+      "section_name_en": "Bar",
+      "item_no_in_section": 3,
+      "text_or": "Menuu tarree dhugaatii agarsiisu qaba.",
+      "text_am": "ባር",
+      "text_en": "A menu showing the drinks list.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 86,
+      "section_code": "6",
+      "section_name_or": "Bar",
+      "section_name_am": "ባር",
+      "section_name_en": "Bar",
+      "item_no_in_section": 4,
+      "text_or": "Kan tajaajila barbaadamuuf mijatuu fi sirnaan kunuunfaman.",
+      "text_am": "ባር",
+      "text_en": "Suitable for the required service and regularly maintained.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 87,
+      "section_code": "6",
+      "section_name_or": "Bar",
+      "section_name_am": "ባር",
+      "section_name_en": "Bar",
+      "item_no_in_section": 5,
+      "text_or": "Sheelfiin meeshaalee irraa hojjetame jira.",
+      "text_am": "ባር",
+      "text_en": "Shelving made of suitable material is provided.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 88,
+      "section_code": "6",
+      "section_name_or": "Bar",
+      "section_name_am": "ባር",
+      "section_name_en": "Bar",
+      "item_no_in_section": 6,
+      "text_or": "Firijii qulqullina olaanaa qabu, maashinii bunaa, kaawuntarii mana dhugaatii, meeshaa mi'a dhiqachuu.",
+      "text_am": "ባር",
+      "text_en": "High-cleanliness fridge, coffee machine, drinks counter and washing equipment.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 89,
+      "section_code": "6",
+      "section_name_or": "Bar",
+      "section_name_am": "ባር",
+      "section_name_en": "Bar",
+      "item_no_in_section": 7,
+      "text_or": "Fi mijaa'ina.",
+      "text_am": "ባር",
+      "text_en": "Comfortable and suitable.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 90,
+      "section_code": "6",
+      "section_name_or": "Bar",
+      "section_name_am": "ባር",
+      "section_name_en": "Bar",
+      "item_no_in_section": 8,
+      "text_or": "Minjaala mijataa fi qulqullina olaanaa qabu.",
+      "text_am": "ባር",
+      "text_en": "Suitable tables of high cleanliness.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 91,
+      "section_code": "6",
+      "section_name_or": "Bar",
+      "section_name_am": "ባር",
+      "section_name_en": "Bar",
+      "item_no_in_section": 9,
+      "text_or": "Lafti, dallaan, foddaan, foddaa fi balballi mana dhugaatii nageenya, mijataa fi tajaajila keessummootaaf haala gaarii irra jira.",
+      "text_am": "ባር",
+      "text_en": "Floors, walls, windows, ceiling and doors of the bar are clean, safe and well-serviced for guests.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 92,
+      "section_code": "7",
+      "section_name_or": "Galma dalagaa",
+      "section_name_am": "ኮንፈረንስ አዳራሽ",
+      "section_name_en": "Conference hall",
+      "item_no_in_section": 1,
+      "text_or": "Galma tajaajila hoteelichaa wajjin wal madaalu fi guddaa ta'ee fi walgahiidhaaf tajaajila kaayyoo hedduu kennuu danda'u.",
+      "text_am": "ኮንፈረንስ አዳራሽ",
+      "text_en": "A hall proportional to the hotel's services, large, and able to provide multi-purpose service for meetings.",
+      "mandatory": false,
+      "weight": 2
+    },
+    {
+      "global_no": 93,
+      "section_code": "7",
+      "section_name_or": "Galma dalagaa",
+      "section_name_am": "ኮንፈረንስ አዳራሽ",
+      "section_name_en": "Conference hall",
+      "item_no_in_section": 2,
+      "text_or": "Lafti fi dallaan isaas injinariingiidhaan kan hojjetamedha.",
+      "text_am": "ኮንፈረንስ አዳራሽ",
+      "text_en": "Its floor and walls are engineered.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 94,
+      "section_code": "7",
+      "section_name_or": "Galma dalagaa",
+      "section_name_am": "ኮንፈረንስ አዳራሽ",
+      "section_name_en": "Conference hall",
+      "item_no_in_section": 3,
+      "text_or": "Teessoowwanii fi minjaala mijataa galmichaan walsimu.",
+      "text_am": "ኮንፈረንስ አዳራሽ",
+      "text_en": "Its seating and tables are suitable and match the hall.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 95,
+      "section_code": "7",
+      "section_name_or": "Galma dalagaa",
+      "section_name_am": "ኮንፈረንስ አዳራሽ",
+      "section_name_en": "Conference hall",
+      "item_no_in_section": 4,
+      "text_or": "Mana fincaanii dhiiraa fi dubartootaa kan baay'ina namoota galmi sun keessummeessuu wajjin walmadaalu.",
+      "text_am": "ኮንፈረንስ አዳራሽ",
+      "text_en": "Male and female toilets whose capacity matches the number of people the hall can host.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 96,
+      "section_code": "8",
+      "section_name_or": "Kushina",
+      "section_name_am": "ኩሽና",
+      "section_name_en": "Kitchen & storage",
+      "item_no_in_section": 1,
+      "text_or": "Kutaa nyaata itti bilcheessan guddaa qaba.",
+      "text_am": "ኩሽና",
+      "text_en": "A large food-preparation area.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 97,
+      "section_code": "8",
+      "section_name_or": "Kushina",
+      "section_name_am": "ኩሽና",
+      "section_name_en": "Kitchen & storage",
+      "item_no_in_section": 2,
+      "text_or": "Qulqullinni kutaa sanaa gaarii dha, iddoo ibiddaa gaazii fi elektirikii, firijii adda addaa gosa nyaataa adda addaatiif, fi firijii ykn sinqii kutaa qorraa keessa deemuu.",
+      "text_am": "ኩሽና",
+      "text_en": "Good cleanliness of the area, with gas and electrical fire points, separate fridges for different food types, and a fridge or cold-room.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 98,
+      "section_code": "8",
+      "section_name_or": "Kushina",
+      "section_name_am": "ኩሽና",
+      "section_name_en": "Kitchen & storage",
+      "item_no_in_section": 3,
+      "text_or": "Liftii addaa irratti kan argamu qabu yoo ta'e.",
+      "text_am": "ኩሽና",
+      "text_en": "A dedicated service lift where required.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 99,
+      "section_code": "8",
+      "section_name_or": "Kushina",
+      "section_name_am": "ኩሽና",
+      "section_name_en": "Kitchen & storage",
+      "item_no_in_section": 4,
+      "text_or": "Balbala keessoo meeshaalee jallisii itti fudhatan, balfa itti gatuuf, akkasumas hojjettoota seensaa fi ba'an qaba.",
+      "text_am": "ኩሽና",
+      "text_en": "An internal door for receiving goods, for disposing of refuse, and for staff entry and exit.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 100,
+      "section_code": "8",
+      "section_name_or": "Kushina",
+      "section_name_am": "ኩሽና",
+      "section_name_en": "Kitchen & storage",
+      "item_no_in_section": 5,
+      "text_or": "Bakka bakka gahaa qabu, guddina tajaajila hoteelichaa, sadarkaa fi baay'ina kutaalee nyaataa irratti hundaa'uun, meeshaalee fi meeshaalee nyaata qopheessuuf itti kuufamuu fi hojjettoonni salphaatti akka socho'an kan taasisu.",
+      "text_am": "ኩሽና",
+      "text_en": "Adequate storage, proportional to the hotel's size and number of food sections, where food-preparation equipment is stored and staff can move easily.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 101,
+      "section_code": "8",
+      "section_name_or": "Kushina",
+      "section_name_am": "ኩሽና",
+      "section_name_en": "Kitchen & storage",
+      "item_no_in_section": 6,
+      "text_or": "Firijii, sheelfota fi baafata nyaata itti kuusan adda addaa qaba.",
+      "text_am": "ኩሽና",
+      "text_en": "Separate fridges, shelves and food-storage racks.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 102,
+      "section_code": "8",
+      "section_name_or": "Kushina",
+      "section_name_am": "ኩሽና",
+      "section_name_en": "Kitchen & storage",
+      "item_no_in_section": 7,
+      "text_or": "Kutaa miiccaa meeshaalee gahaa qabu.",
+      "text_am": "ኩሽና",
+      "text_en": "A dish-washing area with adequate equipment.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 103,
+      "section_code": "8",
+      "section_name_or": "Kushina",
+      "section_name_am": "ኩሽና",
+      "section_name_en": "Kitchen & storage",
+      "item_no_in_section": 8,
+      "text_or": "Kutaan sun qilleensaa fi ifa gahaa akka seenu foddaa qaba.",
+      "text_am": "ኩሽና",
+      "text_en": "The area has windows for adequate ventilation and light.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 104,
+      "section_code": "8",
+      "section_name_or": "Kushina",
+      "section_name_am": "ኩሽና",
+      "section_name_en": "Kitchen & storage",
+      "item_no_in_section": 9,
+      "text_or": "Bakka balfi itti gatamu sirnaan haguugame qaba.",
+      "text_am": "ኩሽና",
+      "text_en": "A properly covered refuse-disposal area.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 105,
+      "section_code": "8",
+      "section_name_or": "Kushina",
+      "section_name_am": "ኩሽና",
+      "section_name_en": "Kitchen & storage",
+      "item_no_in_section": 10,
+      "text_or": "Qabiyyee tajaajila hoteelichaa, guddinaa fi sadarkaa isaa irratti hundaa'uun dhiyeessii bishaanii, ibsaa fi gaazii amanamaa qaba.",
+      "text_am": "ኩሽና",
+      "text_en": "Reliable water, electricity and gas supply proportional to the hotel's capacity and size.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 106,
+      "section_code": "8",
+      "section_name_or": "Kushina",
+      "section_name_am": "ኩሽና",
+      "section_name_en": "Kitchen & storage",
+      "item_no_in_section": 11,
+      "text_or": "Dallaan isaa seraamikii adiin kan haguugame yoo ta'u, lafti kan dhiqamuu fi kan hin siqne yoo ta'u, yeroo hunda qulqulluu ta'ee kan eegamudha.",
+      "text_am": "ኩሽና",
+      "text_en": "Walls covered with white ceramic tile, washable non-slip floor, kept clean at all times.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 107,
+      "section_code": "8",
+      "section_name_or": "Kushina",
+      "section_name_am": "ኩሽና",
+      "section_name_en": "Kitchen & storage",
+      "item_no_in_section": 12,
+      "text_or": "Bishaan ho'aa fi qabbanaawaa fi saamunaadhaan harka dhiqachuu.",
+      "text_am": "ኩሽና",
+      "text_en": "Hot and cold water with soap for hand-washing.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 108,
+      "section_code": "8",
+      "section_name_or": "Kushina",
+      "section_name_am": "ኩሽና",
+      "section_name_en": "Kitchen & storage",
+      "item_no_in_section": 13,
+      "text_or": "Meeshaalee ibidda dhaamsuu gahaa fi gargaarsa jalqabaa guutuu. Sanduuqa gargaarsa yaalaa qaba.",
+      "text_am": "ኩሽና",
+      "text_en": "Adequate fire-fighting equipment and a complete first-aid kit, including a medical-aid box.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 109,
+      "section_code": "8",
+      "section_name_or": "Kushina",
+      "section_name_am": "ኩሽና",
+      "section_name_en": "Kitchen & storage",
+      "item_no_in_section": 14,
+      "text_or": "Qulqullinni nyaataa fi dhiheessichaa akka gaariitti ilaalama.",
+      "text_am": "ኩሽና",
+      "text_en": "Cleanliness of food and its presentation is properly inspected.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 110,
+      "section_code": "9.1",
+      "section_name_or": "Mana qulqulleessuu",
+      "section_name_am": "የጽዳት ክፍል",
+      "section_name_en": "Cleaning service",
+      "item_no_in_section": 1,
+      "text_or": "Qulqullina kutaalee hoteelichaa adda addaa.",
+      "text_am": "የጽዳት ክፍል",
+      "text_en": "Cleanliness of the various hotel areas.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 111,
+      "section_code": "9.1",
+      "section_name_or": "Mana qulqulleessuu",
+      "section_name_am": "የጽዳት ክፍል",
+      "section_name_en": "Cleaning service",
+      "item_no_in_section": 2,
+      "text_or": "Meeshaalee keessummootaa kan badan ykn dagataman kan itti kuusan/bakka kuusaa ni jira.",
+      "text_am": "የጽዳት ክፍል",
+      "text_en": "A lost-and-found storage for guest items that are missing or forgotten.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 112,
+      "section_code": "9.1",
+      "section_name_or": "Mana qulqulleessuu",
+      "section_name_am": "የጽዳት ክፍል",
+      "section_name_en": "Cleaning service",
+      "item_no_in_section": 3,
+      "text_or": "Meeshaa gargaarsa jalqabaa guutuu.",
+      "text_am": "የጽዳት ክፍል",
+      "text_en": "A complete first-aid kit.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 113,
+      "section_code": "9.1",
+      "section_name_or": "Mana qulqulleessuu",
+      "section_name_am": "የጽዳት ክፍል",
+      "section_name_en": "Cleaning service",
+      "item_no_in_section": 4,
+      "text_or": "Meeshaalee ibidda dhaamsuu.",
+      "text_am": "የጽዳት ክፍል",
+      "text_en": "Fire-fighting equipment.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 114,
+      "section_code": "9.1",
+      "section_name_or": "Mana qulqulleessuu",
+      "section_name_am": "የጽዳት ክፍል",
+      "section_name_en": "Cleaning service",
+      "item_no_in_section": 5,
+      "text_or": "Maanu'alii adeemsa mana qulqulleessuu kan adeemsa qulqulleessuu fi qophii hojii mana qulqulleessuu hoteelichaa ibsu.",
+      "text_am": "የጽዳት ክፍል",
+      "text_en": "A cleaning-procedure manual describing the cleaning process and the hotel's cleaning-work preparation.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 115,
+      "section_code": "9.1",
+      "section_name_or": "Mana qulqulleessuu",
+      "section_name_am": "የጽዳት ክፍል",
+      "section_name_en": "Cleaning service",
+      "item_no_in_section": 6,
+      "text_or": "Qulqullina kutaalee keessummootaa, wiirtuuwwan gurgurtaa fi bakka waliinii.",
+      "text_am": "የጽዳት ክፍል",
+      "text_en": "Cleanliness of guest rooms, sales points and common areas.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 116,
+      "section_code": "9.2",
+      "section_name_or": "Miiccaa uffata",
+      "section_name_am": "የትራስ ማጠቢያ",
+      "section_name_en": "Laundry",
+      "item_no_in_section": 1,
+      "text_or": "Miiccaa of danda'ee kan meeshaalee ammayyaa miiccaa, gogsuu fi sibiilaa qabu.",
+      "text_am": "የትራስ ማጠቢያ",
+      "text_en": "An in-house laundry with modern washing, drying and ironing equipment.",
+      "mandatory": false,
+      "weight": 2
+    },
+    {
+      "global_no": 117,
+      "section_code": "9.2",
+      "section_name_or": "Miiccaa uffata",
+      "section_name_am": "የትራስ ማጠቢያ",
+      "section_name_en": "Laundry",
+      "item_no_in_section": 2,
+      "text_or": "Kutaa Quncee talbaa kan sheelfota gahaa, bakka uffata itti fannifamu, maashinii huccuu hojjechuu qindeessu.",
+      "text_am": "የትራስ ማጠቢያ",
+      "text_en": "A linen room with adequate shelves, a place to iron clothes, and an ironing machine.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 118,
+      "section_code": "9.2",
+      "section_name_or": "Miiccaa uffata",
+      "section_name_am": "የትራስ ማጠቢያ",
+      "section_name_en": "Laundry",
+      "item_no_in_section": 3,
+      "text_or": "Tajaajila qulqullina goggogaa hoteelichi kennu.",
+      "text_am": "የትራስ ማጠቢያ",
+      "text_en": "A dry-cleaning service offered by the hotel.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 119,
+      "section_code": "9.3",
+      "section_name_or": "Kutaa Suphaa",
+      "section_name_am": "የጽዳት ክፍል",
+      "section_name_en": "Cleaning section",
+      "item_no_in_section": 1,
+      "text_or": "Maanuwaalii suphaa qabaachuu.",
+      "text_am": "የጽዳት ክፍል",
+      "text_en": "A cleaning manual is held.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 120,
+      "section_code": "9.3",
+      "section_name_or": "Kutaa Suphaa",
+      "section_name_am": "የጽዳት ክፍል",
+      "section_name_en": "Cleaning section",
+      "item_no_in_section": 2,
+      "text_or": "Sagantaa suphaa meeshaalee kutaalee adda addaa keessatti qabaachuu.",
+      "text_am": "የጽዳት ክፍል",
+      "text_en": "A cleaning schedule for the equipment in each area.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 121,
+      "section_code": "9.3",
+      "section_name_or": "Kutaa Suphaa",
+      "section_name_am": "የጽዳት ክፍል",
+      "section_name_en": "Cleaning section",
+      "item_no_in_section": 3,
+      "text_or": "Yeroo hunda sakatta'amuu fi suphamuu isaanii.",
+      "text_am": "የጽዳት ክፍል",
+      "text_en": "They are always inspected and cleaned.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 122,
+      "section_code": "9.3",
+      "section_name_or": "Kutaa Suphaa",
+      "section_name_am": "የጽዳት ክፍል",
+      "section_name_en": "Cleaning section",
+      "item_no_in_section": 4,
+      "text_or": "Namoota hojii kana irratti bobba'aniif uffata nageenyaa qabaachuun nageenya isaanii eeguun barbaachisaa dha.",
+      "text_am": "የጽዳት ክፍል",
+      "text_en": "It is essential that staff working in this area wear safety clothing to protect their safety.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 123,
+      "section_code": "10",
+      "section_name_or": "Kuusaa",
+      "section_name_am": "መከታ ክፍል",
+      "section_name_en": "Storage",
+      "item_no_in_section": 1,
+      "text_or": "Manni kuusaa sirnaan qindaa'ee jira.",
+      "text_am": "መከታ ክፍል",
+      "text_en": "The storage room is orderly and well arranged.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 124,
+      "section_code": "10",
+      "section_name_or": "Kuusaa",
+      "section_name_am": "መከታ ክፍል",
+      "section_name_en": "Storage",
+      "item_no_in_section": 2,
+      "text_or": "Manni kuusaa ifa gahaa seenuu danda'a.",
+      "text_am": "መከታ ክፍል",
+      "text_en": "Adequate light enters the storage room.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 125,
+      "section_code": "10",
+      "section_name_or": "Kuusaa",
+      "section_name_am": "መከታ ክፍል",
+      "section_name_en": "Storage",
+      "item_no_in_section": 3,
+      "text_or": "Meeshaa ibidda dhaamsu.",
+      "text_am": "መከታ ክፍል",
+      "text_en": "Fire-fighting equipment.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 126,
+      "section_code": "10",
+      "section_name_or": "Kuusaa",
+      "section_name_am": "መከታ ክፍል",
+      "section_name_en": "Storage",
+      "item_no_in_section": 4,
+      "text_or": "Keessi mana kuusaa, lafti, dallaa fi foddaan isaa sirnaan kan ijaarame yoo ta'u; Sirnaan qindaa'ee fi sirna bulchiinsa qabeenyaa sirrii ta'e hordofuu.",
+      "text_am": "መከታ ክፍል",
+      "text_en": "The storage room's interior, floor, walls and windows are properly constructed; orderly and following a proper property-management system.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 127,
+      "section_code": "11",
+      "section_name_or": "Kutaa dhiqannaa ummataa",
+      "section_name_am": "የህዝብ መታጠቢያ ክፍል",
+      "section_name_en": "Public toilets",
+      "item_no_in_section": 1,
+      "text_or": "Kutaa keessummootaa fi naannoo galma kaayyoo hedduu qabu keessatti bishaan ho'aa fi qabbanaawaa adda ta'e dhiiraa fi dubartootaaf gahaa ta'e (mana fincaanii dhiiraa fi dubaraa baay'inaan gahaa ta'e).",
+      "text_am": "የህዝብ መታጠቢያ ክፍል",
+      "text_en": "Adequate separate hot and cold water for men and women in guest areas and multi-purpose halls (sufficient male and female toilets).",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 128,
+      "section_code": "11",
+      "section_name_or": "Kutaa dhiqannaa ummataa",
+      "section_name_am": "የህዝብ መታጠቢያ ክፍል",
+      "section_name_en": "Public toilets",
+      "item_no_in_section": 2,
+      "text_or": "Manni fincaanii kun keessummoota fedhii addaa qabaniif mijataa dha.",
+      "text_am": "የህዝብ መታጠቢያ ክፍል",
+      "text_en": "The toilets are suitable for guests with special needs.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 129,
+      "section_code": "11",
+      "section_name_or": "Kutaa dhiqannaa ummataa",
+      "section_name_am": "የህዝብ መታጠቢያ ክፍል",
+      "section_name_en": "Public toilets",
+      "item_no_in_section": 3,
+      "text_or": "Kootii nan fannisa.",
+      "text_am": "የህዝብ መታጠቢያ ክፍል",
+      "text_en": "A coat hook is provided.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 130,
+      "section_code": "11",
+      "section_name_or": "Kutaa dhiqannaa ummataa",
+      "section_name_am": "የህዝብ መታጠቢያ ክፍል",
+      "section_name_en": "Public toilets",
+      "item_no_in_section": 4,
+      "text_or": "Goggogduu harkaa elektirikii, haalluu waraqaa yeroo tokkotti gatamu, waraqaa mana fincaanii haalluu sterilize qabu.",
+      "text_am": "የህዝብ መታጠቢያ ክፍል",
+      "text_en": "Electric hand-dryer, single-use paper towels, and sterilised toilet-paper holders.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 131,
+      "section_code": "11",
+      "section_name_or": "Kutaa dhiqannaa ummataa",
+      "section_name_am": "የህዝብ መታጠቢያ ክፍል",
+      "section_name_en": "Public toilets",
+      "item_no_in_section": 5,
+      "text_or": "Saamunaa dhangala'aa, haalluu, daawwitii fi balfa qaba.",
+      "text_am": "የህዝብ መታጠቢያ ክፍል",
+      "text_en": "Liquid soap, towels, mirror and a waste bin.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 132,
+      "section_code": "11",
+      "section_name_or": "Kutaa dhiqannaa ummataa",
+      "section_name_am": "የህዝብ መታጠቢያ ክፍል",
+      "section_name_en": "Public toilets",
+      "item_no_in_section": 6,
+      "text_or": "Dallaa, sillaasee fi lafti kutaalee, ilaalchi isaanii akka waliigalaatti nageenya, tajaajilaa fi mijataa keessummootaaf sadarkaa gaarii irra jira.",
+      "text_am": "የህዝብ መታጠቢያ ክፍል",
+      "text_en": "Walls, ceiling and floors of these areas are overall safe, well-serviced and at a good standard for guests.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 133,
+      "section_code": "11",
+      "section_name_or": "Kutaa dhiqannaa ummataa",
+      "section_name_am": "የህዝብ መታጠቢያ ክፍል",
+      "section_name_en": "Public toilets",
+      "item_no_in_section": 7,
+      "text_or": "Qilleensa qulqulluu.",
+      "text_am": "የህዝብ መታጠቢያ ክፍል",
+      "text_en": "Clean air / ventilation.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 134,
+      "section_code": "12",
+      "section_name_or": "Qulqullina",
+      "section_name_am": "ንፁህነት",
+      "section_name_en": "Hygiene",
+      "item_no_in_section": 1,
+      "text_or": "Hojjettoonni hoteelichaa keessummaa waliin kallattiin qunnamtii qaban ragaa qorannoo fayyaa dhaabbata dhimmi ilaallatu irraa kan qaban yoo ta'u kunis ji'a 6tti haaromfama.",
+      "text_am": "ንፁህነት",
+      "text_en": "Staff in direct contact with guests hold a health-research certificate from the relevant authority, renewed every 6 months.",
+      "mandatory": true,
+      "weight": 3
+    },
+    {
+      "global_no": 135,
+      "section_code": "12",
+      "section_name_or": "Qulqullina",
+      "section_name_am": "ንፁህነት",
+      "section_name_en": "Hygiene",
+      "item_no_in_section": 2,
+      "text_or": "Tubooleen bishaan ba'u mijatoo ta'an bishaan ba'u sarara guddaa waliin walqunnamsiisu ykn kuufamni bishaanii mijaawaa ta'e isaaf ijaarama.",
+      "text_am": "ንፁህነት",
+      "text_en": "Waste-water pipes are suitable and connected to the main sewer line, or a proper septic tank is built.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 136,
+      "section_code": "12",
+      "section_name_or": "Qulqullina",
+      "section_name_am": "ንፁህነት",
+      "section_name_en": "Hygiene",
+      "item_no_in_section": 3,
+      "text_or": "Bakka qorichi ilbiisotaa fi farra aramaa yeroo hunda itti biifamu.",
+      "text_am": "ንፁህነት",
+      "text_en": "Pest-control (insecticide and rodenticide) bait stations are always placed.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 137,
+      "section_code": "12",
+      "section_name_or": "Qulqullina",
+      "section_name_am": "ንፁህነት",
+      "section_name_en": "Hygiene",
+      "item_no_in_section": 4,
+      "text_or": "Sirna kuusaa fi gatuu balfaa sirnaan kunuunfame qaba.",
+      "text_am": "ንፁህነት",
+      "text_en": "A properly maintained waste-storage and disposal system.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 138,
+      "section_code": "12",
+      "section_name_or": "Qulqullina",
+      "section_name_am": "ንፁህነት",
+      "section_name_en": "Hygiene",
+      "item_no_in_section": 5,
+      "text_or": "Tajaajila qulqullina bishaanii kennuu.",
+      "text_am": "ንፁህነት",
+      "text_en": "A water-treatment / clean-water service is provided.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 139,
+      "section_code": "13",
+      "section_name_or": "Nageenyaa fi Nageenyaa",
+      "section_name_am": "ደህንነት",
+      "section_name_en": "Safety & security",
+      "item_no_in_section": 1,
+      "text_or": "Tokkoon tokkoon kutaa tajaajilaa keessatti meeshaalee ibidda dhaamsuu gosa adda addaa gahaa fi sirnaan kunuunfame.",
+      "text_am": "ደህንነት",
+      "text_en": "Adequate and well-maintained fire-fighting equipment of various types in every service area.",
+      "mandatory": true,
+      "weight": 3
+    },
+    {
+      "global_no": 140,
+      "section_code": "13",
+      "section_name_or": "Nageenyaa fi Nageenyaa",
+      "section_name_am": "ደህንነት",
+      "section_name_en": "Safety & security",
+      "item_no_in_section": 2,
+      "text_or": "Tokkoon tokkoon kutaa tajaajilaa keessatti bilbilli hatattamaa ni jira.",
+      "text_am": "ደህንነት",
+      "text_en": "An emergency telephone in every service area.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 141,
+      "section_code": "13",
+      "section_name_or": "Nageenyaa fi Nageenyaa",
+      "section_name_am": "ደህንነት",
+      "section_name_en": "Safety & security",
+      "item_no_in_section": 3,
+      "text_or": "Gamoon sun dabaree lamaa ol yoo qabaate, sadarkaa hatattamaa ykn miliquu qaba.",
+      "text_am": "ደህንነት",
+      "text_en": "If the building has more than one storey, it has an emergency exit / staircase.",
+      "mandatory": true,
+      "weight": 3
+    },
+    {
+      "global_no": 142,
+      "section_code": "13",
+      "section_name_or": "Nageenyaa fi Nageenyaa",
+      "section_name_am": "ደህንነት",
+      "section_name_en": "Safety & security",
+      "item_no_in_section": 4,
+      "text_or": "Tajaajila nageenyaa qindaa'aa sa'aatii 24 kan qabu yoo ta'u, naannoo hoteelichaa hundatti akka seenan kan taasisudha.",
+      "text_am": "ደህንነት",
+      "text_en": "Coordinated 24-hour security service covering the entire hotel premises.",
+      "mandatory": true,
+      "weight": 3
+    },
+    {
+      "global_no": 143,
+      "section_code": "13",
+      "section_name_or": "Nageenyaa fi Nageenyaa",
+      "section_name_am": "ደህንነት",
+      "section_name_en": "Safety & security",
+      "item_no_in_section": 5,
+      "text_or": "Meeshaalee mi'a sakatta'uu fi karaa kompiitaraan gargaaraman qaba.",
+      "text_am": "ደህንነት",
+      "text_en": "Computerised item-checking equipment is available.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 144,
+      "section_code": "13",
+      "section_name_or": "Nageenyaa fi Nageenyaa",
+      "section_name_am": "ደህንነት",
+      "section_name_en": "Safety & security",
+      "item_no_in_section": 6,
+      "text_or": "Hojjettoonni hoteelichaa itti fayyadama meeshaalee ittisa ibiddaa fi tarkaanfiiwwan gargaarsa jalqabaa yeroo balaa tasaa fudhatamuu qaban irratti leenjii kan fudhatan ta'u ibsameera.",
+      "text_am": "ደህንነት",
+      "text_en": "Hotel staff are trained in the use of fire-extinguishing equipment and first-aid measures to be taken in an emergency.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 145,
+      "section_code": "13",
+      "section_name_or": "Nageenyaa fi Nageenyaa",
+      "section_name_am": "ደህንነት",
+      "section_name_en": "Safety & security",
+      "item_no_in_section": 7,
+      "text_or": "Kaameeraa nageenya ammayyaa / Kaameeraa Hordoffii Nageenyaa guutummaatti qindaa'e.",
+      "text_am": "ደህንነት",
+      "text_en": "Modern security cameras / a fully integrated surveillance system.",
+      "mandatory": false,
+      "weight": 2
+    },
+    {
+      "global_no": 146,
+      "section_code": "13",
+      "section_name_or": "Nageenyaa fi Nageenyaa",
+      "section_name_am": "ደህንነት",
+      "section_name_en": "Safety & security",
+      "item_no_in_section": 8,
+      "text_or": "Tokkoon tokkoon lafaa reelii hoosii ibiddaa qaba.",
+      "text_am": "ደህንነት",
+      "text_en": "A fire-hose reel on every floor.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 147,
+      "section_code": "13",
+      "section_name_or": "Nageenyaa fi Nageenyaa",
+      "section_name_am": "ደህንነት",
+      "section_name_en": "Safety & security",
+      "item_no_in_section": 9,
+      "text_or": "Balbaloonni fi kaarpeetonni kutaa ciisichaa fi wiirtuuwwan tajaajila waliigalaa keessatti argaman yeroo murtaa'eef ibidda kan hin dandeenyedha.",
+      "text_am": "ደህንነት",
+      "text_en": "Doors and carpets in guest rooms and common service areas are fire-resistant for a specified period.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 148,
+      "section_code": "13",
+      "section_name_or": "Nageenyaa fi Nageenyaa",
+      "section_name_am": "ደህንነት",
+      "section_name_en": "Safety & security",
+      "item_no_in_section": 10,
+      "text_or": "Kilinika gargaarsa yaalaa waliigalaa guutuu fi ogeessa fayyaa waamicha irratti argamu.",
+      "text_am": "ደህንነት",
+      "text_en": "A complete first-aid clinic and a medical professional on call.",
+      "mandatory": false,
+      "weight": 2
+    },
+    {
+      "global_no": 149,
+      "section_code": "13",
+      "section_name_or": "Nageenyaa fi Nageenyaa",
+      "section_name_am": "ደህንነት",
+      "section_name_en": "Safety & security",
+      "item_no_in_section": 11,
+      "text_or": "Keessummoonni hoteelichaa tajaajila dhaabbatichaa fayyadamaa osoo jiranii balaan yoo mudate miidhaa fi ibiddi akka isaan mudatu inshuraansii ni qabaatu.",
+      "text_am": "ደህንነት",
+      "text_en": "Insurance covering guests for injury and fire while using the establishment's services.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 150,
+      "section_code": "13",
+      "section_name_or": "Nageenyaa fi Nageenyaa",
+      "section_name_am": "ደህንነት",
+      "section_name_en": "Safety & security",
+      "item_no_in_section": 12,
+      "text_or": "Hojjettoonni nageenyaa amala gaarii qabaniifi sirna nageenyaa sirrii ta'e hordofanii fi gahumsaa fi gahumsa qaban gahaadha.",
+      "text_am": "ደህንነት",
+      "text_en": "Security staff are of good conduct, follow proper security procedures, and are adequately trained and competent.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 151,
+      "section_code": "14",
+      "section_name_or": "Sirna ibiddaa fi ittisa ibiddaa",
+      "section_name_am": "የእሳት ስርዓትና መከላከያ",
+      "section_name_en": "Fire safety system",
+      "item_no_in_section": 1,
+      "text_or": "Sirna osoo ibiddi uumame of isaanii dha'anitti addaan bittinnee dhoobessa ibiddaa (smoke detector) hunda kutaa tajaajilaa fi ciisichaa keessatti qaba.",
+      "text_am": "የእሳት ስርዓትና መከላከያ",
+      "text_en": "An automatic fire-detection system with smoke detectors in all service and guest areas.",
+      "mandatory": true,
+      "weight": 3
+    },
+    {
+      "global_no": 152,
+      "section_code": "14",
+      "section_name_or": "Sirna ibiddaa fi ittisa ibiddaa",
+      "section_name_am": "የእሳት ስርዓትና መከላከያ",
+      "section_name_en": "Fire safety system",
+      "item_no_in_section": 2,
+      "text_or": "Sirni dhoobessa ibiddaa ka'uu ijaarsa hunda irratti dhukaasa bishaan ykn gaazii sirnaan dabarsu qaba.",
+      "text_am": "የእሳት ስርዓትና መከላከያ",
+      "text_en": "The fire-alarm system triggers a sprinkler or gas-suppression system across the building.",
+      "mandatory": true,
+      "weight": 3
+    },
+    {
+      "global_no": 153,
+      "section_code": "14",
+      "section_name_or": "Sirna ibiddaa fi ittisa ibiddaa",
+      "section_name_am": "የእሳት ስርዓትና መከላከያ",
+      "section_name_en": "Fire safety system",
+      "item_no_in_section": 3,
+      "text_or": "Tarkaanfii safuu fi ittisaa ibiddaa (Fire Safety Plan) barreeffamee hojjettootaf beeksisaa ta'e qabu.",
+      "text_am": "የእሳት ስርዓትና መከላከያ",
+      "text_en": "A written Fire Safety Plan communicated to all staff.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 154,
+      "section_code": "14",
+      "section_name_or": "Sirna ibiddaa fi ittisa ibiddaa",
+      "section_name_am": "የእሳት ስርዓትና መከላከያ",
+      "section_name_en": "Fire safety system",
+      "item_no_in_section": 4,
+      "text_or": "Qabiyyee ibidda dhaamsuu (baaldariin, extinguiser) waliigalaa fi lakkoofsa isaa akka barbaachisummaa kutaaatti qindeessitame qaba.",
+      "text_am": "የእሳት ስርዓትና መከላከያ",
+      "text_en": "Fire-fighting equipment (blankets, extinguishers) in number and type appropriate to each area.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 155,
+      "section_code": "14",
+      "section_name_or": "Sirna ibiddaa fi ittisa ibiddaa",
+      "section_name_am": "የእሳት ስርዓትና መከላከያ",
+      "section_name_en": "Fire safety system",
+      "item_no_in_section": 5,
+      "text_or": "Iddoon walitti qabamus ibiddaa (assembly point) adda baasuu fi mallattoon isaa ifatti agarsiifame qaba.",
+      "text_am": "የእሳት ስርዓትና መከላከያ",
+      "text_en": "A designated fire assembly point, clearly signposted.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 156,
+      "section_code": "14",
+      "section_name_or": "Sirna ibiddaa fi ittisa ibiddaa",
+      "section_name_am": "የእሳት ስርዓትና መከላከያ",
+      "section_name_en": "Fire safety system",
+      "item_no_in_section": 6,
+      "text_or": "Qophiin fi sagantaan boocha ibiddaa (fire drill) waggaatti guyyoota 2 hojjetamee galmeessifama.",
+      "text_am": "የእሳት ስርዓትና መከላከያ",
+      "text_en": "A fire drill is conducted and documented at least twice a year.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 157,
+      "section_code": "15",
+      "section_name_or": "Tajaajila gargaarsaa",
+      "section_name_am": "ተጨማሪ አገልግሎቶች",
+      "section_name_en": "Additional services",
+      "item_no_in_section": 1,
+      "text_or": "Tokkoon tokkoon hoteelaa yoo humni ibsaa addaan cite humni akka kennu jenereetarii sadarkaa isaa eeggate qaba.",
+      "text_am": "ተጨማሪ አገልግሎቶች",
+      "text_en": "Each hotel has a standby generator sized to its level if mains power is interrupted.",
+      "mandatory": false,
+      "weight": 2
+    },
+    {
+      "global_no": 158,
+      "section_code": "15",
+      "section_name_or": "Tajaajila gargaarsaa",
+      "section_name_am": "ተጨማሪ አገልግሎቶች",
+      "section_name_en": "Additional services",
+      "item_no_in_section": 2,
+      "text_or": "Oomishaalee keessummootaa qulqullina olaanaa qaban adda addaa kanneen akka soofaa, DVD, kitaabota, barruulee, gaazexaa, minjaala dachaafamuu danda'u, meeshaalee suphaa, kophee qulqulleessan, karameellaa, chokoleetii, kukii fi crackers dabalatee dhiyeessuu.",
+      "text_am": "ተጨማሪ አገልግሎቶች",
+      "text_en": "A range of high-quality guest amenities such as soap, DVD, books, magazines, newspapers, extra pillows, cleaning items, shoe-cleaner, sweets, chocolate, cookies and crackers.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 159,
+      "section_code": "15",
+      "section_name_or": "Tajaajila gargaarsaa",
+      "section_name_am": "ተጨማሪ አገልግሎቶች",
+      "section_name_en": "Additional services",
+      "item_no_in_section": 3,
+      "text_or": "Odeeffannoon turistiidhaaf barbaachisu hundi kitaabota, birooshura fi meeshaalee elektirooniksii odeeffannoo dabarsan biroo akkasumas kutaa ciisichaa keessummootaa, kutaa boqonnaa, kutaa boqonnaa fi bakka simannaa keessatti argamu qaba.",
+      "text_am": "ተጨማሪ አገልግሎቶች",
+      "text_en": "All tourist-relevant information - books, brochures and electronic information media - is available in guest rooms, rest areas, and the reception.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 160,
+      "section_code": "15",
+      "section_name_or": "Tajaajila gargaarsaa",
+      "section_name_am": "ተጨማሪ አገልግሎቶች",
+      "section_name_en": "Additional services",
+      "item_no_in_section": 4,
+      "text_or": "Taankii kuusaa bishaanii qulqulluu fi gahaa ta'ee fi yoo hanqinni bishaanii yoo mudate yoo xiqqaate guyyoota shan dhiyeessii kennuu danda'u qaba.",
+      "text_am": "ተጨማሪ አገልግሎቶች",
+      "text_en": "A clean, adequate water-storage tank that can supply at least five days of water if a shortage occurs.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 161,
+      "section_code": "15",
+      "section_name_or": "Tajaajila gargaarsaa",
+      "section_name_am": "ተጨማሪ አገልግሎቶች",
+      "section_name_en": "Additional services",
+      "item_no_in_section": 5,
+      "text_or": "Sirna qabeenya keessummootaa bade fi dagatame kuusuu fi qabachuu.",
+      "text_am": "ተጨማሪ አገልግሎቶች",
+      "text_en": "A system for storing and holding lost or forgotten guest property.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 162,
+      "section_code": "15",
+      "section_name_or": "Tajaajila gargaarsaa",
+      "section_name_am": "ተጨማሪ አገልግሎቶች",
+      "section_name_en": "Additional services",
+      "item_no_in_section": 6,
+      "text_or": "Yoo xiqqaate wiilcheeriin tokko kan bakka namoonni baay'inaan argamanitti muuziqaa mi'aa mijaawaa ta'eef gaaffii irratti kennamuu danda'u.",
+      "text_am": "ተጨማሪ አገልግሎቶች",
+      "text_en": "At least one wheelchair available on request for places where many people gather.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 163,
+      "section_code": "15",
+      "section_name_or": "Tajaajila gargaarsaa",
+      "section_name_am": "ተጨማሪ አገልግሎቶች",
+      "section_name_en": "Additional services",
+      "item_no_in_section": 7,
+      "text_or": "Tajaajila saawunaa, jiminaaziyeemii, danfaa dhiqannaa fi masaajii, dhiiraa fi dubartootaaf adda.",
+      "text_am": "ተጨማሪ አገልግሎቶች",
+      "text_en": "Sauna, gym, steam-bath and massage services, separate for men and women.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 164,
+      "section_code": "15",
+      "section_name_or": "Tajaajila gargaarsaa",
+      "section_name_am": "ተጨማሪ አገልግሎቶች",
+      "section_name_en": "Additional services",
+      "item_no_in_section": 8,
+      "text_or": "Siree fi firaasha gahaa qaba.",
+      "text_am": "ተጨማሪ አገልግሎቶች",
+      "text_en": "Adequate beds and bedding (for extra guests).",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 165,
+      "section_code": "15",
+      "section_name_or": "Tajaajila gargaarsaa",
+      "section_name_am": "ተጨማሪ አገልግሎቶች",
+      "section_name_en": "Additional services",
+      "item_no_in_section": 9,
+      "text_or": "Bakka tamboo xuuxuu fi hin xuuxne murtaa'e ifatti agarsiisuu.",
+      "text_am": "ተጨማሪ አገልግሎቶች",
+      "text_en": "Designated smoking and non-smoking areas are clearly indicated.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 166,
+      "section_code": "15",
+      "section_name_or": "Tajaajila gargaarsaa",
+      "section_name_am": "ተጨማሪ አገልግሎቶች",
+      "section_name_en": "Additional services",
+      "item_no_in_section": 10,
+      "text_or": "Bakki tapha ijoollee ni jira.",
+      "text_am": "ተጨማሪ አገልግሎቶች",
+      "text_en": "A children's play area is available.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 167,
+      "section_code": "15",
+      "section_name_or": "Tajaajila gargaarsaa",
+      "section_name_am": "ተጨማሪ አገልግሎቶች",
+      "section_name_en": "Additional services",
+      "item_no_in_section": 11,
+      "text_or": "Tajaajila adda addaa kan akka saaloonii miidhaginaa, mana miidhaginaa, mana daraaraa, mana keekii fi daabboo, akkasumas manneen daldalaa adda addaa qaba.",
+      "text_am": "ተጨማሪ አገልግሎቶች",
+      "text_en": "Various services such as a beauty salon, barber, florist, cake/bakery and various shops.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 168,
+      "section_code": "15",
+      "section_name_or": "Tajaajila gargaarsaa",
+      "section_name_am": "ተጨማሪ አገልግሎቶች",
+      "section_name_en": "Additional services",
+      "item_no_in_section": 12,
+      "text_or": "Taateewwan addaa guyyaa hoteelicha keessatti gaggeeffaman; Barreeffamoonni odeeffannoo waa'ee tajaajila kutaa gurgurtaa agarsiisan jiru.",
+      "text_am": "ተጨማሪ አገልግሎቶች",
+      "text_en": "Special events held at the hotel; information materials describing the services of the sales areas are available.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 169,
+      "section_code": "15",
+      "section_name_or": "Tajaajila gargaarsaa",
+      "section_name_am": "ተጨማሪ አገልግሎቶች",
+      "section_name_en": "Additional services",
+      "item_no_in_section": 13,
+      "text_or": "Tajaajila baankii hoteelichi kennu.",
+      "text_am": "ተጨማሪ አገልግሎቶች",
+      "text_en": "Banking service offered by the hotel.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 170,
+      "section_code": "15",
+      "section_name_or": "Tajaajila gargaarsaa",
+      "section_name_am": "ተጨማሪ አገልግሎቶች",
+      "section_name_en": "Additional services",
+      "item_no_in_section": 14,
+      "text_or": "Hoteela buufata xiyyaaraa, buufata xiyyaaraa hoteelaa tajaajila geejibaa bilisaa / kennuu kan danda'u.",
+      "text_am": "ተጨማሪ አገልግሎቶች",
+      "text_en": "Hotel airport shuttle service, free or paid.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 171,
+      "section_code": "15",
+      "section_name_or": "Tajaajila gargaarsaa",
+      "section_name_am": "ተጨማሪ አገልግሎቶች",
+      "section_name_en": "Additional services",
+      "item_no_in_section": 15,
+      "text_or": "Taaksii argachuun ykn bilbiluun mijataa dha.",
+      "text_am": "ተጨማሪ አገልግሎቶች",
+      "text_en": "Obtaining or calling a taxi is convenient.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 172,
+      "section_code": "16",
+      "section_name_or": "Dandeettii hojjettootaa",
+      "section_name_am": "የሰራተኞች ብቃት",
+      "section_name_en": "Staff competence",
+      "item_no_in_section": 1,
+      "text_or": "Hojjettoonni ogummaadhaan leenji'an, hojii sanaaf mijatan, sirna dhiheessi nyaataa fi dhugaatii sirrii ta'e hordofanii fi gahumsa, gad of deebisuu, ilaalchaa fi gahumsa barbaachisu, akkasumas amala gaarii qaban gahaadha.",
+      "text_am": "የሰራተኞች ብቃት",
+      "text_en": "Staff are professionally trained, suited to their role, follow proper food and drink service standards, and meet the requirements of competence, self-discipline, courtesy and efficiency, with good conduct.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 173,
+      "section_code": "16",
+      "section_name_or": "Dandeettii hojjettootaa",
+      "section_name_am": "የሰራተኞች ብቃት",
+      "section_name_en": "Staff competence",
+      "item_no_in_section": 2,
+      "text_or": "Hojjettoota hoteelaa hunda keessaa yoo xiqqaate %90 damee hojii isaanii irratti leenji'aniiru.",
+      "text_am": "የሰራተኞች ብቃት",
+      "text_en": "At least 90% of all hotel staff are trained in their field.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 174,
+      "section_code": "16",
+      "section_name_or": "Dandeettii hojjettootaa",
+      "section_name_am": "የሰራተኞች ብቃት",
+      "section_name_en": "Staff competence",
+      "item_no_in_section": 3,
+      "text_or": "Hogganaa Hoteelaa yoo xiqqaate digrii Manaajimantii Hoteelaa dhaabbata leenjii beekamtii qabu irraa fi muuxannoo hojii waggaa 5 kan qabu.",
+      "text_am": "የሰራተኞች ብቃት",
+      "text_en": "The Hotel Manager holds at least a degree in Hotel Management from a recognised training institution and has at least 5 years of experience.",
+      "mandatory": true,
+      "weight": 3
+    },
+    {
+      "global_no": 175,
+      "section_code": "17",
+      "section_name_or": "Tajaajila hojjettootaa",
+      "section_name_am": "የሰራተኞች አገልግሎት",
+      "section_name_en": "Staff services",
+      "item_no_in_section": 1,
+      "text_or": "Hojjettoonni hundi yeroo hunda qophii dhuunfaa isaanii eeguu qabu.",
+      "text_am": "የሰራተኞች አገልግሎት",
+      "text_en": "All staff must maintain personal grooming at all times.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 176,
+      "section_code": "17",
+      "section_name_or": "Tajaajila hojjettootaa",
+      "section_name_am": "የሰራተኞች አገልግሎት",
+      "section_name_en": "Staff services",
+      "item_no_in_section": 2,
+      "text_or": "Hojjettoonni tajaajila hoteelichaa uffata qulqullina qabu ni dhiyeessu.",
+      "text_am": "የሰራተኞች አገልግሎት",
+      "text_en": "Staff serving the hotel wear clean uniforms.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 177,
+      "section_code": "17",
+      "section_name_or": "Tajaajila hojjettootaa",
+      "section_name_am": "የሰራተኞች አገልግሎት",
+      "section_name_en": "Staff services",
+      "item_no_in_section": 3,
+      "text_or": "Hojjettoonni eenyummaa isaanii ibsu garaa isaanii irratti waraqaa eenyummaa / baajii / qabu.",
+      "text_am": "የሰራተኞች አገልግሎት",
+      "text_en": "Staff wear an ID badge / pin showing their identity.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 178,
+      "section_code": "17",
+      "section_name_or": "Tajaajila hojjettootaa",
+      "section_name_am": "የሰራተኞች አገልግሎት",
+      "section_name_en": "Staff services",
+      "item_no_in_section": 4,
+      "text_or": "Hojjettoota hoteelichaa uffata uffatan tokkoon tokkoon isaaniif locker tokko.",
+      "text_am": "የሰራተኞች አገልግሎት",
+      "text_en": "Each uniformed staff member has an individual locker.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 179,
+      "section_code": "17",
+      "section_name_or": "Tajaajila hojjettootaa",
+      "section_name_am": "የሰራተኞች አገልግሎት",
+      "section_name_en": "Staff services",
+      "item_no_in_section": 5,
+      "text_or": "Kutaan jijjiirraa dhiiraa fi dubartootaaf adda ta'e jira.",
+      "text_am": "የሰራተኞች አገልግሎት",
+      "text_en": "Separate male and female changing rooms.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 180,
+      "section_code": "17",
+      "section_name_or": "Tajaajila hojjettootaa",
+      "section_name_am": "የሰራተኞች አገልግሎት",
+      "section_name_en": "Staff services",
+      "item_no_in_section": 6,
+      "text_or": "Hojjettoota dhiiraa fi dubaraaf bishaan ho'aa fi qabbanaawaa addaan baasuu, shawaariin, harka dhiqannaa fi daawwitii mana fincaanii waraqaa mana fincaanii, saamunaa fi haalluu.",
+      "text_am": "የሰራተኞች አገልግሎት",
+      "text_en": "Separate hot and cold water for male and female staff, with shower, hand-wash, toilet paper, soap and towels.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 181,
+      "section_code": "17",
+      "section_name_or": "Tajaajila hojjettootaa",
+      "section_name_am": "የሰራተኞች አገልግሎት",
+      "section_name_en": "Staff services",
+      "item_no_in_section": 7,
+      "text_or": "Sadarkaa tajaajilaa fi baay'ina hojjettootaa irratti hundaa'uun hoteelichi konkolaataa geejjibaa hojjettootaaf ta'u qaba.",
+      "text_am": "የሰራተኞች አገልግሎት",
+      "text_en": "The hotel provides staff transport proportional to the service level and number of staff.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 182,
+      "section_code": "17",
+      "section_name_or": "Tajaajila hojjettootaa",
+      "section_name_am": "የሰራተኞች አገልግሎት",
+      "section_name_en": "Staff services",
+      "item_no_in_section": 8,
+      "text_or": "Manni nyaataa hojjettootaa haala gaariin kunuunfame, ijaaramee fi qindaa'ee fi yeroo tokkotti hojjettoota hojiirra jiran keessaa %50 keessummeessuu danda'u qaba.",
+      "text_am": "የሰራተኞች አገልግሎት",
+      "text_en": "A staff canteen, well-maintained and arranged, able to serve at least 50% of on-duty staff at a time.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 183,
+      "section_code": "18",
+      "section_name_or": "Odeeffannoo mirgaa fi dirqama hojjettootaa",
+      "section_name_am": "የሰራተኞች መብትና ግዴታ መረጃ",
+      "section_name_en": "Employee rights & information",
+      "item_no_in_section": 1,
+      "text_or": "Odeeffannoo (Employee hand book) hojjettoonni hoteelichaa mirgaa fi dirqama isaanii kan beekan, naamusaa fi seera hoggansa ogummaan barbaadu qaba.",
+      "text_am": "የሰራተኞች መብትና ግዴታ መረጃ",
+      "text_en": "An Employee Handbook informing hotel staff of their rights and duties, the code of conduct and the rules of professional management.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 184,
+      "section_code": "18",
+      "section_name_or": "Odeeffannoo mirgaa fi dirqama hojjettootaa",
+      "section_name_am": "የሰራተኞች መብትና ግዴታ መረጃ",
+      "section_name_en": "Employee rights & information",
+      "item_no_in_section": 2,
+      "text_or": "Sirna HR iftoomina qabu kan qacarrii, misooma, jijjiirraa, leenjii, hojii dhaabuu fi kkf. Maanuwaalii bulchiinsaa qaba.",
+      "text_am": "የሰራተኞች መብትና ግዴታ መረጃ",
+      "text_en": "A transparent HR system covering discipline, development, transfer, training, termination etc., with an administrative manual.",
+      "mandatory": true,
+      "weight": 2
+    },
+    {
+      "global_no": 185,
+      "section_code": "19",
+      "section_name_or": "Sirna to'annoo qulqullinaa tajaajilaa",
+      "section_name_am": "የአገልግሎት ጥራት ቁጥጥር ስርዓት",
+      "section_name_en": "Service quality-control system",
+      "item_no_in_section": 1,
+      "text_or": "Sirna to'annoo/sakatta'iinsa qulqullinaa sirnaan kan qindaa'e yoo ta'u, galmee fi sagantaan isaa barreeffamee hojjettootaaf beekkamtuu ta'e qaba.",
+      "text_am": "የአገልግሎት ጥራት ቁጥጥር ስርዓት",
+      "text_en": "A formal, integrated quality-assurance / monitoring system, with a written document and schedule communicated to staff.",
+      "mandatory": true,
+      "weight": 3
+    },
+    {
+      "global_no": 186,
+      "section_code": "19",
+      "section_name_or": "Sirna to'annoo qulqullinaa tajaajilaa",
+      "section_name_am": "የአገልግሎት ጥራት ቁጥጥር ስርዓት",
+      "section_name_en": "Service quality-control system",
+      "item_no_in_section": 2,
+      "text_or": "Galmee yaada keessummootaa (Guest feedback) kuusuu fi xiyyeeffannoo guddisuuf itti fayyadama.",
+      "text_am": "የአገልግሎት ጥራት ቁጥጥር ስርዓት",
+      "text_en": "A guest-feedback record is collected and used for improvement.",
+      "mandatory": false,
+      "weight": 1
+    },
+    {
+      "global_no": 187,
+      "section_code": "19",
+      "section_name_or": "Sirna to'annoo qulqullinaa tajaajilaa",
+      "section_name_am": "የአገልግሎት ጥራት ቁጥጥር ስርዓት",
+      "section_name_en": "Service quality-control system",
+      "item_no_in_section": 3,
+      "text_or": "Morkataa (auditor) keessoo ykn alaa waggaa tokkootti qulqullina hoteelichaa sakatta'a.",
+      "text_am": "የአገልግሎት ጥራት ቁጥጥር ስርዓት",
+      "text_en": "An internal or external auditor reviews hotel quality once a year.",
+      "mandatory": false,
+      "weight": 1
+    }
+  ]
+}
