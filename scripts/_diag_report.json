@@ -1,0 +1,25 @@
+{
+  "console": [],
+  "pageerrors": [],
+  "requests": [
+    {
+      "url": "file:///home/z/my-project/download/inspection_app.html",
+      "method": "GET",
+      "resource_type": "document",
+      "headers": {
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"143\", \"Chromium\";v=\"143\", \"Not A(Brand\";v=\"24\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"Linux\""
+      }
+    }
+  ],
+  "responses": [
+    {
+      "url": "file:///home/z/my-project/download/inspection_app.html",
+      "status": 200,
+      "status_text": "OK",
+      "resource_type": "document"
+    }
+  ],
+  "failed": []
+}
