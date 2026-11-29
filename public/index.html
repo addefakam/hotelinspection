@@ -8,10 +8,6 @@
 <title>Ethio Star · Hotel Inspection System</title>
 <style>
 
-  /* ============================================================
-     DESIGN TOKENS — z.ai aesthetic
-     Light surface · near-black ink · subtle borders · serif headings
-     ============================================================ */
   :root{
     --bg:#ffffff; --surface:#fafafa; --surface-2:#f5f5f4;
     --ink:#0d0d0d; --ink-2:#1a1a1a; --ink-mute:#5c5c5c; --ink-dim:#9b9b9b;
@@ -29,68 +25,41 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
-  body{
-    font-family:var(--sans); background:var(--bg); color:var(--ink);
-    line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
-    font-size:15px;
-  }
+  body{font-family:var(--sans); background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; font-size:15px}
 
-  /* ============================================================ SIDEBAR */
-  .sidebar{
-    position:fixed; top:0; left:0; bottom:0; width:var(--sidebar-w);
-    background:var(--surface); border-right:1px solid var(--line);
-    display:flex; flex-direction:column; padding:18px 14px; z-index:100;
-  }
+  /* SIDEBAR */
+  .sidebar{position:fixed; top:0; left:0; bottom:0; width:var(--sidebar-w); background:var(--surface); border-right:1px solid var(--line); display:flex; flex-direction:column; padding:18px 14px; z-index:100}
   .brand{display:flex; align-items:center; gap:11px; cursor:pointer; padding:8px 10px; margin-bottom:18px}
-  .brand-mark{
-    width:34px; height:34px; position:relative; flex-shrink:0;
-    background:linear-gradient(135deg,var(--gold) 0%,var(--gold-soft) 100%);
-    border-radius:10px; display:flex; align-items:center; justify-content:center;
-    color:#fff; font-size:18px; box-shadow:var(--shadow-sm);
-  }
+  .brand-mark{width:34px; height:34px; position:relative; flex-shrink:0; background:linear-gradient(135deg,var(--gold) 0%,var(--gold-soft) 100%); border-radius:10px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:18px; box-shadow:var(--shadow-sm)}
   .brand-text h1{font-family:var(--serif); font-size:16px; font-weight:700; letter-spacing:-.2px; color:var(--ink)}
   .brand-text p{font-size:10.5px; color:var(--ink-mute); letter-spacing:.3px}
   .nav-section-label{font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-dim); padding:14px 12px 6px; font-weight:600}
-  .nav-btns{display:flex; flex-direction:column; gap:2px; flex:1}
-  .nav-btns .btn{
-    width:100%; justify-content:flex-start; gap:10px; padding:9px 12px;
-    border-radius:var(--radius-xs); font-size:14px; font-weight:500;
-    background:transparent; border:1px solid transparent; color:var(--ink-mute);
-    text-align:left; transition:all .12s;
-  }
+  .nav-btns{display:flex; flex-direction:column; gap:2px; flex:1; overflow-y:auto}
+  .nav-btns .btn{width:100%; justify-content:flex-start; gap:10px; padding:9px 12px; border-radius:var(--radius-xs); font-size:14px; font-weight:500; background:transparent; border:1px solid transparent; color:var(--ink-mute); text-align:left; transition:all .12s}
   .nav-btns .btn:hover{background:var(--surface-2); color:var(--ink); transform:none; border-color:transparent}
   .nav-btns .btn.active{background:var(--surface-2); color:var(--ink); font-weight:600}
   .nav-btns .btn .ic{font-size:16px; width:18px; text-align:center; opacity:.7}
   .nav-btns .btn-primary{background:var(--ink); color:#fff; border-color:var(--ink); margin-top:8px; justify-content:center; font-weight:600}
   .nav-btns .btn-primary:hover{background:var(--ink-2); color:#fff}
+  .nav-btns .btn-admin .ic{color:var(--gold)}
   .sidebar-foot{padding-top:12px; border-top:1px solid var(--line); margin-top:8px}
-
-  /* DB badge in sidebar footer */
-  .db-badge{
-    display:flex; align-items:center; gap:8px;
-    padding:8px 12px; border-radius:var(--radius-xs);
-    font-size:12px; font-weight:500;
-    background:var(--surface-2); color:var(--ink-mute);
-    border:1px solid var(--line); cursor:default; user-select:none; transition:all .2s;
-  }
+  .user-chip{display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:var(--radius-xs); margin-bottom:8px}
+  .user-avatar{width:32px; height:32px; border-radius:50%; background:var(--surface-2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-weight:600; font-size:13px; color:var(--ink); flex-shrink:0}
+  .user-chip .info{flex:1; min-width:0}
+  .user-chip .info .nm{font-size:13px; font-weight:600; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .user-chip .info .rl{font-size:11px; color:var(--ink-dim); text-transform:capitalize}
+  .db-badge{display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:var(--radius-xs); font-size:12px; font-weight:500; background:var(--surface-2); color:var(--ink-mute); border:1px solid var(--line); cursor:default; user-select:none; transition:all .2s}
   .db-badge .db-dot{width:7px; height:7px; border-radius:50%; background:var(--ink-dim); flex-shrink:0}
-  .db-badge.db-unknown{color:var(--ink-mute)}
   .db-badge.db-unknown .db-dot{background:var(--warn); animation:pulse 1.4s infinite}
   .db-badge.db-ok{color:var(--ok); background:rgba(22,163,74,.06); border-color:rgba(22,163,74,.2)}
   .db-badge.db-ok .db-dot{background:var(--ok)}
   .db-badge.db-warn{color:var(--warn); background:rgba(217,119,6,.06); border-color:rgba(217,119,6,.2)}
   .db-badge.db-warn .db-dot{background:var(--warn)}
-  .db-badge.db-off{color:var(--ink-dim); background:var(--surface-2)}
   .db-badge.db-off .db-dot{background:var(--ink-dim)}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
-  /* buttons (shared) */
-  .btn{
-    font-family:var(--sans); font-size:14px; font-weight:500;
-    padding:8px 14px; border-radius:var(--radius-xs); cursor:pointer;
-    border:1px solid var(--line-strong); background:var(--surface); color:var(--ink);
-    transition:all .15s ease; white-space:nowrap; display:inline-flex; align-items:center; gap:6px;
-  }
+  /* BUTTONS */
+  .btn{font-family:var(--sans); font-size:14px; font-weight:500; padding:8px 14px; border-radius:var(--radius-xs); cursor:pointer; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); transition:all .15s ease; white-space:nowrap; display:inline-flex; align-items:center; gap:6px}
   .btn:hover{background:var(--surface-2); border-color:var(--ink-dim); transform:none}
   .btn-primary{background:var(--ink); border-color:var(--ink); color:#fff; font-weight:600}
   .btn-primary:hover{background:var(--ink-2); color:#fff; box-shadow:var(--shadow)}
@@ -99,42 +68,46 @@
   .btn-danger{border-color:rgba(220,38,38,.3); color:var(--bad); background:transparent}
   .btn-danger:hover{background:var(--bad); color:#fff; border-color:var(--bad)}
   .btn-sm{padding:6px 11px; font-size:13px}
+  .btn:disabled{opacity:.5; cursor:not-allowed}
 
-  /* ============================================================ MAIN */
-  .main{
-    margin-left:var(--sidebar-w); min-height:100vh;
-    display:flex; flex-direction:column;
-  }
-  .topbar{
-    position:sticky; top:0; z-index:50;
-    background:rgba(255,255,255,.82); backdrop-filter:blur(18px);
-    border-bottom:1px solid var(--line);
-    padding:14px 32px; display:flex; align-items:center; gap:14px;
-  }
+  /* MAIN */
+  .main{margin-left:var(--sidebar-w); min-height:100vh; display:flex; flex-direction:column}
+  .topbar{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.82); backdrop-filter:blur(18px); border-bottom:1px solid var(--line); padding:14px 32px; display:flex; align-items:center; gap:14px}
   .topbar .page-title{font-family:var(--serif); font-size:18px; font-weight:600; color:var(--ink)}
   .topbar .page-sub{font-size:12.5px; color:var(--ink-mute)}
   .topbar-spacer{flex:1}
   .wrap{max-width:880px; margin:0 auto; padding:32px 28px 100px; width:100%; flex:1}
-
   .view{display:none; animation:fade .3s ease}
   .view.active{display:block}
   @keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:translateY(0)}}
-
-  /* mobile sidebar toggle */
   .menu-toggle{display:none; background:transparent; border:none; font-size:20px; cursor:pointer; padding:4px 8px; color:var(--ink)}
-  @media(max-width:900px){
-    .sidebar{transform:translateX(-100%); transition:transform .25s ease; box-shadow:var(--shadow)}
-    .sidebar.open{transform:translateX(0)}
-    .main{margin-left:0}
-    .menu-toggle{display:block}
-    .wrap{padding:20px 16px 80px}
-  }
+  @media(max-width:900px){.sidebar{transform:translateX(-100%); transition:transform .25s ease; box-shadow:var(--shadow)} .sidebar.open{transform:translateX(0)} .main{margin-left:0} .menu-toggle{display:block} .wrap{padding:20px 16px 80px}}
 
-  /* ============================================================ HERO */
-  .hero{
-    border-radius:var(--radius); padding:44px 38px; margin-bottom:28px;
-    background:var(--surface); border:1px solid var(--line);
-  }
+  /* AUTH VIEW */
+  .auth-screen{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; background:var(--surface)}
+  .auth-card{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:40px 36px; max-width:440px; width:100%; box-shadow:var(--shadow)}
+  .auth-brand{display:flex; align-items:center; gap:12px; justify-content:center; margin-bottom:8px}
+  .auth-brand .brand-mark{width:40px; height:40px; font-size:20px}
+  .auth-brand h1{font-family:var(--serif); font-size:20px; font-weight:700; color:var(--ink)}
+  .auth-sub{text-align:center; color:var(--ink-mute); font-size:13px; margin-bottom:24px}
+  .auth-tabs{display:flex; gap:4px; background:var(--surface-2); border-radius:var(--radius-xs); padding:4px; margin-bottom:22px}
+  .auth-tab{flex:1; padding:8px; border:none; background:transparent; cursor:pointer; border-radius:6px; font-size:14px; font-weight:500; color:var(--ink-mute); transition:all .15s; font-family:var(--sans)}
+  .auth-tab.active{background:var(--bg); color:var(--ink); box-shadow:var(--shadow-sm)}
+  .auth-note{background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius-xs); padding:10px 12px; font-size:12px; color:var(--ink-mute); margin-top:16px; line-height:1.5}
+  .auth-note code{font-family:var(--mono); background:var(--bg); padding:1px 5px; border-radius:4px; font-size:11px; color:var(--ink)}
+
+  /* FORM FIELDS */
+  .field-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px}
+  .field{display:flex; flex-direction:column; gap:5px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:11px; letter-spacing:.5px; text-transform:uppercase; color:var(--ink-dim); font-weight:600}
+  .field input, .field select, .field textarea{background:var(--bg); border:1px solid var(--line-strong); border-radius:var(--radius-xs); padding:9px 12px; color:var(--ink); font-family:var(--sans); font-size:14px; transition:border-color .15s; width:100%}
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--accent-deep); box-shadow:0 0 0 3px rgba(128,190,255,.15)}
+  .field input::placeholder{color:var(--ink-dim)}
+  .field .hint{font-size:11px; color:var(--ink-dim); margin-top:2px}
+
+  /* HERO */
+  .hero{border-radius:var(--radius); padding:44px 38px; margin-bottom:28px; background:var(--surface); border:1px solid var(--line)}
   .hero-eyebrow{font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--ink-dim); margin-bottom:14px; font-weight:600}
   .hero h2{font-family:var(--serif); font-size:clamp(26px,4vw,40px); font-weight:700; line-height:1.15; margin-bottom:14px; color:var(--ink); letter-spacing:-.5px}
   .hero h2 em{font-style:normal; color:var(--gold)}
@@ -144,34 +117,31 @@
   .stat-num{font-family:var(--serif); font-size:28px; font-weight:700; color:var(--ink); line-height:1; letter-spacing:-.5px}
   .stat-lbl{font-size:11px; color:var(--ink-mute); letter-spacing:.5px; text-transform:uppercase; margin-top:5px; font-weight:500}
 
-  /* ============================================================ CARDS */
+  /* CARDS */
   .grid{display:grid; gap:16px}
   .grid-2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
   .grid-3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
   .card{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:24px; transition:all .18s ease}
   .card:hover{border-color:var(--line-strong); box-shadow:var(--shadow)}
-  .card-ic{width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center;
-    background:var(--surface-2); border:1px solid var(--line); font-size:20px; margin-bottom:14px; color:var(--gold)}
+  .card-ic{width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:var(--surface-2); border:1px solid var(--line); font-size:20px; margin-bottom:14px; color:var(--gold)}
   .card h3{font-family:var(--serif); font-size:18px; font-weight:700; margin-bottom:7px; color:var(--ink); letter-spacing:-.2px}
   .card p{font-size:13.5px; color:var(--ink-mute); margin-bottom:14px}
   .card-meta{font-size:11px; color:var(--ink-dim); letter-spacing:.8px; text-transform:uppercase; font-weight:600}
 
-  /* ============================================================ SECTIONS INDEX */
+  /* SECTION HEAD */
   .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:22px; gap:16px; flex-wrap:wrap}
   .section-head h2{font-family:var(--serif); font-size:24px; color:var(--ink); font-weight:700; letter-spacing:-.3px}
   .section-head .sub{color:var(--ink-mute); font-size:13px; margin-top:2px}
-  .pill{
-    display:inline-block; padding:3px 9px; border-radius:12px; font-size:10.5px; font-weight:600;
-    letter-spacing:.3px; text-transform:uppercase; border:1px solid var(--line); color:var(--ink-mute);
-  }
+  .pill{display:inline-block; padding:3px 9px; border-radius:12px; font-size:10.5px; font-weight:600; letter-spacing:.3px; text-transform:uppercase; border:1px solid var(--line); color:var(--ink-mute)}
   .pill-mand{background:rgba(220,38,38,.06); border-color:rgba(220,38,38,.2); color:var(--bad)}
   .pill-ok{background:rgba(22,163,74,.06); border-color:rgba(22,163,74,.2); color:var(--ok)}
+  .pill-admin{background:rgba(184,134,11,.08); border-color:rgba(184,134,11,.25); color:var(--gold)}
+  .pill-active{background:rgba(22,163,74,.08); border-color:rgba(22,163,74,.2); color:var(--ok)}
+  .pill-disabled{background:var(--surface-2); border-color:var(--line); color:var(--ink-dim)}
 
+  /* SEC GRID + CARDS */
   .sec-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px}
-  .sec-card{
-    background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-sm);
-    padding:18px; cursor:pointer; transition:all .18s ease; position:relative; overflow:hidden;
-  }
+  .sec-card{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-sm); padding:18px; cursor:pointer; transition:all .18s ease; position:relative; overflow:hidden}
   .sec-card::before{content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--gold); opacity:0; transition:opacity .18s}
   .sec-card:hover{border-color:var(--line-strong); box-shadow:var(--shadow)}
   .sec-card:hover::before{opacity:1}
@@ -181,53 +151,25 @@
   .sec-foot{display:flex; gap:8px; align-items:center; font-size:11px; color:var(--ink-dim); flex-wrap:wrap}
   .sec-foot span b{color:var(--ink); font-weight:600}
 
-  /* ============================================================ INSPECTION FORM */
-  .form-head{
-    background:var(--surface); border:1px solid var(--line);
-    border-radius:var(--radius); padding:26px; margin-bottom:22px;
-  }
+  /* INSPECTION FORM */
+  .form-head{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px; margin-bottom:22px}
   .form-head h2{font-family:var(--serif); font-size:22px; color:var(--ink); margin-bottom:5px; font-weight:700; letter-spacing:-.3px}
   .form-head .meta{color:var(--ink-mute); font-size:13px}
-  .field-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:16px}
-  .field{display:flex; flex-direction:column; gap:5px}
-  .field label{font-size:11px; letter-spacing:.5px; text-transform:uppercase; color:var(--ink-dim); font-weight:600}
-  .field input, .field select, .field textarea{
-    background:var(--bg); border:1px solid var(--line-strong); border-radius:var(--radius-xs);
-    padding:9px 12px; color:var(--ink); font-family:var(--sans); font-size:14px;
-    transition:border-color .15s; width:100%;
-  }
-  .field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--accent-deep); box-shadow:0 0 0 3px rgba(128,190,255,.15)}
-  .field input::placeholder{color:var(--ink-dim)}
-
-  /* progress bar */
-  .progress-wrap{
-    position:sticky; top:72px; z-index:40;
-    background:rgba(255,255,255,.92); backdrop-filter:blur(14px);
-    border:1px solid var(--line); border-radius:var(--radius); padding:16px 22px; margin-bottom:22px;
-    display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center;
-  }
+  .progress-wrap{position:sticky; top:72px; z-index:40; background:rgba(255,255,255,.92); backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:var(--radius); padding:16px 22px; margin-bottom:22px; display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center}
   .progress-info{display:flex; gap:20px; flex-wrap:wrap; font-size:13px; align-items:baseline}
   .progress-info b{font-family:var(--serif); font-size:18px; color:var(--ink); margin-right:4px; font-weight:700}
   .progress-info span{color:var(--ink-mute)}
   .progress-bar{height:6px; background:var(--surface-2); border-radius:3px; overflow:hidden; margin-top:9px}
   .progress-fill{height:100%; background:var(--ink); transition:width .4s ease; width:0%}
 
-  /* criterion rows */
+  /* CRITERION ROWS */
   .crit-section{margin-bottom:30px}
-  .crit-section-h{
-    display:flex; align-items:center; gap:14px; padding:13px 16px;
-    background:var(--surface); border-radius:var(--radius-sm);
-    border:1px solid var(--line); margin-bottom:4px;
-  }
+  .crit-section-h{display:flex; align-items:center; gap:14px; padding:13px 16px; background:var(--surface); border-radius:var(--radius-sm); border:1px solid var(--line); margin-bottom:4px}
   .crit-section-h .code{font-family:var(--mono); color:var(--gold); font-weight:600; font-size:13px}
   .crit-section-h .name{font-family:var(--serif); color:var(--ink); font-size:15px; font-weight:600; flex:1}
   .crit-section-h .name small{display:block; font-family:var(--sans); font-size:11px; color:var(--ink-mute); font-weight:400; margin-top:1px}
   .crit-section-h .cnt{font-size:11px; color:var(--ink-dim); text-align:right}
-
-  .crit-row{
-    display:grid; grid-template-columns:36px 1fr auto; gap:14px; align-items:start;
-    padding:14px 16px; border-bottom:1px solid var(--line); transition:background .12s;
-  }
+  .crit-row{display:grid; grid-template-columns:36px 1fr auto; gap:14px; align-items:start; padding:14px 16px; border-bottom:1px solid var(--line); transition:background .12s}
   .crit-row:hover{background:var(--surface)}
   .crit-row.answered-yes{background:rgba(22,163,74,.03)}
   .crit-row.answered-no{background:rgba(220,38,38,.03)}
@@ -235,30 +177,18 @@
   .crit-text{font-size:14px; line-height:1.55}
   .crit-text .or{color:var(--ink); display:block; margin-bottom:2px}
   .crit-text .en{color:var(--ink-mute); font-size:12.5px; font-style:italic}
-  .crit-text .badge{
-    display:inline-block; margin-left:8px; padding:1px 7px; border-radius:8px; font-size:9.5px;
-    font-weight:700; letter-spacing:.5px; text-transform:uppercase; vertical-align:middle;
-  }
+  .crit-text .badge{display:inline-block; margin-left:8px; padding:1px 7px; border-radius:8px; font-size:9.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; vertical-align:middle}
   .badge-mand{background:rgba(220,38,38,.08); color:var(--bad); border:1px solid rgba(220,38,38,.2)}
   .crit-actions{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
-  .rbtn{
-    width:38px; height:38px; border-radius:var(--radius-xs); border:1px solid var(--line-strong); cursor:pointer;
-    background:var(--bg); color:var(--ink-mute); font-size:14px; font-weight:600; transition:all .12s;
-    display:flex; align-items:center; justify-content:center;
-  }
+  .rbtn{width:38px; height:38px; border-radius:var(--radius-xs); border:1px solid var(--line-strong); cursor:pointer; background:var(--bg); color:var(--ink-mute); font-size:14px; font-weight:600; transition:all .12s; display:flex; align-items:center; justify-content:center}
   .rbtn:hover{border-color:var(--ink-dim); background:var(--surface-2)}
   .rbtn[data-r="yes"].sel{background:var(--ok); color:#fff; border-color:var(--ok)}
   .rbtn[data-r="no"].sel{background:var(--bad); color:#fff; border-color:var(--bad)}
   .rbtn[data-r="na"].sel{background:var(--ink-mute); color:#fff; border-color:var(--ink-mute)}
-  .crit-note{
-    grid-column:2 / 4; margin-top:8px;
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-xs);
-    padding:8px 12px; color:var(--ink); font-size:13px; width:100%; font-family:var(--sans);
-    resize:vertical;
-  }
+  .crit-note{grid-column:2 / 4; margin-top:8px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-xs); padding:8px 12px; color:var(--ink); font-size:13px; width:100%; font-family:var(--sans); resize:vertical}
   .crit-note:focus{outline:none; border-color:var(--accent-deep); box-shadow:0 0 0 3px rgba(128,190,255,.15)}
 
-  /* findings */
+  /* FINDINGS */
   .findings{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px}
   @media(max-width:700px){.findings{grid-template-columns:1fr}}
   .finding-box{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
@@ -266,22 +196,12 @@
   .finding-box h4 .dot{width:9px; height:9px; border-radius:50%}
   .finding-box.strength h4 .dot{background:var(--ok)}
   .finding-box.correction h4 .dot{background:var(--warn)}
-  .finding-box textarea{
-    width:100%; min-height:110px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-xs);
-    padding:11px; color:var(--ink); font-family:var(--sans); font-size:14px; resize:vertical;
-  }
+  .finding-box textarea{width:100%; min-height:110px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-xs); padding:11px; color:var(--ink); font-family:var(--sans); font-size:14px; resize:vertical}
   .finding-box textarea:focus{outline:none; border-color:var(--accent-deep); box-shadow:0 0 0 3px rgba(128,190,255,.15)}
 
-  /* score panel */
-  .score-panel{
-    background:var(--surface); border:1px solid var(--line);
-    border-radius:var(--radius); padding:32px; margin-top:24px; text-align:center;
-  }
-  .score-panel .ring{
-    width:150px; height:150px; margin:0 auto 16px; position:relative;
-    border-radius:50%; display:flex; align-items:center; justify-content:center;
-    background:conic-gradient(var(--gold) calc(var(--p,0)*1%), var(--surface-2) 0);
-  }
+  /* SCORE PANEL */
+  .score-panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:32px; margin-top:24px; text-align:center}
+  .score-panel .ring{width:150px; height:150px; margin:0 auto 16px; position:relative; border-radius:50%; display:flex; align-items:center; justify-content:center; background:conic-gradient(var(--gold) calc(var(--p,0)*1%), var(--surface-2) 0)}
   .score-panel .ring::before{content:''; position:absolute; inset:12px; border-radius:50%; background:var(--bg)}
   .score-panel .ring .val{position:relative; font-family:var(--serif); font-size:38px; font-weight:700; color:var(--ink); letter-spacing:-1px}
   .score-panel .ring .val small{font-size:15px; color:var(--ink-mute)}
@@ -294,12 +214,9 @@
   .score-breakdown .b .n{font-family:var(--serif); font-size:20px; color:var(--ink); font-weight:700}
   .score-breakdown .b .l{font-size:10.5px; color:var(--ink-mute); letter-spacing:.5px; text-transform:uppercase; margin-top:2px; font-weight:500}
 
-  /* inspections list */
+  /* INSPECTIONS LIST */
   .insp-list{display:grid; gap:10px}
-  .insp-item{
-    background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-sm); padding:16px 20px;
-    display:grid; grid-template-columns:1fr auto auto; gap:14px; align-items:center; cursor:pointer; transition:all .15s;
-  }
+  .insp-item{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-sm); padding:16px 20px; display:grid; grid-template-columns:1fr auto auto; gap:14px; align-items:center; cursor:pointer; transition:all .15s}
   .insp-item:hover{border-color:var(--line-strong); box-shadow:var(--shadow); transform:translateX(2px)}
   .insp-item .h{font-family:var(--serif); font-size:16px; color:var(--ink); font-weight:600}
   .insp-item .m{font-size:12px; color:var(--ink-mute); margin-top:2px}
@@ -314,31 +231,61 @@
   .empty .ic{font-size:42px; margin-bottom:12px; opacity:.3}
   .empty h3{font-family:var(--serif); color:var(--ink); font-size:18px; font-weight:600}
 
-  /* modal */
-  .modal-bg{
-    position:fixed; inset:0; background:rgba(13,13,13,.4); backdrop-filter:blur(4px);
-    z-index:200; display:none; align-items:center; justify-content:center; padding:20px;
-  }
+  /* MODAL */
+  .modal-bg{position:fixed; inset:0; background:rgba(13,13,13,.4); backdrop-filter:blur(4px); z-index:200; display:none; align-items:center; justify-content:center; padding:20px}
   .modal-bg.show{display:flex}
-  .modal{
-    background:var(--bg); border:1px solid var(--line); border-radius:var(--radius);
-    max-width:520px; width:100%; padding:28px; box-shadow:var(--shadow);
-  }
+  .modal{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); max-width:560px; width:100%; padding:28px; box-shadow:var(--shadow); max-height:90vh; overflow-y:auto}
   .modal h3{font-family:var(--serif); font-size:20px; margin-bottom:8px; color:var(--ink); font-weight:700}
   .modal p{color:var(--ink-mute); font-size:14px; margin-bottom:20px; line-height:1.6}
-  .modal-actions{display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap}
+  .modal-actions{display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:20px}
 
-  /* toast */
-  .toast{
-    position:fixed; bottom:24px; right:24px; z-index:300;
-    background:var(--ink); border:1px solid var(--ink-2); border-radius:var(--radius-xs);
-    padding:13px 18px; color:#fff; font-size:14px; box-shadow:var(--shadow);
-    transform:translateY(120%); transition:transform .35s cubic-bezier(.4,1.4,.5,1); max-width:340px;
-  }
+  /* TOAST */
+  .toast{position:fixed; bottom:24px; right:24px; z-index:300; background:var(--ink); border:1px solid var(--ink-2); border-radius:var(--radius-xs); padding:13px 18px; color:#fff; font-size:14px; box-shadow:var(--shadow); transform:translateY(120%); transition:transform .35s cubic-bezier(.4,1.4,.5,1); max-width:340px}
   .toast.show{transform:translateY(0)}
   .toast.ok{border-color:var(--ok)} .toast.bad{border-color:var(--bad)}
 
-  /* responsive */
+  /* ADMIN TABLE */
+  .admin-table{width:100%; border-collapse:collapse; font-size:13.5px}
+  .admin-table th{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line-strong); font-size:11px; letter-spacing:.5px; text-transform:uppercase; color:var(--ink-dim); font-weight:600; white-space:nowrap}
+  .admin-table td{padding:11px 12px; border-bottom:1px solid var(--line); color:var(--ink); vertical-align:middle}
+  .admin-table tr:hover td{background:var(--surface)}
+  .admin-table .nm{font-weight:600}
+  .admin-table .em{color:var(--ink-mute); font-size:12.5px}
+  .admin-table .actions{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--bg)}
+
+  /* CRITERIA EDITOR */
+  .editor-section{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-sm); margin-bottom:14px; overflow:hidden}
+  .editor-section-h{display:flex; align-items:center; gap:10px; padding:12px 16px; background:var(--surface); border-bottom:1px solid var(--line); cursor:pointer}
+  .editor-section-h .code{font-family:var(--mono); font-size:12px; color:var(--gold); font-weight:600; width:60px}
+  .editor-section-h .name{font-family:var(--serif); font-size:15px; font-weight:600; color:var(--ink); flex:1}
+  .editor-section-h .cnt{font-size:11px; color:var(--ink-dim)}
+  .editor-section-h .chev{color:var(--ink-dim); transition:transform .2s}
+  .editor-section.open .editor-section-h .chev{transform:rotate(90deg)}
+  .editor-section-body{display:none; padding:8px 0}
+  .editor-section.open .editor-section-body{display:block}
+  .editor-section-meta{padding:10px 16px; display:grid; grid-template-columns:1fr 1fr 80px; gap:10px; background:var(--surface-2); border-bottom:1px solid var(--line)}
+  .editor-section-meta .field{gap:3px}
+  .editor-section-meta .field label{font-size:10px}
+  .editor-section-meta .field input{padding:6px 10px; font-size:13px}
+  .editor-crit{display:grid; grid-template-columns:1fr 70px 70px 32px; gap:10px; padding:10px 16px; border-bottom:1px solid var(--line); align-items:start}
+  .editor-crit:last-child{border-bottom:none}
+  .editor-crit .txt{display:flex; flex-direction:column; gap:4px}
+  .editor-crit .txt textarea{width:100%; border:1px solid var(--line); border-radius:6px; padding:6px 8px; font-size:12.5px; font-family:var(--sans); resize:vertical; min-height:36px; background:var(--bg)}
+  .editor-crit .txt textarea:focus{outline:none; border-color:var(--accent-deep)}
+  .editor-crit .txt .en{font-size:11px; color:var(--ink-dim)}
+  .editor-crit .num-input{width:100%; border:1px solid var(--line); border-radius:6px; padding:6px 8px; font-size:13px; text-align:center; font-family:var(--mono)}
+  .editor-crit .num-input:focus{outline:none; border-color:var(--accent-deep)}
+  .editor-crit .mand-check{display:flex; align-items:center; justify-content:center; height:32px}
+  .editor-crit .mand-check input{width:18px; height:18px; cursor:pointer; accent-color:var(--bad)}
+  .editor-crit .del-btn{width:32px; height:32px; border:1px solid var(--line); background:var(--bg); border-radius:6px; cursor:pointer; color:var(--ink-dim); font-size:14px; display:flex; align-items:center; justify-content:center}
+  .editor-crit .del-btn:hover{background:rgba(220,38,38,.08); color:var(--bad); border-color:rgba(220,38,38,.3)}
+  .editor-crit-label{padding:0 16px 6px; font-size:10px; text-transform:uppercase; letter-spacing:.5px; color:var(--ink-dim); font-weight:600; display:grid; grid-template-columns:1fr 70px 70px 32px; gap:10px}
+  .editor-toolbar{display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-bottom:16px; padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm)}
+  .editor-toolbar .info{font-size:12px; color:var(--ink-mute)}
+  .editor-toolbar .info b{color:var(--ink); font-weight:600}
+
+  /* RESPONSIVE */
   @media(max-width:640px){
     .wrap{padding:18px 14px 70px}
     .hero{padding:32px 22px}
@@ -348,9 +295,10 @@
     .progress-wrap{grid-template-columns:1fr}
     .insp-item{grid-template-columns:1fr; gap:10px}
     .topbar{padding:12px 18px}
+    .editor-crit{grid-template-columns:1fr; gap:6px}
+    .editor-crit-label{display:none}
+    .editor-section-meta{grid-template-columns:1fr}
   }
-
-  /* utility */
   .hidden{display:none !important}
   .muted{color:var(--ink-mute)}
   .gold{color:var(--gold)}
@@ -359,7 +307,57 @@
 </head>
 <body>
 
-<!-- ===================== SIDEBAR ===================== -->
+<!-- ===================== AUTH SCREEN ===================== -->
+<div id="authScreen" class="auth-screen hidden">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-mark">★</div>
+      <h1>Ethio Star</h1>
+    </div>
+    <div class="auth-sub">Hotel Inspection System · Ministry of Tourism</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Sign in</button>
+      <button class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">Register</button>
+    </div>
+
+    <!-- LOGIN -->
+    <form id="loginForm" class="field-grid" style="grid-template-columns:1fr" onsubmit="return doLogin(event)">
+      <div class="field full"><label>Email</label><input type="email" id="loginEmail" required placeholder="you@example.com"></div>
+      <div class="field full"><label>Password</label><input type="password" id="loginPwd" required placeholder="••••••••"></div>
+      <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center; margin-top:4px">Sign in</button>
+    </form>
+
+    <!-- REGISTER -->
+    <form id="registerForm" class="field-grid hidden" style="grid-template-columns:1fr" onsubmit="return doRegister(event)">
+      <div class="field full"><label>Full name</label><input type="text" id="regName" required placeholder="Abebe Bekele"></div>
+      <div class="field full"><label>Email</label><input type="email" id="regEmail" required placeholder="you@example.com"></div>
+      <div class="field full"><label>Phone</label><input type="tel" id="regPhone" placeholder="+251 9xx xxx xxx"></div>
+      <div class="field full"><label>Region</label>
+        <select id="regRegion" required>
+          <option value="">Select region…</option>
+          <option>Addis Ababa</option><option>Oromia</option><option>Amhara</option>
+          <option>Tigray</option><option>SNNPR</option><option>Somali</option>
+          <option>Afar</option><option>Benishangul-Gumuz</option><option>Gambela</option>
+          <option>Harari</option><option>Dire Dawa</option><option>Sidama</option>
+          <option>South West Ethiopia</option>
+        </select>
+      </div>
+      <div class="field full"><label>Position / title</label><input type="text" id="regTitle" placeholder="Senior Hotel Inspector"></div>
+      <div class="field full"><label>Password</label><input type="password" id="regPwd" required minlength="6" placeholder="Min 6 characters"></div>
+      <div class="field full"><label>Confirm password</label><input type="password" id="regPwd2" required minlength="6" placeholder="Re-enter password"></div>
+      <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center; margin-top:4px">Create account</button>
+    </form>
+
+    <div class="auth-note">
+      <b>Default admin:</b> <code>admin@ethiostar.gov.et</code> / <code>admin123</code><br>
+      New registrations get the <b>inspector</b> role. An admin can promote users or create accounts from the Admin panel.
+    </div>
+  </div>
+</div>
+
+<!-- ===================== APP (sidebar + main) ===================== -->
+<div id="appShell" class="hidden">
+
 <aside class="sidebar" id="sidebar">
   <div class="brand" onclick="show('dashboard')">
     <div class="brand-mark">★</div>
@@ -369,20 +367,28 @@
     </div>
   </div>
   <div class="nav-section-label">Workspace</div>
-  <nav class="nav-btns">
+  <nav class="nav-btns" id="navBtns">
     <button class="btn btn-ghost" data-nav="dashboard" onclick="show('dashboard')"><span class="ic">◷</span> Dashboard</button>
     <button class="btn btn-ghost" data-nav="inspections" onclick="show('inspections')"><span class="ic">≣</span> Inspections</button>
     <button class="btn btn-ghost" data-nav="criteria" onclick="show('criteria')"><span class="ic">⚖</span> Criteria</button>
     <button class="btn btn-primary" onclick="newInspection()"><span class="ic">+</span> New Inspection</button>
+    <div class="nav-section-label" id="adminNavLabel" style="display:none">Administration</div>
+    <button class="btn btn-ghost btn-admin" data-nav="admin-overview" onclick="show('admin-overview')" id="navAdminOverview" style="display:none"><span class="ic">◆</span> Overview</button>
+    <button class="btn btn-ghost btn-admin" data-nav="admin-users" onclick="show('admin-users')" id="navAdminUsers" style="display:none"><span class="ic">◔</span> Users</button>
+    <button class="btn btn-ghost btn-admin" data-nav="admin-criteria" onclick="show('admin-criteria')" id="navAdminCriteria" style="display:none"><span class="ic">✎</span> Criteria Editor</button>
   </nav>
   <div class="sidebar-foot">
+    <div class="user-chip" id="userChip">
+      <div class="user-avatar" id="userAvatar">A</div>
+      <div class="info"><div class="nm" id="userName">—</div><div class="rl" id="userRole">—</div></div>
+      <button class="btn btn-ghost btn-sm" onclick="logout()" title="Sign out" style="padding:5px 8px">⏻</button>
+    </div>
     <span id="dbBadge" class="db-badge db-unknown" title="Checking database connection…">
       <span class="db-dot"></span><span class="db-text">DB…</span>
     </span>
   </div>
 </aside>
 
-<!-- ===================== MAIN ===================== -->
 <div class="main">
   <header class="topbar">
     <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
@@ -395,7 +401,7 @@
 
   <div class="wrap">
 
-    <!-- ===================== DASHBOARD ===================== -->
+    <!-- DASHBOARD -->
     <section id="dashboard" class="view active">
       <div class="hero">
         <div class="hero-eyebrow">Ministry of Tourism · Directorate of Quality Assurance</div>
@@ -405,31 +411,14 @@
           <div class="stat"><div class="stat-num" id="hStatCrit">187</div><div class="stat-lbl">Criteria</div></div>
           <div class="stat"><div class="stat-num" id="hStatSec">24</div><div class="stat-lbl">Sections</div></div>
           <div class="stat"><div class="stat-num" id="hStatMand">54</div><div class="stat-lbl">Mandatory</div></div>
-          <div class="stat"><div class="stat-num" id="hStatInsp">0</div><div class="stat-lbl">Inspections</div></div>
+          <div class="stat"><div class="stat-num" id="hStatInsp">0</div><div class="stat-lbl">My Inspections</div></div>
         </div>
       </div>
-
       <div class="grid grid-2" style="margin-top:24px">
-        <div class="card">
-          <div class="card-ic">★</div>
-          <h3>Start an inspection</h3>
-          <p>Open a fresh checklist against the active criteria set v2.0. Answers autosave to local storage; sync to PostgreSQL on submit.</p>
-          <button class="btn btn-primary" onclick="newInspection()">Begin inspection →</button>
-        </div>
-        <div class="card">
-          <div class="card-ic">≣</div>
-          <h3>Review saved inspections</h3>
-          <p>Pick up a draft, view a submitted score, or reopen a completed record. Every inspection is frozen once approved.</p>
-          <button class="btn" onclick="show('inspections')">Open list →</button>
-        </div>
-        <div class="card">
-          <div class="card-ic">⚖</div>
-          <h3>Browse the criteria</h3>
-          <p>All 187 corrected criteria across 24 sections, bilingual with weights and mandatory flags. The single source of truth.</p>
-          <button class="btn" onclick="show('criteria')">View criteria →</button>
-        </div>
+        <div class="card"><div class="card-ic">★</div><h3>Start an inspection</h3><p>Open a fresh checklist against the active criteria set. Answers autosave to local storage; sync to PostgreSQL on submit.</p><button class="btn btn-primary" onclick="newInspection()">Begin inspection →</button></div>
+        <div class="card"><div class="card-ic">≣</div><h3>Review saved inspections</h3><p>Pick up a draft, view a submitted score, or reopen a completed record. Every inspection is frozen once approved.</p><button class="btn" onclick="show('inspections')">Open list →</button></div>
+        <div class="card"><div class="card-ic">⚖</div><h3>Browse the criteria</h3><p>All criteria across sections, bilingual with weights and mandatory flags. The single source of truth.</p><button class="btn" onclick="show('criteria')">View criteria →</button></div>
       </div>
-
       <div class="card" style="margin-top:20px">
         <h3 style="margin-bottom:14px">How scoring works</h3>
         <div class="grid grid-3">
@@ -440,16 +429,16 @@
       </div>
     </section>
 
-    <!-- ===================== INSPECTIONS LIST ===================== -->
+    <!-- INSPECTIONS LIST -->
     <section id="inspections" class="view">
       <div class="section-head">
-        <div><h2>Inspections</h2><div class="sub">Drafts, submissions, and certified records</div></div>
+        <div><h2>Inspections</h2><div class="sub" id="inspSub">Drafts, submissions, and certified records</div></div>
         <button class="btn btn-primary" onclick="newInspection()">+ New Inspection</button>
       </div>
       <div id="inspList" class="insp-list"></div>
     </section>
 
-    <!-- ===================== INSPECTION FORM ===================== -->
+    <!-- INSPECTION FORM -->
     <section id="form" class="view">
       <button class="btn btn-ghost btn-sm" onclick="show('inspections')" style="margin-bottom:12px">← Back to list</button>
       <div class="form-head">
@@ -457,7 +446,6 @@
         <div class="meta" id="formMeta">Criteria set v2.0 · 187 criteria</div>
         <div class="field-grid" id="hotelFields"></div>
       </div>
-
       <div class="progress-wrap">
         <div>
           <div class="progress-info">
@@ -474,20 +462,11 @@
           <button class="btn btn-primary btn-sm" onclick="submitInspection()">Submit</button>
         </div>
       </div>
-
       <div id="criteriaForm"></div>
-
       <div class="findings">
-        <div class="finding-box strength">
-          <h4><span class="dot"></span>Strong points observed</h4>
-          <textarea id="fStrength" placeholder="Section 20 — record the hotel's notable strengths..."></textarea>
-        </div>
-        <div class="finding-box correction">
-          <h4><span class="dot"></span>Points needing correction</h4>
-          <textarea id="fCorrection" placeholder="Section 21 — record what must be fixed before certification..."></textarea>
-        </div>
+        <div class="finding-box strength"><h4><span class="dot"></span>Strong points observed</h4><textarea id="fStrength" placeholder="Section 20 — record the hotel's notable strengths..."></textarea></div>
+        <div class="finding-box correction"><h4><span class="dot"></span>Points needing correction</h4><textarea id="fCorrection" placeholder="Section 21 — record what must be fixed before certification..."></textarea></div>
       </div>
-
       <div class="score-panel" id="scorePanel">
         <div class="ring" id="scoreRing"><div class="val"><span id="scoreVal">0</span><small>%</small></div></div>
         <div class="score-stars" id="scoreStars"></div>
@@ -495,26 +474,99 @@
         <div class="verdict" id="scoreVerdictSub">Answer criteria to compute a recommendation.</div>
         <div class="score-breakdown" id="scoreBreakdown"></div>
       </div>
-
       <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end">
         <button class="btn btn-danger btn-sm" onclick="deleteInspection()">Delete inspection</button>
         <button class="btn btn-primary" onclick="submitInspection()">Submit for review</button>
       </div>
     </section>
 
-    <!-- ===================== CRITERIA BROWSE ===================== -->
+    <!-- CRITERIA BROWSE -->
     <section id="criteria" class="view">
       <div class="section-head">
-        <div><h2>Inspection Criteria</h2><div class="sub">Version 2.0 · 24 sections · 187 items · 54 mandatory</div></div>
+        <div><h2>Inspection Criteria</h2><div class="sub" id="critSub">Version 2.0 · 24 sections · 187 items · 54 mandatory</div></div>
         <input class="btn btn-ghost" id="critFilter" placeholder="Filter..." oninput="renderCriteria()" style="min-width:180px; text-align:left">
       </div>
       <div class="sec-grid" id="secGrid"></div>
     </section>
 
+    <!-- ADMIN: OVERVIEW -->
+    <section id="admin-overview" class="view">
+      <div class="section-head"><div><h2>System Overview</h2><div class="sub">Admin dashboard · users, inspections, criteria health</div></div></div>
+      <div class="grid grid-3" id="adminStats"></div>
+      <div class="grid grid-2" style="margin-top:20px">
+        <div class="card"><h3>Recent users</h3><div id="adminRecentUsers" style="margin-top:12px"></div><button class="btn btn-sm" style="margin-top:14px" onclick="show('admin-users')">Manage users →</button></div>
+        <div class="card"><h3>Recent inspections</h3><div id="adminRecentInsp" style="margin-top:12px"></div><button class="btn btn-sm" style="margin-top:14px" onclick="show('inspections')">All inspections →</button></div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3>Criteria set</h3>
+        <p id="adminCriteriaInfo" style="margin-bottom:14px">—</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="show('admin-criteria')">Open criteria editor →</button>
+          <button class="btn btn-sm" onclick="exportCriteria()">Export criteria (JSON)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN: USERS -->
+    <section id="admin-users" class="view">
+      <div class="section-head">
+        <div><h2>User Management</h2><div class="sub" id="usersSub">All registered users</div></div>
+        <button class="btn btn-primary" onclick="openUserModal()">+ Add user</button>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Name</th><th>Email / Phone</th><th>Region</th><th>Role</th><th>Status</th><th>Created</th><th style="text-align:right">Actions</th></tr></thead>
+          <tbody id="usersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ADMIN: CRITERIA EDITOR -->
+    <section id="admin-criteria" class="view">
+      <div class="section-head">
+        <div><h2>Criteria Editor</h2><div class="sub">Edit sections, questions, weights, and mandatory flags</div></div>
+      </div>
+      <div class="editor-toolbar">
+        <div class="info" id="editorInfo">—</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <button class="btn btn-sm" onclick="addEditorSection()">+ Add section</button>
+          <button class="btn btn-danger btn-sm" onclick="resetCriteria()">Reset to v2.0</button>
+          <button class="btn btn-primary btn-sm" onclick="saveCriteriaEdits()">Save changes</button>
+        </div>
+      </div>
+      <div id="criteriaEditor"></div>
+      <div style="margin-top:16px; display:flex; gap:10px; justify-content:flex-end">
+        <button class="btn btn-primary" onclick="saveCriteriaEdits()">Save changes</button>
+      </div>
+    </section>
+
   </div>
 </div>
 
-<!-- ===================== MODAL ===================== -->
+</div>
+
+<!-- USER MODAL -->
+<div class="modal-bg" id="userModal">
+  <div class="modal">
+    <h3 id="userModalTitle">Add user</h3>
+    <div class="field-grid">
+      <div class="field full"><label>Full name</label><input type="text" id="umName" required></div>
+      <div class="field full"><label>Email</label><input type="email" id="umEmail" required></div>
+      <div class="field full"><label>Phone</label><input type="tel" id="umPhone"></div>
+      <div class="field"><label>Region</label><select id="umRegion"><option>Addis Ababa</option><option>Oromia</option><option>Amhara</option><option>Tigray</option><option>SNNPR</option><option>Somali</option><option>Afar</option><option>Benishangul-Gumuz</option><option>Gambela</option><option>Harari</option><option>Dire Dawa</option><option>Sidama</option><option>South West Ethiopia</option></select></div>
+      <div class="field"><label>Position / title</label><input type="text" id="umTitle"></div>
+      <div class="field"><label>Role</label><select id="umRole"><option value="inspector">Inspector</option><option value="admin">Admin</option></select></div>
+      <div class="field"><label>Status</label><select id="umStatus"><option value="active">Active</option><option value="disabled">Disabled</option></select></div>
+      <div class="field full"><label>Password <span id="umPwdHint" style="font-weight:400; text-transform:none; letter-spacing:0"></span></label><input type="password" id="umPwd" placeholder="Set a password"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeUserModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveUserModal()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
 <div class="modal-bg" id="modal">
   <div class="modal">
     <h3 id="modalTitle">Confirm</h3>
@@ -531,32 +583,176 @@
 <script>
 
 // ====================================================================
-//  CRITERIA DATA — embedded (auto-generated, v2.0, 187 items)
+//  CRITERIA DATA — embedded defaults (v2.0, 187 items)
 // ====================================================================
-// AUTO-GENERATED from criteria_corrected.json — do not edit by hand.
 window.CRITERIA_DATA = {"version":"2.0","stats":{"sections":24,"criteria_total":187,"criteria_mandatory":54,"criteria_optional":133,"total_weight":259},"scoring_rules":{"result_values":["yes","no","na"],"mandatory_gate":"Any mandatory criterion = 'no' -> hotel is NOT eligible for the applied star rating, regardless of total score.","weighted_score":"score = sum(weight for items answered 'yes') / sum(weight for items answered 'yes' or 'no') * 100","star_thresholds":{"1_star":"score >= 60 AND all mandatory items = yes","2_star":"score >= 75 AND all mandatory items = yes","rejected":"any mandatory item = no, OR score < 60"}},"sections":[{"code":"1.1","or":"Ala hoteelichaa","am":"የሆቴሉ ውጪ ገጽታ","en":"Hotel exterior","c":[{"o":"Hoteelli kun karaa seensaa keessummoonni salphaatti itti argatan, mallattoo kallattii fi maqaan hoteelichaa ifatti mul'ata.","e":"The hotel is easily accessible to guests at the entrance, with clear directional signage and the hotel name visibly displayed.","m":false,"w":1},{"o":"Qabeenyi, bareedinni fi ilaalchi mooraa hoteelichaa nageenya, mijataa fi tajaajila keessummootaaf akka gaariitti ilaalama.","e":"The hotel grounds, landscaping and upkeep are well maintained for guest safety, comfort and service.","m":false,"w":1},{"o":"Hoteelli kun seensaa fi ba'iinsa guddaa keessummoota qofaaf, seensaa fi ba'iinsa addaa hojjettootaa fi dhiyeessii qaba.","e":"The hotel has a main guest entrance/exit and separate entrances for staff and deliveries.","m":true,"w":2},{"o":"Gamoon kun itti fayyadama hoteelaaf kan qophaa'edha.","e":"The building is dedicated to hotel use.","m":false,"w":2},{"o":"Haala gahaa ta'een kan ijaarame, kunuunfamee fi dallaa kan qabuu fi bakka konkolaataa dhaabuu gahaa ta'een nageenya sa'aatii 24f akka bal'inaafi sadarkaa tajaajila hoteeliitti.","e":"Adequately constructed and maintained, with a perimeter wall and sufficient parking, with 24-hour security proportional to the hotel's size and service level.","m":true,"w":2},{"o":"Bakki seensaa fi ba'uu keessummoota seenanii fi ba'aniif mijataa fi warra fedhii addaa qabaniif mijataa dha.","e":"The entrance/exit is suitable for arriving and departing guests, including those with special needs.","m":false,"w":1}]},{"code":"1.2","or":"Bifa gamoo sanaa","am":"የሕንጻው አውድ ስፋት","en":"Building form","c":[{"o":"Ijaarsi gamoo akkaataa dambii gamootiin ta'uu isaa qaama dhimmi ilaallatu irraa ragaa.","e":"Proof from the relevant authority that the building construction complies with building codes.","m":true,"w":2},{"o":"Dizaayiniin, bocni fi ijaarsi gamoo, ilaalchi, halluun isaa fudhatama qaba.","e":"The design, layout, construction, appearance and colour of the building are acceptable.","m":false,"w":1}]},{"code":"1.3","or":"Kutaawwan faayidaa waliigalaa / Iddoo Uummataa","am":"የጋራ አገልግሎት ክፍሎች / የህዝብ ቦታ","en":"Public & service areas","c":[{"o":"Keessi, qophiin fi qulqullinni meeshaalee faayaafi faayidaa qaban sadarkaa gaarii irra jira.","e":"The condition, supply and cleanliness of sanitary and utility fixtures are at a good standard.","m":false,"w":1},{"o":"Lafti, foddaan, dallaan, foddaan, balbalaa fi foddaan qulqullina gaarii qaba.","e":"Floors, windows, walls, doors and ceilings are in good, clean condition.","m":false,"w":1},{"o":"Yoo gamoon sun darbii sadii ol (G+3) ta'e, liftii tokko kan yoo xiqqaate namoota 6 qabachuu danda'u qaba.","e":"If the building is more than three storeys (G+3), it has at least one lift capable of carrying at least 6 people.","m":true,"w":3},{"o":"Koridoorichi sagalee alaa gara keessaa akkasumas keessaa gara alaatti akka hin jeeqneef ijaaramuu isaa.","e":"Corridors are constructed so that outside noise does not enter in and inside noise does not escape out.","m":false,"w":1},{"o":"Gullalleen gara kutaa ciisichaa geessu haala gaarii irra hin jiru.","e":"Staircases leading to guest rooms are in good, safe condition.","m":false,"w":1},{"o":"Bakki itti bahu fi naannoon sun nageenya keessummootaaf jecha nageenya kan qabuu fi sirnaan kan kunuunfame dha.","e":"The parking area and its surroundings are secure for guests and regularly maintained.","m":false,"w":1}]},{"code":"2","or":"Loobii","am":"ሎቢ","en":"Lobby","c":[{"o":"Mana keessummootaa haala ammayyaatiin qindaa'e qaba.","e":"The guest waiting area is arranged in a modern style.","m":false,"w":1},{"o":"Teessoo mijataa; Minjaala fi televijiinii qaba.","e":"Suitable seating; has a desk and a television.","m":false,"w":1},{"o":"Bakka simannaa sanatti mana dhugaatii loobii (lobby bar) jira.","e":"A lobby bar is available at the reception area.","m":false,"w":1},{"o":"Giddugala daldalaa tajaajila interneetii fi barreeffamaa kennu qaba.","e":"A business centre offering internet and printing services is available.","m":false,"w":1},{"o":"Lafti, dallaan fi foddaan nageenya, mijataa fi tajaajila keessummootaaf haala gaarii hin qaban, kutaan sun ifa gahaa fi qilleensa uumamaa qaba.","e":"Floors, walls and windows are clean, comfortable and well serviced; the area has adequate lighting and natural ventilation.","m":false,"w":1}]},{"code":"3","or":"Waajjira fuulduraa ykn simannaa","am":"የቀዳሚ ወይም መቀበያ ቢሮ","en":"Front office / reception","c":[{"o":"Sirna reservation, reception, herregaa fi bulchiinsa odeeffannoo kompiitaraan deeggaramu, kutaa simannaa seeraa fi dambiiwwan mala bulchiinsa iddoo kutaa ciisichaa fi (Reservation) kaffaltii iftoominaa fi hojimaata seeraa hordofuun agarsiisan qabu.","e":"A computerised reservation, reception, billing and information-management system, with the reception area complying with laws and regulations on accommodation and billing transparency.","m":true,"w":3},{"o":"Sirna iftoomina qabu komii fi yaada keessummootaa (Guest Relation service).","e":"A transparent system for guest complaints and feedback (Guest Relation service).","m":false,"w":1},{"o":"Qabeenya imaanaa keessummootaa fi saanduqa maallaqaa nagahee waliin.","e":"Secure storage for guest valuables and a safe for money.","m":true,"w":2},{"o":"Kutaan simannaa sa'aatii 24 banaadha.","e":"The reception desk is open 24 hours.","m":true,"w":3},{"o":"Hojjettoota dandeettii fi hojimaata keessummeessitootaa sirrii ta'e hordofuun dandeettii tajaajila kennuu qaban, gad of qabuu, ilaalchaa fi gahumsa sirrii ta'e hordofuun.","e":"Staff providing direct guest service follow proper conduct, courtesy and effective service standards.","m":false,"w":1},{"o":"Meeshaa gargaarsa jalqabaa guutuu ta'e.","e":"A complete first-aid kit is available.","m":true,"w":2},{"o":"Qulqullinni tajaajila bakka simannaa gaarii ta'ee fudhatama.","e":"Cleanliness of reception-area service is good and acceptable.","m":false,"w":1}]},{"code":"4.1","or":"Kutaa siree keessummootaa","am":"የእንግዲ ክፍል መኝታ","en":"Guest bedrooms","c":[{"o":"Sireen mijataa fi firaasha sadarkaa isaa eeggate kan barcuma mijaawaa qabu qaba.","e":"Beds are suitable with mattresses of the appropriate standard and comfortable bedding.","m":false,"w":2},{"o":"Sheet guyyaa guyyaan ni jijjiirama.","e":"Bed sheets are changed daily.","m":false,"w":1},{"o":"Kutaawwan keessatti ibsaan gahaan haguugamee jira.","e":"Rooms are adequately described/labelled.","m":false,"w":1},{"o":"Tokkoon tokkoon siree ibsaa siree lamaa fi minjaala siree cinaa qaba.","e":"Each bed has two pillows and a bedside table.","m":false,"w":1},{"o":"Balbalaa fi siree cinaatti ibsaan ibsaa jira.","e":"Labels are placed on the door and beside the bed.","m":false,"w":1},{"o":"Socket elektirikii gahaadha.","e":"Electrical sockets are adequate.","m":false,"w":1},{"o":"Siree cinatti miila miila.","e":"A footrest is provided beside the bed.","m":false,"w":1},{"o":"Golee fi kaarpeeti kutaa sanaaf mijatu.","e":"Curtains and carpet suited to the room.","m":false,"w":1},{"o":"Balballi kutaalee sanaa keessaa hanga alaatti boolla ilaalchaa kan qabu yoo ta'u, lakkoofsi kutaa balbala alaa irratti ifatti mul'ata.","e":"Room doors have a viewer, and the room number is clearly visible on the outside of the door.","m":false,"w":1},{"o":"Kutaan ciisichaa tokkoon tokkoon isaa foddaa banaa qaba.","e":"Each guest room has an openable window.","m":false,"w":1},{"o":"Bakki kutaan balbala kutaa sanaa keessa jiru ibiddi ni miliqa. Karoora seensaa fi ba'iinsa hoteelichaa agarsiisu, akka barbaachisummaa isaatti Afaan Ingiliffaa, Amaaraa fi afaanota naannootiin barreeffame, waa'ee tartiiba keessummoonni yeroo balaan tasaa hordofuu qaban.","e":"The area around the room door is fire-safe. An evacuation plan for entering and leaving the hotel, written in English, Amharic and the regional language as appropriate, showing the order guests must follow in an emergency.","m":true,"w":2},{"o":"Odeeffannoo ibsa kutaalee tajaajila hoteelichaa, gatii tajaajilaa, tarree nyaataa fi dhugaatii (menu) of keessaa qabu akka barbaachisummaa isaatti afaanota naannootiin Afaan Ingiliffaa fi Amaaraatiin barreeffame.","e":"An information folder describing hotel services, service prices, and food & drink menus, written in English and Amharic and the regional language as appropriate.","m":false,"w":1},{"o":"Teessoo fi minjaala qulqullina gaarii qabu akka gosa kutaa fi baay'ina sireetti gahaa ta'e; kan qabu.","e":"Furniture and desks of good cleanliness, adequate for the room type and number of beds.","m":false,"w":1},{"o":"Minjaala uffannaa ykn uffannaa daawwitii qabu.","e":"A wardrobe or dressing mirror is provided.","m":false,"w":1},{"o":"Deeskii fi minjaala bunaa, bakka mi'a itti kuusan.","e":"A coffee desk and table, and a place to store items.","m":false,"w":1},{"o":"Mini bar kan qabu yoo ta'u, bishaan dhugaatii qaruuraa lama kan koochoo qabu dhiyeessa.","e":"If a minibar is provided, it offers at least two chilled bottled drinks.","m":false,"w":1},{"o":"Kaabatii keessatti ijaarame kan fannifamu, baafata fi sheelfota qabu.","e":"A wardrobe built into the room, with drawers and shelves.","m":false,"w":1},{"o":"Baaskitii miiccaa/baaskii balfaa.","e":"A laundry basket and waste bin.","m":false,"w":1},{"o":"Keessummoonni boqochuu yoo barbaadan mallattoon (Kutaa hin jeeqinaa/hin tolchine) ni jira.","e":"A 'Do not disturb' sign is available for guests who wish to rest.","m":false,"w":1},{"o":"Kutaa ciisichaa fi kutaa jireenyaa keessa bilbilli jira.","e":"A telephone is available in the bedroom and living area.","m":false,"w":1},{"o":"Keessummaan kun kutaa keessatti tajaajila nyaataa fi dhugaatii sa'aatii 24 argachuu danda'a.","e":"The guest can obtain food and drink service in the room 24 hours a day.","m":false,"w":1},{"o":"TV iskiriinii diriiraa kutaa hunda keessatti chaanaalii adda addaa qabu.","e":"A flat-screen TV with multiple channels in every room.","m":false,"w":1},{"o":"Kutaan kun sagaleen akka hin baane ykn kutaa keessa akka hin seenne kan qophaa'edha.","e":"The room is soundproofed so that noise does not leave or enter.","m":false,"w":1},{"o":"Tajaajilli interneetii Wifi ni argama.","e":"Wi-Fi internet service is available.","m":false,"w":1},{"o":"Toora hoomaa awwaannisaa bakka barbaachisaa ta'etti sirnaan fannifame.","e":"Hangers are properly provided where needed.","m":false,"w":1},{"o":"Kutaan ciisichaa keessummootaa bareedaadha, foddaa, foddaa fi balbala isaa qaba; Qulqullinni meeshaalee fi qophiin kutaa sanaa nageenyaafi mijataa keessummootaaf sadarkaa gaarii irra jira.","e":"Guest rooms are clean, with curtains, windows and doors; the cleanliness of fixtures and supplies is at a good, safe and appropriate standard for guests.","m":false,"w":1}]},{"code":"4.2","or":"Kutaa dhiqannaa","am":"የመታጠቢያ ክፍል","en":"Guest bathrooms","c":[{"o":"Dallaa mana fincaanii, foddaa fi lafti guyyaa guyyaan ni qulqullaa'a.","e":"Bathroom walls, windows and floor are cleaned daily.","m":false,"w":1},{"o":"Meeshaalee qulqullinaa qulqullina gaarii qaban kanneen akka saamunaa gahaa, waraqaa mana fincaanii, rifeesa goggogsuu, daawwitii.","e":"Adequate cleaning supplies such as soap, toilet paper, hair-dryer and towels.","m":false,"w":1},{"o":"Kutaawwan ciisichaa hundi mana fincaanii fi mana fincaanii mataa isaanii qabu.","e":"All guest rooms have their own private bathroom.","m":true,"w":2},{"o":"Harkaa fi fuula dhiqachuu fi teessoo mana fincaanii.","e":"Hand- and face-washing basin and a bathroom mirror.","m":false,"w":1},{"o":"Yeroo kamiyyuu tajaajila bishaan ho'aa fi qabbanaawaa qaba, akkasumas shawaariin qaba.","e":"Hot and cold water is always available, and a shower is provided.","m":true,"w":2},{"o":"Golee ykn balbala cufamuu fi banamuu danda'u qabaachuu.","e":"A lockable curtain or door is provided.","m":false,"w":1},{"o":"Rugs fi tubs mana fincaanii kan hin siqnedha.","e":"Bathroom rugs and tubs are non-slip.","m":true,"w":2},{"o":"Lafti fi dallaan isaa seraamikiidhaan kan haguugamedha.","e":"Floor and walls are tiled with ceramic.","m":false,"w":1},{"o":"Balballi qulfii qabuu fi kutaa ciisichaa fi mana fincaanii adda baasu jira.","e":"A lockable door separating the bedroom and bathroom is provided.","m":false,"w":1},{"o":"Lafti mana fincaanii fi lafti kutaa ciisichaa tokko.","e":"The bathroom floor and the bedroom floor are level (no step).","m":false,"w":1},{"o":"Daawwitii mudhii olitti mul'atu waliin.","e":"A towel rail/hook is mounted at an appropriate height.","m":false,"w":1},{"o":"Kutaawwan qulqulluu fi haala gaariin kan kunuunfamaniidha.","e":"Bathrooms are clean and well maintained.","m":false,"w":1},{"o":"Bakka haalluu itti kaa'an ykn sheelfii.","e":"A shelf or place to put clothes.","m":false,"w":1},{"o":"Meeshaa uffata itti fannifamu ykn fannifamu.","e":"A drying rack or drying facility for clothes.","m":false,"w":1},{"o":"Balfaa waliin.","e":"A waste bin with a lid.","m":false,"w":1},{"o":"Ifa fi socket gahaan jira.","e":"Adequate lighting and sockets.","m":false,"w":1}]},{"code":"5","or":"Mana nyaataa","am":"ምግብ ቤት","en":"Restaurant","c":[{"o":"Mana nyaataa ciree, laaqanaa fi irbaata dhiyeessuu danda'u qaba.","e":"The restaurant offers crockery, cutlery and linen.","m":false,"w":1},{"o":"Manni nyaataa sanatti dhihoo kan jiru, bakki dhiqannaa fi mana fincaanii dandeettii mana nyaataa sanaa wajjin walmadaalu jira.","e":"A nearby hand-wash area and toilets whose capacity matches the restaurant's seating capacity.","m":true,"w":2},{"o":"Nyaataa fi dhugaatii biyya keessaa fi idil-addunyaa filannoo bal'aa dhiyeessuu kan danda'u.","e":"Able to offer a wide choice of local and international food and drink.","m":false,"w":1},{"o":"Menu guyyaa guyyaa qaba.","e":"A daily menu is available.","m":false,"w":1},{"o":"Teessoo fi minjaala qulqullina gaarii qabuu fi mijataa fi jabaa ta'een, guddinni fi bakki teessoo fi minjaalotaa bal'ina mana nyaataa wajjin walmadaala.","e":"Good-quality, sturdy and suitable furniture and tables, with the size and layout matching the restaurant's area.","m":false,"w":1},{"o":"Buufata tajaajilaa gahumsa kenniinsa tajaajilaa gargaaru qaba.","e":"A service station that supports service delivery.","m":false,"w":1},{"o":"Nyaata qulqullina gaarii qabu kan hin cufamne. Meeshaalee dhugaatii fi tajaajilaa wajjin.","e":"Quality food that does not run out, with drinks and service equipment.","m":false,"w":1},{"o":"Lafti, dallaan, foddaan, balballi, foddaa fi keessa mana nyaataa nageenya, tajaajilaa fi mijataa keessummootaaf qulqullina gaarii qaba.","e":"Floors, walls, windows, doors and ceiling of the restaurant are clean, safe, well-serviced and comfortable for guests.","m":false,"w":1},{"o":"Keessummoota fedhii addaa qabaniif kan mijatu.","e":"Suitable for guests with special dietary needs.","m":false,"w":1},{"o":"Qulqullinni huccuu minjaalaa fi meeshaaleen biroo sadarkaa gaarii irra jira.","e":"Cleanliness of table linen and other equipment is at a good standard.","m":false,"w":1},{"o":"Hojjettoota gahumsa ogummaa qaban, gahumsa qabaniifi amala gaarii qaban sirna dhiheessi nyaataa fi dhugaatii sirrii ta'e hordofuun keessummeessuu danda'an.","e":"Trained, competent and well-conducted staff able to serve food and drink following proper service standards.","m":false,"w":1},{"o":"Meeshaalee qulqullina olaanaa qaban kanneen akka bakka dhugaatii fi firijii, maashinii bunaa, kaawuntarii mana dhugaatii, sinqii, fi bakka keessummeessitootaa kan qabudha.","e":"High-cleanliness equipment such as drinks and fridge area, coffee machine, drinks counter, sink and serving area.","m":false,"w":1},{"o":"Dhiyeessii nyaataa fi dhugaatii mana nyaataa kanaa fi keessummeessitoonni qulqullina gaarii qabu.","e":"The restaurant's food and drink servers have good cleanliness.","m":false,"w":1},{"o":"Qilleensa qulqulluu uumamaa seenuu kan danda'u.","e":"Natural clean air can enter.","m":false,"w":1}]},{"code":"6","or":"Bar","am":"ባር","en":"Bar","c":[{"o":"Haala gaariin ijaaramee fi haala gaariin qindaa'ee fi dhugaatii alkoolii fi alkoolii hin qabne qulqullina gaarii qabu.","e":"Well-built and well-arranged, serving alcoholic and non-alcoholic drinks of good quality.","m":false,"w":1},{"o":"Nyaataa fi dhugaatii salphaa biyya keessaa fi biyya alaa ni dhiheessa.","e":"Serves light local and international food and drinks.","m":false,"w":1},{"o":"Menuu tarree dhugaatii agarsiisu qaba.","e":"A menu showing the drinks list.","m":false,"w":1},{"o":"Kan tajaajila barbaadamuuf mijatuu fi sirnaan kunuunfaman.","e":"Suitable for the required service and regularly maintained.","m":false,"w":1},{"o":"Sheelfiin meeshaalee irraa hojjetame jira.","e":"Shelving made of suitable material is provided.","m":false,"w":1},{"o":"Firijii qulqullina olaanaa qabu, maashinii bunaa, kaawuntarii mana dhugaatii, meeshaa mi'a dhiqachuu.","e":"High-cleanliness fridge, coffee machine, drinks counter and washing equipment.","m":false,"w":1},{"o":"Fi mijaa'ina.","e":"Comfortable and suitable.","m":false,"w":1},{"o":"Minjaala mijataa fi qulqullina olaanaa qabu.","e":"Suitable tables of high cleanliness.","m":false,"w":1},{"o":"Lafti, dallaan, foddaan, foddaa fi balballi mana dhugaatii nageenya, mijataa fi tajaajila keessummootaaf haala gaarii irra jira.","e":"Floors, walls, windows, ceiling and doors of the bar are clean, safe and well-serviced for guests.","m":false,"w":1}]},{"code":"7","or":"Galma dalagaa","am":"ኮንፈረንስ አዳራሽ","en":"Conference hall","c":[{"o":"Galma tajaajila hoteelichaa wajjin wal madaalu fi guddaa ta'ee fi walgahiidhaaf tajaajila kaayyoo hedduu kennuu danda'u.","e":"A hall proportional to the hotel's services, large, and able to provide multi-purpose service for meetings.","m":false,"w":2},{"o":"Lafti fi dallaan isaas injinariingiidhaan kan hojjetamedha.","e":"Its floor and walls are engineered.","m":false,"w":1},{"o":"Teessoowwanii fi minjaala mijataa galmichaan walsimu.","e":"Its seating and tables are suitable and match the hall.","m":false,"w":1},{"o":"Mana fincaanii dhiiraa fi dubartootaa kan baay'ina namoota galmi sun keessummeessuu wajjin walmadaalu.","e":"Male and female toilets whose capacity matches the number of people the hall can host.","m":true,"w":2}]},{"code":"8","or":"Kushina","am":"ኩሽና","en":"Kitchen & storage","c":[{"o":"Kutaa nyaata itti bilcheessan guddaa qaba.","e":"A large food-preparation area.","m":true,"w":2},{"o":"Qulqullinni kutaa sanaa gaarii dha, iddoo ibiddaa gaazii fi elektirikii, firijii adda addaa gosa nyaataa adda addaatiif, fi firijii ykn sinqii kutaa qorraa keessa deemuu.","e":"Good cleanliness of the area, with gas and electrical fire points, separate fridges for different food types, and a fridge or cold-room.","m":true,"w":2},{"o":"Liftii addaa irratti kan argamu qabu yoo ta'e.","e":"A dedicated service lift where required.","m":false,"w":1},{"o":"Balbala keessoo meeshaalee jallisii itti fudhatan, balfa itti gatuuf, akkasumas hojjettoota seensaa fi ba'an qaba.","e":"An internal door for receiving goods, for disposing of refuse, and for staff entry and exit.","m":true,"w":2},{"o":"Bakka bakka gahaa qabu, guddina tajaajila hoteelichaa, sadarkaa fi baay'ina kutaalee nyaataa irratti hundaa'uun, meeshaalee fi meeshaalee nyaata qopheessuuf itti kuufamuu fi hojjettoonni salphaatti akka socho'an kan taasisu.","e":"Adequate storage, proportional to the hotel's size and number of food sections, where food-preparation equipment is stored and staff can move easily.","m":false,"w":1},{"o":"Firijii, sheelfota fi baafata nyaata itti kuusan adda addaa qaba.","e":"Separate fridges, shelves and food-storage racks.","m":false,"w":1},{"o":"Kutaa miiccaa meeshaalee gahaa qabu.","e":"A dish-washing area with adequate equipment.","m":false,"w":1},{"o":"Kutaan sun qilleensaa fi ifa gahaa akka seenu foddaa qaba.","e":"The area has windows for adequate ventilation and light.","m":false,"w":1},{"o":"Bakka balfi itti gatamu sirnaan haguugame qaba.","e":"A properly covered refuse-disposal area.","m":true,"w":2},{"o":"Qabiyyee tajaajila hoteelichaa, guddinaa fi sadarkaa isaa irratti hundaa'uun dhiyeessii bishaanii, ibsaa fi gaazii amanamaa qaba.","e":"Reliable water, electricity and gas supply proportional to the hotel's capacity and size.","m":true,"w":2},{"o":"Dallaan isaa seraamikii adiin kan haguugame yoo ta'u, lafti kan dhiqamuu fi kan hin siqne yoo ta'u, yeroo hunda qulqulluu ta'ee kan eegamudha.","e":"Walls covered with white ceramic tile, washable non-slip floor, kept clean at all times.","m":false,"w":1},{"o":"Bishaan ho'aa fi qabbanaawaa fi saamunaadhaan harka dhiqachuu.","e":"Hot and cold water with soap for hand-washing.","m":true,"w":2},{"o":"Meeshaalee ibidda dhaamsuu gahaa fi gargaarsa jalqabaa guutuu. Sanduuqa gargaarsa yaalaa qaba.","e":"Adequate fire-fighting equipment and a complete first-aid kit, including a medical-aid box.","m":true,"w":2},{"o":"Qulqullinni nyaataa fi dhiheessichaa akka gaariitti ilaalama.","e":"Cleanliness of food and its presentation is properly inspected.","m":false,"w":1}]},{"code":"9.1","or":"Mana qulqulleessuu","am":"የጽዳት ክፍል","en":"Cleaning service","c":[{"o":"Qulqullina kutaalee hoteelichaa adda addaa.","e":"Cleanliness of the various hotel areas.","m":false,"w":1},{"o":"Meeshaalee keessummootaa kan badan ykn dagataman kan itti kuusan/bakka kuusaa ni jira.","e":"A lost-and-found storage for guest items that are missing or forgotten.","m":false,"w":1},{"o":"Meeshaa gargaarsa jalqabaa guutuu.","e":"A complete first-aid kit.","m":true,"w":2},{"o":"Meeshaalee ibidda dhaamsuu.","e":"Fire-fighting equipment.","m":true,"w":2},{"o":"Maanu'alii adeemsa mana qulqulleessuu kan adeemsa qulqulleessuu fi qophii hojii mana qulqulleessuu hoteelichaa ibsu.","e":"A cleaning-procedure manual describing the cleaning process and the hotel's cleaning-work preparation.","m":false,"w":1},{"o":"Qulqullina kutaalee keessummootaa, wiirtuuwwan gurgurtaa fi bakka waliinii.","e":"Cleanliness of guest rooms, sales points and common areas.","m":false,"w":1}]},{"code":"9.2","or":"Miiccaa uffata","am":"የትራስ ማጠቢያ","en":"Laundry","c":[{"o":"Miiccaa of danda'ee kan meeshaalee ammayyaa miiccaa, gogsuu fi sibiilaa qabu.","e":"An in-house laundry with modern washing, drying and ironing equipment.","m":false,"w":2},{"o":"Kutaa Quncee talbaa kan sheelfota gahaa, bakka uffata itti fannifamu, maashinii huccuu hojjechuu qindeessu.","e":"A linen room with adequate shelves, a place to iron clothes, and an ironing machine.","m":false,"w":1},{"o":"Tajaajila qulqullina goggogaa hoteelichi kennu.","e":"A dry-cleaning service offered by the hotel.","m":false,"w":1}]},{"code":"9.3","or":"Kutaa Suphaa","am":"የጽዳት ክፍል","en":"Cleaning section","c":[{"o":"Maanuwaalii suphaa qabaachuu.","e":"A cleaning manual is held.","m":false,"w":1},{"o":"Sagantaa suphaa meeshaalee kutaalee adda addaa keessatti qabaachuu.","e":"A cleaning schedule for the equipment in each area.","m":false,"w":1},{"o":"Yeroo hunda sakatta'amuu fi suphamuu isaanii.","e":"They are always inspected and cleaned.","m":false,"w":1},{"o":"Namoota hojii kana irratti bobba'aniif uffata nageenyaa qabaachuun nageenya isaanii eeguun barbaachisaa dha.","e":"It is essential that staff working in this area wear safety clothing to protect their safety.","m":true,"w":2}]},{"code":"10","or":"Kuusaa","am":"መከታ ክፍል","en":"Storage","c":[{"o":"Manni kuusaa sirnaan qindaa'ee jira.","e":"The storage room is orderly and well arranged.","m":false,"w":1},{"o":"Manni kuusaa ifa gahaa seenuu danda'a.","e":"Adequate light enters the storage room.","m":false,"w":1},{"o":"Meeshaa ibidda dhaamsu.","e":"Fire-fighting equipment.","m":true,"w":2},{"o":"Keessi mana kuusaa, lafti, dallaa fi foddaan isaa sirnaan kan ijaarame yoo ta'u; Sirnaan qindaa'ee fi sirna bulchiinsa qabeenyaa sirrii ta'e hordofuu.","e":"The storage room's interior, floor, walls and windows are properly constructed; orderly and following a proper property-management system.","m":false,"w":1}]},{"code":"11","or":"Kutaa dhiqannaa ummataa","am":"የህዝብ መታጠቢያ ክፍል","en":"Public toilets","c":[{"o":"Kutaa keessummootaa fi naannoo galma kaayyoo hedduu qabu keessatti bishaan ho'aa fi qabbanaawaa adda ta'e dhiiraa fi dubartootaaf gahaa ta'e (mana fincaanii dhiiraa fi dubaraa baay'inaan gahaa ta'e).","e":"Adequate separate hot and cold water for men and women in guest areas and multi-purpose halls (sufficient male and female toilets).","m":true,"w":2},{"o":"Manni fincaanii kun keessummoota fedhii addaa qabaniif mijataa dha.","e":"The toilets are suitable for guests with special needs.","m":false,"w":1},{"o":"Kootii nan fannisa.","e":"A coat hook is provided.","m":false,"w":1},{"o":"Goggogduu harkaa elektirikii, haalluu waraqaa yeroo tokkotti gatamu, waraqaa mana fincaanii haalluu sterilize qabu.","e":"Electric hand-dryer, single-use paper towels, and sterilised toilet-paper holders.","m":false,"w":1},{"o":"Saamunaa dhangala'aa, haalluu, daawwitii fi balfa qaba.","e":"Liquid soap, towels, mirror and a waste bin.","m":false,"w":1},{"o":"Dallaa, sillaasee fi lafti kutaalee, ilaalchi isaanii akka waliigalaatti nageenya, tajaajilaa fi mijataa keessummootaaf sadarkaa gaarii irra jira.","e":"Walls, ceiling and floors of these areas are overall safe, well-serviced and at a good standard for guests.","m":false,"w":1},{"o":"Qilleensa qulqulluu.","e":"Clean air / ventilation.","m":false,"w":1}]},{"code":"12","or":"Qulqullina","am":"ንፁህነት","en":"Hygiene","c":[{"o":"Hojjettoonni hoteelichaa keessummaa waliin kallattiin qunnamtii qaban ragaa qorannoo fayyaa dhaabbata dhimmi ilaallatu irraa kan qaban yoo ta'u kunis ji'a 6tti haaromfama.","e":"Staff in direct contact with guests hold a health-research certificate from the relevant authority, renewed every 6 months.","m":true,"w":3},{"o":"Tubooleen bishaan ba'u mijatoo ta'an bishaan ba'u sarara guddaa waliin walqunnamsiisu ykn kuufamni bishaanii mijaawaa ta'e isaaf ijaarama.","e":"Waste-water pipes are suitable and connected to the main sewer line, or a proper septic tank is built.","m":true,"w":2},{"o":"Bakka qorichi ilbiisotaa fi farra aramaa yeroo hunda itti biifamu.","e":"Pest-control (insecticide and rodenticide) bait stations are always placed.","m":false,"w":1},{"o":"Sirna kuusaa fi gatuu balfaa sirnaan kunuunfame qaba.","e":"A properly maintained waste-storage and disposal system.","m":true,"w":2},{"o":"Tajaajila qulqullina bishaanii kennuu.","e":"A water-treatment / clean-water service is provided.","m":true,"w":2}]},{"code":"13","or":"Nageenyaa fi Nageenyaa","am":"ደህንነት","en":"Safety & security","c":[{"o":"Tokkoon tokkoon kutaa tajaajilaa keessatti meeshaalee ibidda dhaamsuu gosa adda addaa gahaa fi sirnaan kunuunfame.","e":"Adequate and well-maintained fire-fighting equipment of various types in every service area.","m":true,"w":3},{"o":"Tokkoon tokkoon kutaa tajaajilaa keessatti bilbilli hatattamaa ni jira.","e":"An emergency telephone in every service area.","m":true,"w":2},{"o":"Gamoon sun dabaree lamaa ol yoo qabaate, sadarkaa hatattamaa ykn miliquu qaba.","e":"If the building has more than one storey, it has an emergency exit / staircase.","m":true,"w":3},{"o":"Tajaajila nageenyaa qindaa'aa sa'aatii 24 kan qabu yoo ta'u, naannoo hoteelichaa hundatti akka seenan kan taasisudha.","e":"Coordinated 24-hour security service covering the entire hotel premises.","m":true,"w":3},{"o":"Meeshaalee mi'a sakatta'uu fi karaa kompiitaraan gargaaraman qaba.","e":"Computerised item-checking equipment is available.","m":false,"w":1},{"o":"Hojjettoonni hoteelichaa itti fayyadama meeshaalee ittisa ibiddaa fi tarkaanfiiwwan gargaarsa jalqabaa yeroo balaa tasaa fudhatamuu qaban irratti leenjii kan fudhatan ta'u ibsameera.","e":"Hotel staff are trained in the use of fire-extinguishing equipment and first-aid measures to be taken in an emergency.","m":true,"w":2},{"o":"Kaameeraa nageenya ammayyaa / Kaameeraa Hordoffii Nageenyaa guutummaatti qindaa'e.","e":"Modern security cameras / a fully integrated surveillance system.","m":false,"w":2},{"o":"Tokkoon tokkoon lafaa reelii hoosii ibiddaa qaba.","e":"A fire-hose reel on every floor.","m":true,"w":2},{"o":"Balbaloonni fi kaarpeetonni kutaa ciisichaa fi wiirtuuwwan tajaajila waliigalaa keessatti argaman yeroo murtaa'eef ibidda kan hin dandeenyedha.","e":"Doors and carpets in guest rooms and common service areas are fire-resistant for a specified period.","m":true,"w":2},{"o":"Kilinika gargaarsa yaalaa waliigalaa guutuu fi ogeessa fayyaa waamicha irratti argamu.","e":"A complete first-aid clinic and a medical professional on call.","m":false,"w":2},{"o":"Keessummoonni hoteelichaa tajaajila dhaabbatichaa fayyadamaa osoo jiranii balaan yoo mudate miidhaa fi ibiddi akka isaan mudatu inshuraansii ni qabaatu.","e":"Insurance covering guests for injury and fire while using the establishment's services.","m":true,"w":2},{"o":"Hojjettoonni nageenyaa amala gaarii qabaniifi sirna nageenyaa sirrii ta'e hordofanii fi gahumsaa fi gahumsa qaban gahaadha.","e":"Security staff are of good conduct, follow proper security procedures, and are adequately trained and competent.","m":false,"w":1}]},{"code":"14","or":"Sirna ibiddaa fi ittisa ibiddaa","am":"የእሳት ስርዓትና መከላከያ","en":"Fire safety system","c":[{"o":"Sirna osoo ibiddi uumame of isaanii dha'anitti addaan bittinnee dhoobessa ibiddaa (smoke detector) hunda kutaa tajaajilaa fi ciisichaa keessatti qaba.","e":"An automatic fire-detection system with smoke detectors in all service and guest areas.","m":true,"w":3},{"o":"Sirni dhoobessa ibiddaa ka'uu ijaarsa hunda irratti dhukaasa bishaan ykn gaazii sirnaan dabarsu qaba.","e":"The fire-alarm system triggers a sprinkler or gas-suppression system across the building.","m":true,"w":3},{"o":"Tarkaanfii safuu fi ittisaa ibiddaa (Fire Safety Plan) barreeffamee hojjettootaf beeksisaa ta'e qabu.","e":"A written Fire Safety Plan communicated to all staff.","m":true,"w":2},{"o":"Qabiyyee ibidda dhaamsuu (baaldariin, extinguiser) waliigalaa fi lakkoofsa isaa akka barbaachisummaa kutaaatti qindeessitame qaba.","e":"Fire-fighting equipment (blankets, extinguishers) in number and type appropriate to each area.","m":true,"w":2},{"o":"Iddoon walitti qabamus ibiddaa (assembly point) adda baasuu fi mallattoon isaa ifatti agarsiifame qaba.","e":"A designated fire assembly point, clearly signposted.","m":true,"w":2},{"o":"Qophiin fi sagantaan boocha ibiddaa (fire drill) waggaatti guyyoota 2 hojjetamee galmeessifama.","e":"A fire drill is conducted and documented at least twice a year.","m":true,"w":2}]},{"code":"15","or":"Tajaajila gargaarsaa","am":"ተጨማሪ አገልግሎቶች","en":"Additional services","c":[{"o":"Tokkoon tokkoon hoteelaa yoo humni ibsaa addaan cite humni akka kennu jenereetarii sadarkaa isaa eeggate qaba.","e":"Each hotel has a standby generator sized to its level if mains power is interrupted.","m":false,"w":2},{"o":"Oomishaalee keessummootaa qulqullina olaanaa qaban adda addaa kanneen akka soofaa, DVD, kitaabota, barruulee, gaazexaa, minjaala dachaafamuu danda'u, meeshaalee suphaa, kophee qulqulleessan, karameellaa, chokoleetii, kukii fi crackers dabalatee dhiyeessuu.","e":"A range of high-quality guest amenities such as soap, DVD, books, magazines, newspapers, extra pillows, cleaning items, shoe-cleaner, sweets, chocolate, cookies and crackers.","m":false,"w":1},{"o":"Odeeffannoon turistiidhaaf barbaachisu hundi kitaabota, birooshura fi meeshaalee elektirooniksii odeeffannoo dabarsan biroo akkasumas kutaa ciisichaa keessummootaa, kutaa boqonnaa, kutaa boqonnaa fi bakka simannaa keessatti argamu qaba.","e":"All tourist-relevant information - books, brochures and electronic information media - is available in guest rooms, rest areas, and the reception.","m":false,"w":1},{"o":"Taankii kuusaa bishaanii qulqulluu fi gahaa ta'ee fi yoo hanqinni bishaanii yoo mudate yoo xiqqaate guyyoota shan dhiyeessii kennuu danda'u qaba.","e":"A clean, adequate water-storage tank that can supply at least five days of water if a shortage occurs.","m":true,"w":2},{"o":"Sirna qabeenya keessummootaa bade fi dagatame kuusuu fi qabachuu.","e":"A system for storing and holding lost or forgotten guest property.","m":false,"w":1},{"o":"Yoo xiqqaate wiilcheeriin tokko kan bakka namoonni baay'inaan argamanitti muuziqaa mi'aa mijaawaa ta'eef gaaffii irratti kennamuu danda'u.","e":"At least one wheelchair available on request for places where many people gather.","m":false,"w":1},{"o":"Tajaajila saawunaa, jiminaaziyeemii, danfaa dhiqannaa fi masaajii, dhiiraa fi dubartootaaf adda.","e":"Sauna, gym, steam-bath and massage services, separate for men and women.","m":false,"w":1},{"o":"Siree fi firaasha gahaa qaba.","e":"Adequate beds and bedding (for extra guests).","m":false,"w":1},{"o":"Bakka tamboo xuuxuu fi hin xuuxne murtaa'e ifatti agarsiisuu.","e":"Designated smoking and non-smoking areas are clearly indicated.","m":true,"w":2},{"o":"Bakki tapha ijoollee ni jira.","e":"A children's play area is available.","m":false,"w":1},{"o":"Tajaajila adda addaa kan akka saaloonii miidhaginaa, mana miidhaginaa, mana daraaraa, mana keekii fi daabboo, akkasumas manneen daldalaa adda addaa qaba.","e":"Various services such as a beauty salon, barber, florist, cake/bakery and various shops.","m":false,"w":1},{"o":"Taateewwan addaa guyyaa hoteelicha keessatti gaggeeffaman; Barreeffamoonni odeeffannoo waa'ee tajaajila kutaa gurgurtaa agarsiisan jiru.","e":"Special events held at the hotel; information materials describing the services of the sales areas are available.","m":false,"w":1},{"o":"Tajaajila baankii hoteelichi kennu.","e":"Banking service offered by the hotel.","m":false,"w":1},{"o":"Hoteela buufata xiyyaaraa, buufata xiyyaaraa hoteelaa tajaajila geejibaa bilisaa / kennuu kan danda'u.","e":"Hotel airport shuttle service, free or paid.","m":false,"w":1},{"o":"Taaksii argachuun ykn bilbiluun mijataa dha.","e":"Obtaining or calling a taxi is convenient.","m":false,"w":1}]},{"code":"16","or":"Dandeettii hojjettootaa","am":"የሰራተኞች ብቃት","en":"Staff competence","c":[{"o":"Hojjettoonni ogummaadhaan leenji'an, hojii sanaaf mijatan, sirna dhiheessi nyaataa fi dhugaatii sirrii ta'e hordofanii fi gahumsa, gad of deebisuu, ilaalchaa fi gahumsa barbaachisu, akkasumas amala gaarii qaban gahaadha.","e":"Staff are professionally trained, suited to their role, follow proper food and drink service standards, and meet the requirements of competence, self-discipline, courtesy and efficiency, with good conduct.","m":false,"w":1},{"o":"Hojjettoota hoteelaa hunda keessaa yoo xiqqaate %90 damee hojii isaanii irratti leenji'aniiru.","e":"At least 90% of all hotel staff are trained in their field.","m":true,"w":2},{"o":"Hogganaa Hoteelaa yoo xiqqaate digrii Manaajimantii Hoteelaa dhaabbata leenjii beekamtii qabu irraa fi muuxannoo hojii waggaa 5 kan qabu.","e":"The Hotel Manager holds at least a degree in Hotel Management from a recognised training institution and has at least 5 years of experience.","m":true,"w":3}]},{"code":"17","or":"Tajaajila hojjettootaa","am":"የሰራተኞች አገልግሎት","en":"Staff services","c":[{"o":"Hojjettoonni hundi yeroo hunda qophii dhuunfaa isaanii eeguu qabu.","e":"All staff must maintain personal grooming at all times.","m":false,"w":1},{"o":"Hojjettoonni tajaajila hoteelichaa uffata qulqullina qabu ni dhiyeessu.","e":"Staff serving the hotel wear clean uniforms.","m":false,"w":1},{"o":"Hojjettoonni eenyummaa isaanii ibsu garaa isaanii irratti waraqaa eenyummaa / baajii / qabu.","e":"Staff wear an ID badge / pin showing their identity.","m":false,"w":1},{"o":"Hojjettoota hoteelichaa uffata uffatan tokkoon tokkoon isaaniif locker tokko.","e":"Each uniformed staff member has an individual locker.","m":false,"w":1},{"o":"Kutaan jijjiirraa dhiiraa fi dubartootaaf adda ta'e jira.","e":"Separate male and female changing rooms.","m":true,"w":2},{"o":"Hojjettoota dhiiraa fi dubaraaf bishaan ho'aa fi qabbanaawaa addaan baasuu, shawaariin, harka dhiqannaa fi daawwitii mana fincaanii waraqaa mana fincaanii, saamunaa fi haalluu.","e":"Separate hot and cold water for male and female staff, with shower, hand-wash, toilet paper, soap and towels.","m":true,"w":2},{"o":"Sadarkaa tajaajilaa fi baay'ina hojjettootaa irratti hundaa'uun hoteelichi konkolaataa geejjibaa hojjettootaaf ta'u qaba.","e":"The hotel provides staff transport proportional to the service level and number of staff.","m":false,"w":1},{"o":"Manni nyaataa hojjettootaa haala gaariin kunuunfame, ijaaramee fi qindaa'ee fi yeroo tokkotti hojjettoota hojiirra jiran keessaa %50 keessummeessuu danda'u qaba.","e":"A staff canteen, well-maintained and arranged, able to serve at least 50% of on-duty staff at a time.","m":true,"w":2}]},{"code":"18","or":"Odeeffannoo mirgaa fi dirqama hojjettootaa","am":"የሰራተኞች መብትና ግዴታ መረጃ","en":"Employee rights & information","c":[{"o":"Odeeffannoo (Employee hand book) hojjettoonni hoteelichaa mirgaa fi dirqama isaanii kan beekan, naamusaa fi seera hoggansa ogummaan barbaadu qaba.","e":"An Employee Handbook informing hotel staff of their rights and duties, the code of conduct and the rules of professional management.","m":true,"w":2},{"o":"Sirna HR iftoomina qabu kan qacarrii, misooma, jijjiirraa, leenjii, hojii dhaabuu fi kkf. Maanuwaalii bulchiinsaa qaba.","e":"A transparent HR system covering discipline, development, transfer, training, termination etc., with an administrative manual.","m":true,"w":2}]},{"code":"19","or":"Sirna to'annoo qulqullinaa tajaajilaa","am":"የአገልግሎት ጥራት ቁጥጥር ስርዓት","en":"Service quality-control system","c":[{"o":"Sirna to'annoo/sakatta'iinsa qulqullinaa sirnaan kan qindaa'e yoo ta'u, galmee fi sagantaan isaa barreeffamee hojjettootaaf beekkamtuu ta'e qaba.","e":"A formal, integrated quality-assurance / monitoring system, with a written document and schedule communicated to staff.","m":true,"w":3},{"o":"Galmee yaada keessummootaa (Guest feedback) kuusuu fi xiyyeeffannoo guddisuuf itti fayyadama.","e":"A guest-feedback record is collected and used for improvement.","m":false,"w":1},{"o":"Morkataa (auditor) keessoo ykn alaa waggaa tokkootti qulqullina hoteelichaa sakatta'a.","e":"An internal or external auditor reviews hotel quality once a year.","m":false,"w":1}]}]};
 
 
 // ====================================================================
-//  STATE & PERSISTENCE (localStorage simulates the PostgreSQL layer)
+//  AUTH & USER MANAGEMENT (localStorage-first, demo-grade)
+//  NOTE: password storage is base64 obfuscation, NOT secure hashing.
+//  Production must move auth server-side (bcrypt + httpOnly cookies).
+// ====================================================================
+const USERS_KEY = 'ethiostar_users';
+const SESSION_KEY = 'ethiostar_session';
+const CRIT_OVERRIDE_KEY = 'ethiostar_criteria_override';
+const CRIT_VERSION_KEY = 'ethiostar_criteria_version';
+
+function hashPwd(p){ return btoa('es_'+String(p)+'_v2'); }
+function verifyPwd(p, h){ return hashPwd(p) === h; }
+
+function getUsers(){ return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); }
+function saveUsers(u){ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+function getSession(){ return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
+function saveSession(s){ localStorage.setItem(SESSION_KEY, JSON.stringify(s)); }
+
+function seedDefaultAdmin(){
+  const users = getUsers();
+  if (users.length === 0){
+    users.push({
+      id: 'usr-admin', name: 'System Administrator', email: 'admin@ethiostar.gov.et',
+      phone: '', region: 'Addis Ababa', title: 'Directorate of Quality Assurance',
+      pwd: hashPwd('admin123'), role: 'admin', status: 'active',
+      createdAt: new Date().toISOString()
+    });
+    saveUsers(users);
+  }
+}
+
+function currentUser(){
+  const s = getSession();
+  if (!s) return null;
+  return getUsers().find(u => u.id === s.userId) || null;
+}
+
+function login(email, pwd){
+  const u = getUsers().find(x => x.email.toLowerCase() === email.toLowerCase().trim());
+  if (!u) return {ok:false, msg:'No account with that email.'};
+  if (!verifyPwd(pwd, u.pwd)) return {ok:false, msg:'Incorrect password.'};
+  if (u.status === 'disabled') return {ok:false, msg:'Account disabled. Contact an administrator.'};
+  saveSession({userId: u.id, ts: Date.now()});
+  return {ok:true, user: u};
+}
+
+function register(data){
+  const users = getUsers();
+  if (users.find(u => u.email.toLowerCase() === data.email.toLowerCase().trim()))
+    return {ok:false, msg:'An account with that email already exists.'};
+  const u = {
+    id: 'usr-' + Date.now() + '-' + Math.random().toString(36).slice(2,6),
+    name: data.name, email: data.email.trim(), phone: data.phone||'', region: data.region,
+    title: data.title||'', pwd: hashPwd(data.pwd), role: 'inspector', status: 'active',
+    createdAt: new Date().toISOString()
+  };
+  users.push(u);
+  saveUsers(users);
+  saveSession({userId: u.id, ts: Date.now()});
+  return {ok:true, user: u};
+}
+
+function logout(){
+  localStorage.removeItem(SESSION_KEY);
+  showAuthScreen();
+}
+
+// ====================================================================
+//  AUTH UI
+// ====================================================================
+function showAuthScreen(){
+  document.getElementById('authScreen').classList.remove('hidden');
+  document.getElementById('appShell').classList.add('hidden');
+}
+function showAppShell(){
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('appShell').classList.remove('hidden');
+  const u = currentUser();
+  if (!u){ showAuthScreen(); return; }
+  // user chip
+  document.getElementById('userName').textContent = u.name;
+  document.getElementById('userRole').textContent = u.role + (u.title ? ' · ' + u.title : '');
+  document.getElementById('userAvatar').textContent = (u.name||'?').trim().charAt(0).toUpperCase();
+  // admin nav
+  const isAdmin = u.role === 'admin';
+  document.getElementById('adminNavLabel').style.display = isAdmin ? '' : 'none';
+  ['navAdminOverview','navAdminUsers','navAdminCriteria'].forEach(id => {
+    document.getElementById(id).style.display = isAdmin ? '' : 'none';
+  });
+  show('dashboard');
+}
+
+function switchAuthTab(tab){
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+  document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+}
+
+function doLogin(e){
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value;
+  const pwd = document.getElementById('loginPwd').value;
+  const r = login(email, pwd);
+  if (!r.ok){ toast(r.msg, 'bad'); return false; }
+  toast('Welcome back, ' + r.user.name.split(' ')[0], 'ok');
+  showAppShell();
+  return false;
+}
+
+function doRegister(e){
+  e.preventDefault();
+  const pwd = document.getElementById('regPwd').value;
+  const pwd2 = document.getElementById('regPwd2').value;
+  if (pwd !== pwd2){ toast('Passwords do not match', 'bad'); return false; }
+  const r = register({
+    name: document.getElementById('regName').value,
+    email: document.getElementById('regEmail').value,
+    phone: document.getElementById('regPhone').value,
+    region: document.getElementById('regRegion').value,
+    title: document.getElementById('regTitle').value,
+    pwd: pwd
+  });
+  if (!r.ok){ toast(r.msg, 'bad'); return false; }
+  toast('Account created · welcome, ' + r.user.name.split(' ')[0], 'ok');
+  showAppShell();
+  return false;
+}
+
+// ====================================================================
+//  CRITERIA — override system (admin edits live here)
+// ====================================================================
+function getActiveCriteria(){
+  const ov = JSON.parse(localStorage.getItem(CRIT_OVERRIDE_KEY) || 'null');
+  return ov || window.CRITERIA_DATA;
+}
+function getCriteriaVersion(){
+  return localStorage.getItem(CRIT_VERSION_KEY) || window.CRITERIA_DATA.version;
+}
+function computeStats(data){
+  let total=0, mand=0, weight=0;
+  data.sections.forEach(s => s.c.forEach(c => { total++; if(c.m) mand++; weight += c.w; }));
+  return {sections: data.sections.length, criteria_total: total, criteria_mandatory: mand, criteria_optional: total-mand, total_weight: weight};
+}
+
+let DATA = getActiveCriteria();
+let ALL_CRIT = [];
+function refreshCriteriaGlobals(){
+  DATA = getActiveCriteria();
+  ALL_CRIT = [];
+  DATA.sections.forEach(s => {
+    s.c.forEach((c, i) => ALL_CRIT.push({sid: s.code, sname_or: s.or, sname_en: s.en, idx: i, o: c.o, e: c.e, m: c.m, w: c.w}));
+  });
+}
+refreshCriteriaGlobals();
+
+// ====================================================================
+//  STATE & PERSISTENCE (inspections)
 // ====================================================================
 const STORE_KEY = 'ethiostar_inspections_v2';
 let inspections = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
 let currentId = null;
-const DATA = window.CRITERIA_DATA;
 
 function persist(){ localStorage.setItem(STORE_KEY, JSON.stringify(inspections)); }
 function uid(){ return 'insp-' + Date.now() + '-' + Math.random().toString(36).slice(2,8); }
 function now(){ return new Date().toISOString(); }
-
-// flatten criteria with stable ids for answer keys
-const ALL_CRIT = [];
-DATA.sections.forEach(s => {
-  s.c.forEach((c, i) => ALL_CRIT.push({
-    sid: s.code, sname_or: s.or, sname_en: s.en,
-    idx: i, o: c.o, e: c.e, m: c.m, w: c.w
-  }));
-});
 
 // ====================================================================
 //  NAVIGATION
@@ -565,9 +761,19 @@ const PAGE_TITLES = {
   dashboard: ['Dashboard', 'Ethio Star Hotel Inspection System'],
   inspections: ['Inspections', 'Drafts, submissions, and certified records'],
   form: ['Inspection form', 'Answer criteria to compute the rating'],
-  criteria: ['Criteria', 'Version 2.0 · 24 sections · 187 items']
+  criteria: ['Criteria', 'Browse the active criteria set'],
+  'admin-overview': ['System Overview', 'Admin dashboard'],
+  'admin-users': ['User Management', 'Create, edit, and manage user accounts'],
+  'admin-criteria': ['Criteria Editor', 'Edit questions, weights, and mandatory flags']
 };
 function show(view){
+  const u = currentUser();
+  if (!u){ showAuthScreen(); return; }
+  // gate admin views
+  if (view.startsWith('admin-') && u.role !== 'admin'){
+    toast('Admin access required', 'bad');
+    view = 'dashboard';
+  }
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById(view).classList.add('active');
   document.querySelectorAll('.nav-btns .btn[data-nav]').forEach(b => {
@@ -577,51 +783,49 @@ function show(view){
   document.getElementById('pageTitle').textContent = t[0];
   document.getElementById('pageSub').textContent = t[1];
   window.scrollTo(0,0);
-  // close mobile sidebar on nav
   document.getElementById('sidebar').classList.remove('open');
   if (view === 'inspections') renderInspList();
   if (view === 'criteria') renderCriteria();
   if (view === 'dashboard') renderDashboard();
+  if (view === 'admin-overview') renderAdminOverview();
+  if (view === 'admin-users') renderUsersTable();
+  if (view === 'admin-criteria') renderCriteriaEditor();
 }
 function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); }
 
 function renderDashboard(){
-  document.getElementById('hStatCrit').textContent = DATA.stats.criteria_total;
-  document.getElementById('hStatSec').textContent = DATA.stats.sections;
-  document.getElementById('hStatMand').textContent = DATA.stats.criteria_mandatory;
-  document.getElementById('hStatInsp').textContent = inspections.length;
+  const stats = computeStats(DATA);
+  const u = currentUser();
+  const myInspections = u && u.role === 'admin' ? inspections : inspections.filter(i => i.userId === (u&&u.id));
+  document.getElementById('hStatCrit').textContent = stats.criteria_total;
+  document.getElementById('hStatSec').textContent = stats.sections;
+  document.getElementById('hStatMand').textContent = stats.criteria_mandatory;
+  document.getElementById('hStatInsp').textContent = myInspections.length;
 }
 
 // ====================================================================
-//  NEW INSPECTION
+//  INSPECTION CRUD
 // ====================================================================
 function newInspection(){
+  const u = currentUser();
   const insp = {
-    id: uid(),
-    hotel: { name:'', star:1, owner:'', city:'', region:'', license:'', date:new Date().toISOString().slice(0,10), inspector:'' },
-    answers: {},            // key "sid:idx" -> {result, note}
-    findings: { strength:'', correction:'' },
-    status: 'draft',
-    createdAt: now(),
-    updatedAt: now(),
-    submittedAt: null,
-    score: null
+    id: uid(), userId: u ? u.id : null, inspectorName: u ? u.name : '',
+    hotel: { name:'', star:1, owner:'', city:'', region:'', license:'', date:new Date().toISOString().slice(0,10), inspector: u?u.name:'' },
+    answers: {}, findings: { strength:'', correction:'' },
+    status: 'draft', createdAt: now(), updatedAt: now(), submittedAt: null, score: null
   };
   inspections.unshift(insp);
   persist();
   openInspection(insp.id);
 }
 
-// ====================================================================
-//  OPEN / RENDER INSPECTION FORM
-// ====================================================================
 function openInspection(id){
   currentId = id;
   const insp = inspections.find(i => i.id === id);
   if (!insp){ toast('Inspection not found', 'bad'); return; }
   show('form');
   document.getElementById('formTitle').textContent = insp.hotel.name || 'New Inspection';
-  document.getElementById('formMeta').textContent = `Criteria set v${DATA.version} · ${DATA.stats.criteria_total} criteria · status: ${insp.status}`;
+  document.getElementById('formMeta').textContent = `Criteria set v${getCriteriaVersion()} · ${computeStats(DATA).criteria_total} criteria · status: ${insp.status}`;
   renderHotelFields(insp);
   renderCriteriaForm(insp);
   document.getElementById('fStrength').value = insp.findings.strength || '';
@@ -685,7 +889,6 @@ function renderCriteriaForm(insp){
   });
   document.getElementById('criteriaForm').innerHTML = html;
 
-  // wire up
   document.querySelectorAll('.crit-row').forEach(row => {
     const key = row.dataset.key;
     row.querySelectorAll('.rbtn').forEach(btn => {
@@ -700,31 +903,20 @@ function renderCriteriaForm(insp){
     });
     const note = row.querySelector('.crit-note');
     if (note){
-      note.oninput = () => {
-        insp.answers[key].note = note.value;
-        insp.updatedAt = now(); persist();
-      };
+      note.oninput = () => { insp.answers[key].note = note.value; insp.updatedAt = now(); persist(); };
     }
   });
 
-  // findings
   ['fStrength','fCorrection'].forEach((id, idx) => {
     const k = idx === 0 ? 'strength' : 'correction';
-    document.getElementById(id).oninput = e => {
-      insp.findings[k] = e.target.value; insp.updatedAt = now(); persist();
-    };
+    document.getElementById(id).oninput = e => { insp.findings[k] = e.target.value; insp.updatedAt = now(); persist(); };
   });
 }
 
-// ====================================================================
-//  PROGRESS + SCORE
-// ====================================================================
 function updateProgress(insp){
   let ans=0, yes=0, no=0, na=0;
-  Object.values(insp.answers).forEach(a => {
-    if (a.result){ ans++; if(a.result==='yes')yes++; else if(a.result==='no')no++; else na++; }
-  });
-  const total = DATA.stats.criteria_total;
+  Object.values(insp.answers).forEach(a => { if (a.result){ ans++; if(a.result==='yes')yes++; else if(a.result==='no')no++; else na++; } });
+  const total = computeStats(DATA).criteria_total;
   const pct = Math.round(ans/total*100);
   document.getElementById('pAns').textContent = ans;
   document.getElementById('pYes').textContent = yes;
@@ -757,11 +949,9 @@ function updateScore(insp){
   insp.score = s; persist();
   document.getElementById('scoreVal').textContent = Math.round(s.score);
   document.getElementById('scoreRing').style.setProperty('--p', s.score);
-  // stars
   let stars = '';
   for (let i=0;i<2;i++) stars += i < (s.star||0) ? '★' : '<span class="off">★</span>';
   document.getElementById('scoreStars').innerHTML = stars || '<span class="off">★★</span>';
-  // verdict
   const v = document.getElementById('scoreVerdict');
   const vs = document.getElementById('scoreVerdictSub');
   if (s.mandFail){ v.textContent = 'Not eligible — mandatory gate failed'; vs.textContent = 'One or more mandatory criteria were marked No. The hotel cannot be rated until these are resolved.'; }
@@ -769,18 +959,13 @@ function updateScore(insp){
   else if (s.star === 2){ v.textContent = 'Recommended for 2-star certification'; vs.textContent = 'Meets the 75% threshold with all mandatory criteria passed.'; }
   else if (s.star === 1){ v.textContent = 'Recommended for 1-star certification'; vs.textContent = 'Meets the 60% threshold with all mandatory criteria passed.'; }
   else { v.textContent = 'Below threshold'; vs.textContent = 'Score is below 60%. The hotel does not currently qualify for a star rating.'; }
-  // breakdown
   document.getElementById('scoreBreakdown').innerHTML = `
     <div class="b"><div class="n">${s.yesCnt}</div><div class="l">Yes</div></div>
     <div class="b"><div class="n">${s.noCnt}</div><div class="l">No</div></div>
     <div class="b"><div class="n">${s.naCnt}</div><div class="l">N/A</div></div>
-    <div class="b"><div class="n" style="color:${s.mandFail?'var(--bad)':'var(--ok)'}">${s.mandFail?'FAIL':'PASS'}</div><div class="l">Mandatory</div></div>
-  `;
+    <div class="b"><div class="n" style="color:${s.mandFail?'var(--bad)':'var(--ok)'}">${s.mandFail?'FAIL':'PASS'}</div><div class="l">Mandatory</div></div>`;
 }
 
-// ====================================================================
-//  SAVE / SUBMIT / DELETE
-// ====================================================================
 function saveInspection(silent){
   const insp = inspections.find(i => i.id === currentId);
   if (!insp) return;
@@ -795,9 +980,10 @@ function submitInspection(){
   if (!insp) return;
   const s = computeScore(insp);
   const ansCount = Object.values(insp.answers).filter(a=>a.result).length;
-  if (ansCount < DATA.stats.criteria_total * 0.5){
+  const total = computeStats(DATA).criteria_total;
+  if (ansCount < total * 0.5){
     openModal('Submit incomplete inspection?',
-      `Only ${ansCount} of ${DATA.stats.criteria_total} criteria answered. Submit anyway? The score will be computed from answered items only.`,
+      `Only ${ansCount} of ${total} criteria answered. Submit anyway? The score will be computed from answered items only.`,
       () => doSubmit(insp, s));
     return;
   }
@@ -805,11 +991,7 @@ function submitInspection(){
 }
 
 function doSubmit(insp, s){
-  insp.status = 'submitted';
-  insp.submittedAt = now();
-  insp.score = s;
-  insp.updatedAt = now();
-  persist();
+  insp.status = 'submitted'; insp.submittedAt = now(); insp.score = s; insp.updatedAt = now(); persist();
   toast(`Submitted · score ${Math.round(s.score)}% · ${s.star?s.star+'-star':'not eligible'}`, s.eligible?'ok':'bad');
   show('inspections');
 }
@@ -817,31 +999,27 @@ function doSubmit(insp, s){
 function deleteInspection(){
   openModal('Delete this inspection?',
     'This cannot be undone. The draft and all answers will be permanently removed.',
-    () => {
-      inspections = inspections.filter(i => i.id !== currentId);
-      persist();
-      toast('Inspection deleted', 'ok');
-      show('inspections');
-    });
+    () => { inspections = inspections.filter(i => i.id !== currentId); persist(); toast('Inspection deleted', 'ok'); show('inspections'); });
 }
 
-// ====================================================================
-//  INSPECTIONS LIST
-// ====================================================================
 function renderInspList(){
+  const u = currentUser();
+  const list = u && u.role === 'admin' ? inspections : inspections.filter(i => i.userId === (u && u.id));
+  document.getElementById('inspSub').textContent = u && u.role === 'admin' ? 'All inspections (admin view)' : 'Your drafts, submissions, and certified records';
   const el = document.getElementById('inspList');
-  if (!inspections.length){
+  if (!list.length){
     el.innerHTML = `<div class="empty"><div class="ic">★</div><h3>No inspections yet</h3><p style="margin-top:8px">Click "New Inspection" to begin.</p></div>`;
     return;
   }
-  el.innerHTML = inspections.map(i => {
+  el.innerHTML = list.map(i => {
     const s = i.score || computeScore(i);
     const sc = i.status === 'draft' ? 'st-draft' : i.status === 'submitted' ? 'st-submitted' : i.status === 'approved' ? 'st-approved' : 'st-rejected';
     const st = i.status.charAt(0).toUpperCase() + i.status.slice(1);
+    const by = u && u.role === 'admin' && i.inspectorName ? ` · ${i.inspectorName}` : '';
     return `<div class="insp-item" onclick="openInspection('${i.id}')">
       <div>
         <div class="h">${i.hotel.name || 'Untitled inspection'}</div>
-        <div class="m">${i.hotel.city || '—'} · ${i.hotel.star||1}★ applied · ${i.hotel.date||'no date'} · ${i.hotel.inspector||'no inspector'}</div>
+        <div class="m">${i.hotel.city || '—'} · ${i.hotel.star||1}★ applied · ${i.hotel.date||'no date'}${by}</div>
       </div>
       <div class="insp-score">${i.status==='draft'?'—':Math.round(s.score)+'%'}</div>
       <div class="insp-status ${sc}">${st}</div>
@@ -849,10 +1027,9 @@ function renderInspList(){
   }).join('');
 }
 
-// ====================================================================
-//  CRITERIA BROWSE
-// ====================================================================
 function renderCriteria(){
+  const stats = computeStats(DATA);
+  document.getElementById('critSub').textContent = `Version ${getCriteriaVersion()} · ${stats.sections} sections · ${stats.criteria_total} items · ${stats.criteria_mandatory} mandatory`;
   const filter = (document.getElementById('critFilter').value || '').toLowerCase();
   const el = document.getElementById('secGrid');
   el.innerHTML = DATA.sections.filter(s => {
@@ -877,9 +1054,7 @@ function renderCriteria(){
 
 function filterTo(code){
   document.getElementById('critFilter').value = '';
-  // jump to form if an inspection is open, else just expand the section inline
   show('criteria');
-  // expand: render full criteria filtered to that section
   const el = document.getElementById('secGrid');
   const s = DATA.sections.find(x => x.code === code);
   if (!s) return;
@@ -899,6 +1074,267 @@ function filterTo(code){
 }
 
 // ====================================================================
+//  ADMIN: OVERVIEW
+// ====================================================================
+function renderAdminOverview(){
+  const stats = computeStats(DATA);
+  const users = getUsers();
+  const activeUsers = users.filter(u => u.status === 'active').length;
+  const adminCount = users.filter(u => u.role === 'admin').length;
+  document.getElementById('adminStats').innerHTML = `
+    <div class="card"><div class="card-meta" style="color:var(--gold);margin-bottom:6px">Users</div><div class="stat-num">${users.length}</div><div class="stat-lbl">${activeUsers} active · ${adminCount} admin</div></div>
+    <div class="card"><div class="card-meta" style="color:var(--gold);margin-bottom:6px">Inspections</div><div class="stat-num">${inspections.length}</div><div class="stat-lbl">${inspections.filter(i=>i.status==='draft').length} drafts · ${inspections.filter(i=>i.status==='submitted').length} submitted</div></div>
+    <div class="card"><div class="card-meta" style="color:var(--gold);margin-bottom:6px">Criteria</div><div class="stat-num">${stats.criteria_total}</div><div class="stat-lbl">${stats.sections} sections · ${stats.criteria_mandatory} mandatory</div></div>`;
+  // recent users
+  const recent = [...users].sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,5);
+  document.getElementById('adminRecentUsers').innerHTML = recent.length ? recent.map(u =>
+    `<div style="display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid var(--line)"><div class="user-avatar" style="width:28px;height:28px;font-size:12px">${u.name.charAt(0).toUpperCase()}</div><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${u.name}</div><div style="font-size:11px;color:var(--ink-mute)">${u.email}</div></div><span class="pill ${u.role==='admin'?'pill-admin':''}">${u.role}</span></div>`).join('') :
+    '<div class="muted" style="font-size:13px">No users yet.</div>';
+  // recent inspections
+  const recentInsp = inspections.slice(0,5);
+  document.getElementById('adminRecentInsp').innerHTML = recentInsp.length ? recentInsp.map(i =>
+    `<div style="display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid var(--line)"><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">${i.hotel.name||'Untitled'}</div><div style="font-size:11px;color:var(--ink-mute)">${i.hotel.date||'—'} · ${i.inspectorName||'—'}</div></div><span class="insp-status ${i.status==='draft'?'st-draft':i.status==='submitted'?'st-submitted':'st-approved'}">${i.status}</span></div>`).join('') :
+    '<div class="muted" style="font-size:13px">No inspections yet.</div>';
+  // criteria info
+  const isEdited = localStorage.getItem(CRIT_OVERRIDE_KEY) !== null;
+  document.getElementById('adminCriteriaInfo').textContent = `Active version: v${getCriteriaVersion()} · ${stats.sections} sections · ${stats.criteria_total} criteria · ${stats.criteria_mandatory} mandatory · ${isEdited ? 'customised (overriding embedded v2.0)' : 'embedded defaults'}`;
+}
+
+// ====================================================================
+//  ADMIN: USERS
+// ====================================================================
+let editingUserId = null;
+function renderUsersTable(){
+  const users = getUsers();
+  document.getElementById('usersSub').textContent = `${users.length} users · ${users.filter(u=>u.role==='admin').length} admin`;
+  const me = currentUser();
+  document.getElementById('usersTableBody').innerHTML = users.map(u => {
+    const created = new Date(u.createdAt).toLocaleDateString();
+    const rolePill = u.role === 'admin' ? `<span class="pill pill-admin">${u.role}</span>` : `<span class="pill">${u.role}</span>`;
+    const statusPill = u.status === 'active' ? `<span class="pill pill-active">active</span>` : `<span class="pill pill-disabled">disabled</span>`;
+    const isMe = me && me.id === u.id;
+    return `<tr>
+      <td class="nm">${u.name}${isMe?' <span style="color:var(--ink-dim);font-weight:400">(you)</span>':''}<div style="font-size:11px;color:var(--ink-dim)">${u.title||''}</div></td>
+      <td><div>${u.email}</div><div class="em">${u.phone||'—'}</div></td>
+      <td>${u.region||'—'}</td>
+      <td>${rolePill}</td>
+      <td>${statusPill}</td>
+      <td style="color:var(--ink-mute);font-size:12px">${created}</td>
+      <td><div class="actions">
+        <button class="btn btn-sm" onclick="openUserModal('${u.id}')">Edit</button>
+        ${u.role==='inspector'?`<button class="btn btn-sm" onclick="promoteUser('${u.id}')" title="Promote to admin">↧ admin</button>`:`<button class="btn btn-sm" onclick="demoteUser('${u.id}')" title="Demote to inspector">↥ inspector</button>`}
+        ${u.status==='active'?`<button class="btn btn-sm" onclick="toggleUserStatus('${u.id}')" title="Disable">Disable</button>`:`<button class="btn btn-sm" onclick="toggleUserStatus('${u.id}')" title="Enable">Enable</button>`}
+        ${isMe?'':`<button class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}')">Delete</button>`}
+      </div></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--ink-mute)">No users.</td></tr>';
+}
+
+function openUserModal(id){
+  editingUserId = id || null;
+  const m = document.getElementById('userModal');
+  if (id){
+    const u = getUsers().find(x => x.id === id);
+    if (!u) return;
+    document.getElementById('userModalTitle').textContent = 'Edit user';
+    document.getElementById('umName').value = u.name;
+    document.getElementById('umEmail').value = u.email;
+    document.getElementById('umPhone').value = u.phone||'';
+    document.getElementById('umRegion').value = u.region||'Addis Ababa';
+    document.getElementById('umTitle').value = u.title||'';
+    document.getElementById('umRole').value = u.role;
+    document.getElementById('umStatus').value = u.status;
+    document.getElementById('umPwd').value = '';
+    document.getElementById('umPwd').placeholder = 'Leave blank to keep current';
+    document.getElementById('umPwdHint').textContent = '(leave blank to keep current password)';
+  } else {
+    document.getElementById('userModalTitle').textContent = 'Add user';
+    ['umName','umEmail','umPhone','umTitle','umPwd'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('umRegion').value = 'Addis Ababa';
+    document.getElementById('umRole').value = 'inspector';
+    document.getElementById('umStatus').value = 'active';
+    document.getElementById('umPwd').placeholder = 'Set a password';
+    document.getElementById('umPwdHint').textContent = '';
+  }
+  m.classList.add('show');
+}
+function closeUserModal(){ document.getElementById('userModal').classList.remove('show'); editingUserId = null; }
+
+function saveUserModal(){
+  const name = document.getElementById('umName').value.trim();
+  const email = document.getElementById('umEmail').value.trim();
+  const pwd = document.getElementById('umPwd').value;
+  if (!name || !email){ toast('Name and email are required', 'bad'); return; }
+  const users = getUsers();
+  if (editingUserId){
+    const u = users.find(x => x.id === editingUserId);
+    if (!u) return;
+    if (users.find(x => x.email.toLowerCase() === email.toLowerCase() && x.id !== editingUserId)){ toast('Email already in use', 'bad'); return; }
+    u.name = name; u.email = email; u.phone = document.getElementById('umPhone').value;
+    u.region = document.getElementById('umRegion').value; u.title = document.getElementById('umTitle').value;
+    u.role = document.getElementById('umRole').value; u.status = document.getElementById('umStatus').value;
+    if (pwd) u.pwd = hashPwd(pwd);
+    saveUsers(users);
+    toast('User updated', 'ok');
+  } else {
+    if (users.find(x => x.email.toLowerCase() === email.toLowerCase())){ toast('Email already in use', 'bad'); return; }
+    if (!pwd){ toast('Password is required for new users', 'bad'); return; }
+    users.push({
+      id: 'usr-' + Date.now() + '-' + Math.random().toString(36).slice(2,6),
+      name, email, phone: document.getElementById('umPhone').value, region: document.getElementById('umRegion').value,
+      title: document.getElementById('umTitle').value, pwd: hashPwd(pwd),
+      role: document.getElementById('umRole').value, status: document.getElementById('umStatus').value,
+      createdAt: new Date().toISOString()
+    });
+    saveUsers(users);
+    toast('User created', 'ok');
+  }
+  closeUserModal();
+  renderUsersTable();
+}
+
+function promoteUser(id){
+  const users = getUsers();
+  const u = users.find(x => x.id === id);
+  if (u){ u.role = 'admin'; saveUsers(users); toast(u.name + ' promoted to admin', 'ok'); renderUsersTable(); }
+}
+function demoteUser(id){
+  const me = currentUser();
+  if (me && me.id === id){ toast('Cannot demote yourself', 'bad'); return; }
+  const users = getUsers();
+  const u = users.find(x => x.id === id);
+  if (u){ u.role = 'inspector'; saveUsers(users); toast(u.name + ' demoted to inspector', 'ok'); renderUsersTable(); }
+}
+function toggleUserStatus(id){
+  const me = currentUser();
+  if (me && me.id === id){ toast('Cannot disable your own account', 'bad'); return; }
+  const users = getUsers();
+  const u = users.find(x => x.id === id);
+  if (u){ u.status = u.status === 'active' ? 'disabled' : 'active'; saveUsers(users); toast(u.name + ' ' + u.status, u.status==='active'?'ok':'bad'); renderUsersTable(); }
+}
+function deleteUser(id){
+  const me = currentUser();
+  if (me && me.id === id){ toast('Cannot delete your own account', 'bad'); return; }
+  const u = getUsers().find(x => x.id === id);
+  openModal('Delete user?', `Permanently delete ${u?u.name:'this user'}? Their inspections will be retained but unattributed.`,
+    () => { saveUsers(getUsers().filter(x => x.id !== id)); toast('User deleted', 'ok'); renderUsersTable(); });
+}
+
+// ====================================================================
+//  ADMIN: CRITERIA EDITOR
+//  Edits a working copy; Save writes the override; Reset clears it.
+// ====================================================================
+let editorData = null;
+function renderCriteriaEditor(){
+  if (!editorData) editorData = JSON.parse(JSON.stringify(getActiveCriteria()));
+  const stats = computeStats(editorData);
+  const isEdited = localStorage.getItem(CRIT_OVERRIDE_KEY) !== null;
+  document.getElementById('editorInfo').innerHTML = `Editing: v${getCriteriaVersion()} · <b>${stats.sections}</b> sections · <b>${stats.criteria_total}</b> criteria · <b>${stats.criteria_mandatory}</b> mandatory ${isEdited?'<span class="pill pill-admin" style="margin-left:6px">customised</span>':'<span class="pill" style="margin-left:6px">defaults</span>'}`;
+  const el = document.getElementById('criteriaEditor');
+  el.innerHTML = editorData.sections.map((s, si) => `
+    <div class="editor-section" data-si="${si}">
+      <div class="editor-section-h" onclick="toggleEditorSection(${si})">
+        <span class="chev">▸</span>
+        <span class="code">${s.code}</span>
+        <span class="name">${s.en}</span>
+        <span class="cnt">${s.c.length} items · ${s.c.filter(c=>c.m).length} mandatory</span>
+      </div>
+      <div class="editor-section-body">
+        <div class="editor-section-meta">
+          <div class="field"><label>Section code</label><input value="${s.code}" oninput="updateEditorSection(${si},'code',this.value)"></div>
+          <div class="field"><label>Name (English)</label><input value="${s.en}" oninput="updateEditorSection(${si},'en',this.value)"></div>
+          <div class="field"><label>Name (Afaan Oromoo)</label><input value="${s.or}" oninput="updateEditorSection(${si},'or',this.value)"></div>
+        </div>
+        <div class="editor-crit-label"><span>Question text (Oromoo / English) + weight + mandatory</span><span></span><span>Mand.</span><span></span></div>
+        ${s.c.map((c, ci) => `
+          <div class="editor-crit">
+            <div class="txt">
+              <textarea placeholder="Afaan Oromoo" oninput="updateEditorCrit(${si},${ci},'o',this.value)">${c.o||''}</textarea>
+              <textarea placeholder="English" oninput="updateEditorCrit(${si},${ci},'e',this.value)">${c.e||''}</textarea>
+            </div>
+            <input type="number" class="num-input" min="1" max="10" value="${c.w}" oninput="updateEditorCrit(${si},${ci},'w',+this.value||1)" title="Weight">
+            <div class="mand-check"><input type="checkbox" ${c.m?'checked':''} onchange="updateEditorCrit(${si},${ci},'m',this.checked)" title="Mandatory"></div>
+            <button class="del-btn" onclick="deleteEditorCrit(${si},${ci})" title="Delete">✕</button>
+          </div>`).join('')}
+        <div style="padding:10px 16px"><button class="btn btn-sm" onclick="addEditorCrit(${si})">+ Add criterion</button></div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleEditorSection(si){
+  const sec = document.querySelector(`.editor-section[data-si="${si}"]`);
+  if (sec) sec.classList.toggle('open');
+}
+
+function updateEditorSection(si, field, val){
+  if (editorData && editorData.sections[si]) editorData.sections[si][field] = val;
+}
+function updateEditorCrit(si, ci, field, val){
+  if (editorData && editorData.sections[si] && editorData.sections[si].c[ci]) editorData.sections[si].c[ci][field] = val;
+}
+function addEditorCrit(si){
+  editorData.sections[si].c.push({o:'New criterion (Oromoo)', e:'New criterion (English)', m:false, w:1});
+  renderCriteriaEditor();
+  document.querySelector(`.editor-section[data-si="${si}"]`)?.classList.add('open');
+}
+function deleteEditorCrit(si, ci){
+  openModal('Delete criterion?', 'Remove this criterion from the criteria set?',
+    () => { editorData.sections[si].c.splice(ci,1); renderCriteriaEditor(); document.querySelector(`.editor-section[data-si="${si}"]`)?.classList.add('open'); });
+}
+function addEditorSection(){
+  editorData.sections.push({code:String(editorData.sections.length+1), or:'Kutaa haaraa', en:'New section', c:[{o:'New criterion', e:'New criterion', m:false, w:1}]});
+  renderCriteriaEditor();
+  document.querySelector(`.editor-section[data-si="${editorData.sections.length-1}"]`)?.classList.add('open');
+}
+
+function saveCriteriaEdits(){
+  // validate
+  let errors = [];
+  editorData.sections.forEach((s, si) => {
+    if (!s.code) errors.push(`Section ${si+1}: missing code`);
+    if (!s.en) errors.push(`Section ${s.code}: missing English name`);
+    s.c.forEach((c, ci) => {
+      if (!c.o && !c.e) errors.push(`${s.code}:${ci+1}: both texts empty`);
+      if (!c.w || c.w < 1) c.w = 1;
+    });
+  });
+  if (errors.length){ toast('Fix: ' + errors.slice(0,3).join('; '), 'bad'); return; }
+  // recompute version
+  const cur = getCriteriaVersion();
+  const newVersion = cur === window.CRITERIA_DATA.version ? cur + '-edited' : cur;
+  editorData.version = newVersion;
+  editorData.stats = computeStats(editorData);
+  localStorage.setItem(CRIT_OVERRIDE_KEY, JSON.stringify(editorData));
+  localStorage.setItem(CRIT_VERSION_KEY, newVersion);
+  refreshCriteriaGlobals();
+  toast('Criteria saved · v' + newVersion, 'ok');
+  renderCriteriaEditor();
+}
+
+function resetCriteria(){
+  openModal('Reset criteria to v2.0?', 'This discards all edits and restores the original 187-criteria set. Existing inspections keep their stored answers (orphan answers are ignored in scoring).',
+    () => {
+      localStorage.removeItem(CRIT_OVERRIDE_KEY);
+      localStorage.removeItem(CRIT_VERSION_KEY);
+      editorData = null;
+      refreshCriteriaGlobals();
+      toast('Criteria reset to v2.0 defaults', 'ok');
+      renderCriteriaEditor();
+    });
+}
+
+function exportCriteria(){
+  const data = getActiveCriteria();
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `criteria-v${getCriteriaVersion()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Criteria exported', 'ok');
+}
+
+// ====================================================================
 //  MODAL + TOAST
 // ====================================================================
 let modalCb = null;
@@ -911,6 +1347,7 @@ function openModal(title, body, cb){
 function closeModal(){ document.getElementById('modal').classList.remove('show'); modalCb = null; }
 document.getElementById('modalConfirm').onclick = () => { if (modalCb) modalCb(); closeModal(); };
 document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+document.getElementById('userModal').onclick = e => { if (e.target.id === 'userModal') closeUserModal(); };
 
 let toastT = null;
 function toast(msg, kind){
@@ -924,16 +1361,15 @@ function toast(msg, kind){
 // ====================================================================
 //  INIT
 // ====================================================================
-renderDashboard();
-document.querySelector('.nav-btns .btn[data-nav="dashboard"]').classList.add('active');
+seedDefaultAdmin();
+if (currentUser()){
+  showAppShell();
+} else {
+  showAuthScreen();
+}
 
 // ====================================================================
-// DATABASE STATUS BADGE
-//   Pings /api/health on load and updates the sidebar badge. Fails open:
-//   if the API is unreachable, the badge just shows "offline" and produces
-//   NO console errors. We skip the probe entirely on file:// and localhost,
-//   so no 404 is ever generated there. On a real deployed host the /api
-//   functions always exist, so the probe returns 200 (no 404 there either).
+// DATABASE STATUS BADGE (fails open, no console errors)
 // ====================================================================
 (function checkDbStatus(){
   const badge = document.getElementById('dbBadge');
@@ -945,34 +1381,19 @@ document.querySelector('.nav-btns .btn[data-nav="dashboard"]').classList.add('ac
     if (t) t.textContent = text;
   };
   const host = location.hostname;
-  const isLocal = location.protocol === 'file:'
-    || host === 'localhost'
-    || host === '127.0.0.1'
-    || host === '';
-  // Local file or dev server without API — skip the probe so no 404 is logged.
-  if (isLocal) {
-    setText('db-off', 'offline', 'On a local/dev host. Deploy to Vercel to connect to the Neon database.');
-    return;
-  }
+  const isLocal = location.protocol === 'file:' || host === 'localhost' || host === '127.0.0.1' || host === '';
+  if (isLocal) { setText('db-off', 'offline', 'Local/dev host. Deploy to Vercel to connect to Neon.'); return; }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 6000);
   fetch('/api/health', { signal: ctrl.signal })
     .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
     .then(data => {
-      if (data.ok && data.status === 'ready') {
-        setText('db-ok', 'DB live', `Neon connected · ${data.counts.criteria} criteria · ${data.counts.inspections} inspections`);
-      } else if (data.ok && data.status === 'schema_missing') {
-        setText('db-warn', 'DB empty', 'Neon reachable but schema not seeded. Run: npm run seed');
-      } else if (data.config_error) {
-        setText('db-warn', 'No DB', 'DATABASE_URL not set on Vercel. See Settings → Environment Variables.');
-      } else {
-        setText('db-warn', 'DB?', data.message || 'Unexpected health response');
-      }
+      if (data.ok && data.status === 'ready') setText('db-ok', 'DB live', `Neon · ${data.counts.criteria} criteria · ${data.counts.inspections} inspections`);
+      else if (data.ok && data.status === 'schema_missing') setText('db-warn', 'DB empty', 'Neon reachable but schema not seeded. Run: npm run seed');
+      else if (data.config_error) setText('db-warn', 'No DB', 'DATABASE_URL not set on Vercel.');
+      else setText('db-warn', 'DB?', data.message || 'Unexpected health response');
     })
-    .catch(err => {
-      // Network error or non-200 — fail open. (Should be rare on a deployed host.)
-      setText('db-off', 'offline', 'API not reachable. Redeploy the /api functions on Vercel.');
-    })
+    .catch(() => setText('db-off', 'offline', 'API not reachable. Redeploy /api functions on Vercel.'))
     .finally(() => clearTimeout(timer));
 })();
 </script>
