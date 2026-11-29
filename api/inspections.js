@@ -166,11 +166,76 @@ export const POST = withErrors(async (req) => {
 
     if (isV3) {
       // Weighted scoring from the snapshot — computed in JS so the same
-      // engine drives both front-end and API.
+      // engine drives both front-end and API. ESA mode (engine 'esa')
+      // implements ES 3808-1:2014 exactly: one level per group, both-section
+      // minimums, entry gate, grade verdict incl. 5 Star Deluxe.
       const qs = body.questionnaire_snapshot.questions || [];
+      const esaEngine = body.questionnaire_snapshot.scoring && body.questionnaire_snapshot.scoring.engine === 'esa';
       let achieved = 0, possible = 0;
       const ansById = {};
       answers.forEach(a => { ansById[a.criterion_id] = a; });
+
+      if (esaEngine){
+        // level groups: one selected level counts its indicative score
+        const groups = {};
+        qs.forEach(q => {
+          if (q.kind === 'level'){
+            const key = 'f' + q.formNo + '|' + (q.title || '');
+            const g = groups[key] = groups[key] || { max: 0, picked: null, questions: [], section: q.section };
+            g.questions.push(q);
+            g.max = Math.max(g.max, q.maxScore || 0);
+          }
+        });
+        qs.forEach(q => {
+          const a = ansById[q.id];
+          if (q.kind === 'level'){
+            const g = groups['f' + q.formNo + '|' + (q.title || '')];
+            if (a && a.result === 'yes' && g.picked === null){
+              g.picked = q;
+              achieved += q.maxScore;
+            }
+          } else {
+            possible += q.maxScore || 0;
+            if (a && a.result === 'yes') achieved += q.maxScore || 0;
+          }
+        });
+        Object.values(groups).forEach(g => { possible += g.max; });
+        const compliance = possible > 0 ? Math.round(achieved / possible * 10000) / 100 : 0;
+        // two-section evaluation
+        const sec = { 1: { achieved: 0, possible: 0 }, 2: { achieved: 0, possible: 0 } };
+        qs.forEach(q => {
+          if (q.section !== 1 && q.section !== 2) return;
+          if (q.kind !== 'level'){
+            sec[q.section].possible += q.maxScore || 0;
+            const a = ansById[q.id];
+            if (a && a.result === 'yes') sec[q.section].achieved += q.maxScore || 0;
+          }
+        });
+        Object.values(groups).forEach(g => {
+          if (g.section === 1 || g.section === 2){
+            sec[g.section].possible += g.max;
+            if (g.picked) sec[g.section].achieved += g.picked.maxScore;
+          }
+        });
+        const entryFailed = qs.filter(q => q.kind === 'entry' && (!ansById[q.id] || ansById[q.id].result !== 'yes'));
+        await tx`
+          UPDATE inspections
+          SET weighted_score = ${compliance},
+              mandatory_passed = ${entryFailed.length === 0},
+              achieved_points = ${achieved},
+              possible_points = ${possible},
+              submitted_at = now()
+          WHERE id = ${insp.id}
+        `;
+        await tx`
+          INSERT INTO assessment_decisions (inspection_id, action, actor_name, comment)
+          VALUES (${insp.id}, 'submitted', ${body.inspector_name || "inspector"},
+                  ${`ES 3808-1:2014 evaluation — overall ${compliance}% · Section 1 ${sec[1].possible ? Math.round(sec[1].achieved/sec[1].possible*10000)/100 : 0}% · Section 2 ${sec[2].possible ? Math.round(sec[2].achieved/sec[2].possible*10000)/100 : 0}%${entryFailed.length ? ` · ${entryFailed.length} entry requirement(s) failed` : ''} — awaiting System Admin approval`})
+        `;
+        return { id: insp.id, compliance, status: "submitted_for_review",
+                 sections: { 1: sec[1], 2: sec[2] }, entryFailed: entryFailed.length };
+      }
+
       qs.forEach(q => {
         const a = ansById[q.id];
         if (a && a.result === "yes") { achieved += q.maxScore * q.weight; possible += q.maxScore * q.weight; }

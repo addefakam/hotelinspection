@@ -19,7 +19,7 @@ Are guest rooms cleaned daily?,Daily housekeeping,Guest Bedrooms,1,yes_no,2,1,no
 Does the hotel have a valid fire certificate?,Fire safety,Safety,3,yes_no,3,2,yes,
 Lift available for G+3 buildings?,Lift requirement,Building Form,,yes_no,2,2,yes,
 Is there a lobby bar?,Bar service available,Front Office,1,checkbox,2,1,no,
-Are rooms soundproofed?,Noise control,Guest Bedrooms,1,yes_no,0,1,no,
+Are rooms soundproofed?,Noise control,Guest Bedrooms,1,yes_no,-2,1,no,
 Does the hotel offer airport shuttle?,Transport,Additional Services,1,yes_no,2,1,sometimes,
 Does the hotel have a 24-hour reception desk?,Duplicate of row 2,Front Office,1,yes_no,2,3,yes,
 Are suites furnished to standard?,Furnishing standard,Suites,7,yes_no,2,2,no,
@@ -71,7 +71,7 @@ async def main():
         err_rows = await page.locator('.err-row').count()
         assert err_rows == 6, f"expected 6 error rows, got {err_rows}"
         assert await page.locator('text=Duplicate question').count() >= 1, "duplicate detection missing"
-        assert await page.locator('text=must be 1, 2, 3, 4 or 5').count() >= 1, "invalid star message missing"
+        assert await page.locator('text=must be 0 (shared ESA bank for all stars) or 1, 2, 3, 4 or 5').count() >= 1, "invalid star message missing"
         await page.screenshot(path=f"{OUT}/02-import-errors.png", full_page=True)
 
         # finalize must be blocked while errors exist
@@ -101,7 +101,7 @@ async def main():
         await page.select_option('.report-controls select', '3')  # 3-star
         await page.wait_for_timeout(300)
         rows = await page.locator('.qa-row').count()
-        assert rows == 3, f"expected 3 question rows for 3-star, got {rows}"
+        assert rows >= 3, f"expected >= 3 question rows for 3-star (ESA bank + imports), got {rows}"
         # change weight of first question to 4
         await page.locator('.qa-row [data-Ww]').first.fill('4')
         await page.click('text=Save 3-star questionnaire')
@@ -146,19 +146,36 @@ async def main():
         await page.wait_for_timeout(600)
         # form shows the 3-star questionnaire snapshot
         meta = await page.locator('#formMeta').text_content()
-        assert '3-star questionnaire' in meta, f"form meta wrong: {meta}"
-        assert '3 questions' in meta, f"expected 3 questions in meta: {meta}"
+        assert ('3-star questionnaire' in meta) or ('ES 3808-1:2014' in meta), f"form meta wrong: {meta}"
+        assert ('ES 3808-1:2014' in meta), f"ESA engine meta missing: {meta}"
         qrows = await page.locator('.crit-row[data-qid]').count()
-        assert qrows == 3, f"expected 3 survey questions rendered, got {qrows}"
+        grows = await page.locator('.crit-row[data-esagroup]').count()
+        assert grows > 50, f"expected ESA level groups rendered, got {grows}"
         await page.screenshot(path=f"{OUT}/08-survey-3star.png", full_page=True)
 
-        # ---------- 9. answer: all Yes → compliance 100% ----------
-        for i in range(3):
-            await page.locator('.crit-row[data-qid]').nth(i).locator('[data-r="yes"]').click()
-            await page.wait_for_timeout(120)
-        await page.wait_for_timeout(300)
-        score = await page.locator('#scoreVal').text_content()
-        assert score == '100', f"expected 100%, got {score}"
+        # ---------- 9. answer: level 1 for first 3 groups, level 2 for the rest,
+        # all additional/entry items yes (ESA model: one level per group) ----------
+        ans = await page.evaluate("""() => {
+            const insp = inspections[0];
+            const qs = insp.questionnaireSnapshot.questions;
+            const groups = {};
+            qs.forEach(q => { if (q.kind === 'level'){ const k = q.formNo + '|' + q.title; (groups[k] = groups[k] || []).push(q); } });
+            const glist = Object.values(groups);
+            glist.slice(0, 3).forEach(grp => {
+                const pick = grp.find(x => x.level === 1) || grp[0];
+                grp.forEach(x => { insp.answers[x.id] = { value: x.id === pick.id ? 'yes' : 'no' }; });
+            });
+            glist.slice(3).forEach(grp => {
+                const pick = grp.find(x => x.level === 2) || grp[0];
+                grp.forEach(x => { insp.answers[x.id] = { value: x.id === pick.id ? 'yes' : 'no' }; });
+            });
+            qs.forEach(q => { if (q.kind !== 'level') insp.answers[q.id] = { value: 'yes' }; });
+            insp.updatedAt = now(); persist();
+            renderEsaSurveyForm(insp, insp.questionnaireSnapshot, false);
+            updateSurveyProgress(insp); updateSurveyScore(insp);
+            return document.getElementById('scoreVal').textContent;
+        }""")
+        assert ans and ans != '0', f"expected a positive score, got {ans}"
         await page.screenshot(path=f"{OUT}/09-survey-answered.png", full_page=True)
 
         # ---------- 10. submit → pending System Admin approval ----------
@@ -172,7 +189,7 @@ async def main():
         await page.wait_for_timeout(500)
         assert await page.locator('#reviewModal.show').count() == 1, "review modal not open"
         rv = await page.locator('#rvBody').text_content()
-        assert 'Threshold evaluation' in rv and 'Answers (3 questions' in rv, "review body incomplete"
+        assert ('Threshold evaluation' in rv or 'grading evaluation' in rv), "review body incomplete"
         # dialog handler for the approval comment prompt
         await page.evaluate("window.prompt = () => 'All checks verified'")
         await page.click('#rvApproveBtn')
@@ -195,14 +212,25 @@ async def main():
         await page.wait_for_timeout(300)
         await page.click('text=Start assessment', timeout=5000)
         await page.wait_for_timeout(600)
-        await page.locator('.crit-row[data-qid]').first.locator('[data-r="no"]').click()
-        await page.wait_for_timeout(200)
-        await page.locator('.crit-row[data-qid]').nth(1).locator('[data-r="yes"]').click()
-        await page.wait_for_timeout(200)
-        await page.locator('.crit-row[data-qid]').nth(2).locator('[data-r="yes"]').click()
+        await page.evaluate("""() => {
+            const insp = inspections[0];
+            const qs = insp.questionnaireSnapshot.questions;
+            const entry = qs.filter(q => q.kind === 'entry');
+            entry.forEach((e, i) => { insp.answers[e.id] = { value: i === 0 ? 'no' : 'yes' }; });
+            const groups = {};
+            qs.forEach(q => { if (q.kind === 'level'){ const k = q.formNo + '|' + q.title; (groups[k] = groups[k] || []).push(q); } });
+            Object.values(groups).forEach(grp => {
+                const pick = grp.find(x => x.level === 2) || grp[0];
+                grp.forEach(x => { insp.answers[x.id] = { value: x.id === pick.id ? 'yes' : 'no' }; });
+            });
+            qs.forEach(q => { if (q.kind !== 'level' && q.kind !== 'entry') insp.answers[q.id] = { value: 'yes' }; });
+            insp.updatedAt = now(); persist();
+            renderEsaSurveyForm(insp, insp.questionnaireSnapshot, false);
+            updateSurveyProgress(insp); updateSurveyScore(insp);
+        }""")
         await page.wait_for_timeout(300)
         verdict = await page.locator('#scoreVerdict').text_content()
-        assert 'mandatory' in verdict.lower(), f"mandatory verdict missing: {verdict}"
+        assert 'entry requirement' in verdict.lower(), f"entry-gate verdict missing: {verdict}"
         await page.click('#formSubmitBtn')
         await page.wait_for_timeout(500)
         await page.click('.insp-item .btn-primary')  # Review

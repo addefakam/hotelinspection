@@ -14,6 +14,9 @@ const IMPORT_COLUMNS = [
   "Answer Type", "Maximum Score", "Weight", "Mandatory", "Requirements"
 ];
 const VALID_ANSWER_TYPES = ["yes_no", "text", "number"];
+// ES 3808-1:2014: one shared bank for ALL stars (star = 0). Level-6 "Fail"
+// rows carry 0 points by the standard's own design.
+const VALID_STAR_LEVELS = s => s === 0 || (s >= 1 && s <= 5);
 
 function parseCSV(text){
   const rows = [];
@@ -58,17 +61,17 @@ function validateRows(rows){
     if (!obj["Category"]) rowErrs.push("Category is missing");
     const star = parseInt(obj["Star Classification"], 10);
     if (obj["Star Classification"] === "") rowErrs.push("Star Classification is missing");
-    else if (!(star >= 1 && star <= 5)) rowErrs.push(`Star Classification "${obj["Star Classification"]}" invalid — must be 1–5`);
+    else if (!VALID_STAR_LEVELS(star)) rowErrs.push(`Star Classification "${obj["Star Classification"]}" invalid — must be 0 (shared ESA bank for all stars) or 1–5`);
     if (!obj["Answer Type"]) rowErrs.push("Answer Type is missing");
     else if (!VALID_ANSWER_TYPES.includes(obj["Answer Type"].toLowerCase()))
       rowErrs.push(`Answer Type "${obj["Answer Type"]}" invalid — must be yes_no | text | number`);
     const maxScore = parseFloat(obj["Maximum Score"]);
-    if (obj["Maximum Score"] === "" || isNaN(maxScore) || maxScore <= 0) rowErrs.push(`Maximum Score "${obj["Maximum Score"]}" invalid — must be a positive number`);
+    if (obj["Maximum Score"] === "" || isNaN(maxScore) || maxScore < 0) rowErrs.push(`Maximum Score "${obj["Maximum Score"]}" invalid — must be zero or a positive number (ESA level-6 "Fail" rows score 0 by design)`);
     const weight = parseFloat(obj["Weight"]);
-    if (obj["Weight"] === "" || isNaN(weight) || weight <= 0) rowErrs.push(`Weight "${obj["Weight"]}" invalid — must be a positive number`);
+    if (obj["Weight"] === "" || isNaN(weight) || weight < 0) rowErrs.push(`Weight "${obj["Weight"]}" invalid — must be zero or a positive number`);
     const mand = (obj["Mandatory"] || "").toLowerCase();
     if (mand && !["yes","no","y","n","true","false"].includes(mand)) rowErrs.push(`Mandatory "${obj["Mandatory"]}" invalid — must be yes or no`);
-    if (obj["Question Text"] && star >= 1 && star <= 5){
+    if (obj["Question Text"] && VALID_STAR_LEVELS(star)){
       const dupeKey = obj["Question Text"].toLowerCase() + "|" + star;
       if (seenTexts[dupeKey]) rowErrs.push(`Duplicate question — same text already on row ${seenTexts[dupeKey]} for this star classification`);
       else seenTexts[dupeKey] = rowNo;
@@ -96,8 +99,8 @@ export const GET = withErrors(async (req) => {
   if (url.pathname.endsWith("/template")){
     const header = IMPORT_COLUMNS.join(",");
     const examples = [
-      "Does the hotel have a 24-hour reception desk?,Reception must be staffed at all hours,Front Office,1,yes_no,2,3,yes,ES-2610 clause 4.2",
-      "Are all guest rooms equipped with a flat-screen TV?,At least 32-inch screen with multiple channels,Guest Bedrooms,2,yes_no,2,1,no,"
+      "\"Modern buildings or good preservation of historical structures. High lighting and visible, indicative, clear and attractive signage directing guests around the entire property\",\"Building Exterior · Building Exterior — level 1 (Outstanding)\",\"Form 1: Building Exterior\",0,yes_no,20,1,no,\"Lighting, functional draining system, signing are mandatory for all stars\"",
+      "\"Bedside table (per sleeping position) — bedside table or shelf provided > 350 x 350mm\",\"Bedrooms · Furniture — additional points\",\"Form 2: Bedrooms\",0,yes_no,4,1,no,"
     ].join("\n");
     return new Response(header + "\n" + examples + "\n", {
       headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="questionnaire-import-template.csv"' }

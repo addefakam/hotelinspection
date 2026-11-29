@@ -34,7 +34,7 @@ ALTER TABLE hotels ADD CONSTRAINT hotels_star_applied_check
 -- ============================================================================
 CREATE TABLE IF NOT EXISTS questionnaires (
   id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  star_level      smallint NOT NULL UNIQUE CHECK (star_level IN (1,2,3,4,5)),
+  star_level      smallint NOT NULL UNIQUE CHECK (star_level IN (0,1,2,3,4,5)), -- 0 = shared bank for ALL stars (ESA ES 3808-1 model)
   version         text NOT NULL,                       -- questionnaire bank version
   max_points      numeric(8,2) NOT NULL DEFAULT 0,    -- Σ(max_score × weight)
   updated_at      timestamptz NOT NULL DEFAULT now(),
@@ -52,12 +52,12 @@ CREATE TABLE IF NOT EXISTS questionnaire_categories (
 CREATE TABLE IF NOT EXISTS questionnaire_questions (
   id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   category_id     uuid NOT NULL REFERENCES questionnaire_categories(id) ON DELETE CASCADE,
-  star_level      smallint NOT NULL CHECK (star_level IN (1,2,3,4,5)),
+  star_level      smallint NOT NULL CHECK (star_level IN (0,1,2,3,4,5)),
   text            text NOT NULL,
   description     text,
   answer_type     text NOT NULL DEFAULT 'yes_no'
                   CHECK (answer_type IN ('yes_no','text','number')),
-  max_score       numeric(6,2) NOT NULL CHECK (max_score > 0),
+  max_score       numeric(6,2) NOT NULL CHECK (max_score >= 0), -- ESA level 6 'Fail' rows carry 0 points by design
   weight          numeric(6,2) NOT NULL CHECK (weight > 0),
   mandatory       boolean NOT NULL DEFAULT false,
   requirements    text,

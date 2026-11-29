@@ -2200,7 +2200,13 @@ function openInspection(id){
     document.getElementById('formTitle').textContent = insp.hotel.name || 'New Assessment';
     const snap = insp.questionnaireSnapshot;
     const stats = { total: snap.questions.length, mand: snap.questions.filter(q=>q.mandatory).length };
-    document.getElementById('formMeta').textContent = `${snap.star}-star questionnaire ${snap.version} · ${stats.total} questions · ${stats.mand} mandatory · status: ${ASSESSMENT_STATUS_LABELS[insp.status] || insp.status}`;
+    if (snap.scoring && snap.scoring.engine === 'esa'){
+      const levelGroups = snap.questions.filter(q=>q.kind==='level').length;
+      const addl = snap.questions.filter(q=>q.kind==='additional').length;
+      document.getElementById('formMeta').textContent = `ES 3808-1:2014 ${snap.version} · entry gate + 12 evaluation forms · ${levelGroups} level groups + ${addl} additional items · Section 1 (Forms 1-3) + Section 2 (Forms 4-12) · ${stats.mand} mandatory · status: ${ASSESSMENT_STATUS_LABELS[insp.status] || insp.status}`;
+    } else {
+      document.getElementById('formMeta').textContent = `${snap.star}-star questionnaire ${snap.version} · ${stats.total} questions · ${stats.mand} mandatory · status: ${ASSESSMENT_STATUS_LABELS[insp.status] || insp.status}`;
+    }
     renderHotelFields(insp);
     document.getElementById('criteriaForm').innerHTML = '';
     renderSurveyForm(insp);
@@ -2934,9 +2940,13 @@ const STARS = [1,2,3,4,5];
 //   scoring: { naHandling } }
 
 function defaultQuestionnaireBank(){
-  // Seed a light starter bank derived from the embedded v2.0 criteria for
-  // 1-2 star (migrated by category), empty for 3-5. Admins then import
-  // their official questionnaires via CSV.
+  // ESA REPLACEMENT: the previous v2-derived starter questions are gone.
+  // If esa-data.js defined the ESA bank (window.ESA_BANK), the bank is already
+  // installed in localStorage by the esaBankInit script; this fallback only
+  // serves users with a pre-existing localStorage bank that predates ESA.
+  if (window.ESA_BANK){
+    return window.ESA_BANK.rebuild();
+  }
   const bank = { version: 'v3.0', updatedAt: now(), updatedBy: 'system', questionnaires: {}, thresholds: {}, scoring: { naHandling: 'exclude' } };
   const cats = DATA.sections.slice(0, 8).map(s => ({ name: s.en, questions: s.c.slice(0, 3).map(c => ({ id: 'q-' + Math.random().toString(36).slice(2,9), text: c.e, description: c.o, category: s.en, star: 1, answerType: 'yes_no', maxScore: c.w, weight: c.w, mandatory: !!c.m, requirements: '' })) }));
   const cats2 = DATA.sections.slice(0, 8).map(s => ({ name: s.en, questions: s.c.slice(0, 3).map(c => ({ id: 'q-' + Math.random().toString(36).slice(2,9), text: c.e, description: c.o, category: s.en, star: 2, answerType: 'yes_no', maxScore: c.w, weight: c.w, mandatory: !!c.m, requirements: '' })) }));
@@ -2956,12 +2966,18 @@ function defaultQuestionnaireBank(){
 
 function getQuestionnaireBank(){
   let bank = JSON.parse(localStorage.getItem(QB_KEY) || 'null');
-  if (!bank){
-    bank = defaultQuestionnaireBank();
+  // ESA REPLACEMENT: any pre-ESA bank (or legacy default seeding) is upgraded
+  // to the official ES 3808-1:2014 questionnaire on first load.
+  if (!bank || !bank.scoring || bank.scoring.engine !== 'esa'){
+    if (window.ESA_BANK){
+      bank = window.ESA_BANK.rebuild();
+    } else {
+      bank = defaultQuestionnaireBank();
+    }
     localStorage.setItem(QB_KEY, JSON.stringify(bank));
   }
   if (!bank.thresholds) bank.thresholds = {};
-  STARS.forEach(st => { if (!bank.thresholds[String(st)]) bank.thresholds[String(st)] = { minPercent: 60, categoryMinimums: {}, mandatoryRulesEnabled: true }; });
+  STARS.forEach(st => { if (!bank.thresholds[String(st)]) bank.thresholds[String(st)] = { minPercent: 30 + 10*st, categoryMinimums: {}, mandatoryRulesEnabled: true }; });
   if (!bank.scoring) bank.scoring = { naHandling: 'exclude' };
   return bank;
 }
@@ -3002,13 +3018,96 @@ function categoryNamesForStar(star){
 }
 
 // ====================================================================
-//  SCORING ENGINE — weighted, driven entirely by questionnaire data
+//  SCORING ENGINE — weighted, driven entirely by questionnaire data.
+//  ESA mode (engine: 'esa') implements ES 3808-1:2014 exactly:
+//   - level groups: exactly one level per group counts its indicative
+//     score (unanswered group = 0 of its group max);
+//   - additional items: yes = points, no/na = 0 (na excluded);
+//   - Section 1 (Forms 1-3) and Section 2 (Forms 4-12) are each scored
+//     as a percentage and the grade minimum must be met in BOTH sections;
+//   - grades 5★≥80 4★≥70 3★≥60 2★≥50 1★≥30, below 30 = Basic,
+//     above 90 = 5 Star Deluxe;
+//   - entry requirements (Form 0) gate eligibility;
+//   - failed criteria trigger the 3-month remediation rule.
 // ====================================================================
 const ANSWER_VALUE = { 'yes': 1, 'no': 0, 'na': null };
+
+function groupKey(q){
+  // a level group = form + title (e.g. Form 2 "Decoration" levels 1..6)
+  return 'f' + q.formNo + '|' + (q.title || '');
+}
+
 function computeSurveyScore(questions, answers){
   // answers: { questionId: {value:'yes'|'no'|'na', note} }
   let achieved = 0, possible = 0, answeredCount = 0;
   const failed = [], categoryScores = {};
+  const bank = getQuestionnaireBank();
+  const esa = bank.scoring && bank.scoring.engine === 'esa';
+
+  if (esa){
+    // ---- ESA mode -----------------------------------------------------
+    const groups = {};
+    questions.forEach(q => {
+      if (q.kind === 'level'){
+        const g = groups[groupKey(q)] = groups[groupKey(q)] || { max: 0, picked: null, questions: [], section: q.section };
+        g.questions.push(q);
+        g.max = Math.max(g.max, q.maxScore || 0);
+      }
+    });
+    // one level per group: a 'yes' answer selects that level
+    questions.forEach(q => {
+      const a = answers[q.id];
+      if (a && a.value){ answeredCount++; }
+      if (q.kind === 'level'){
+        const g = groups[groupKey(q)];
+        if (a && a.value === 'yes' && g.picked === null){
+          g.picked = q;
+          achieved += q.maxScore;   // weight = 1 in ESA mode
+          g.questions.forEach(x => { if (x.id !== q.id) failed.push(x); });
+        }
+      } else {
+        // additional / entry items: yes = points
+        possible += (q.maxScore || 0);
+        if (a && a.value === 'yes'){ achieved += q.maxScore || 0; }
+        else if (a && a.value === 'no'){ failed.push(q); }
+      }
+      // category accumulation (all non-na answered)
+      if (a && a.value && a.value !== 'na'){
+        const cat = q.category || 'Uncategorised';
+        categoryScores[cat] = categoryScores[cat] || { achieved: 0, possible: 0 };
+      }
+    });
+    // groups: max counts as possible once
+    Object.values(groups).forEach(g => { possible += g.max; });
+    // entry gate: mandatory Form 0 items must be 'yes'
+    const entryFailed = questions.filter(q => q.kind === 'entry' && (!answers[q.id] || answers[q.id].value !== 'yes'));
+    const mandatoryFailed = entryFailed;
+    const compliance = possible > 0 ? Math.round((achieved / possible) * 10000) / 100 : 0;
+    // two-section rule
+    const sec = { 1: { achieved: 0, possible: 0 }, 2: { achieved: 0, possible: 0 } };
+    questions.forEach(q => {
+      const s = q.section;
+      if (s !== 1 && s !== 2) return;
+      if (q.kind !== 'level'){
+        sec[s].possible += q.maxScore || 0;
+        const a = answers[q.id];
+        if (a && a.value === 'yes') sec[s].achieved += q.maxScore || 0;
+      }
+    });
+    Object.values(groups).forEach(g => {
+      const s = g.section;
+      if (s === 1 || s === 2){ sec[s].possible += g.max; if (g.picked) sec[s].achieved += g.picked.maxScore; }
+    });
+    const sectionPct = {
+      1: sec[1].possible ? Math.round(sec[1].achieved / sec[1].possible * 10000) / 100 : 0,
+      2: sec[2].possible ? Math.round(sec[2].achieved / sec[2].possible * 10000) / 100 : 0
+    };
+    return { achieved, possible, totalPossible: possible, compliance,
+             answeredCount, failed, mandatoryFailed, categoryScores,
+             esa: true, sections: { 1: sec[1], 2: sec[2] }, sectionPct, entryFailed };
+  }
+
+  // ---- legacy weighted mode ---------------------------------------------
   questions.forEach(q => {
     const a = answers[q.id];
     if (a && a.value){
@@ -3037,8 +3136,48 @@ function computeSurveyScore(questions, answers){
 
 function evaluateThresholds(star, scoreResult){
   const bank = getQuestionnaireBank();
-  const th = bank.thresholds[String(star)] || { minPercent: 60, categoryMinimums: {}, mandatoryRulesEnabled: true };
+  const esa = bank.scoring && bank.scoring.engine === 'esa';
+  const th = bank.thresholds[String(star)] || { minPercent: 30 + 10*star, categoryMinimums: {}, mandatoryRulesEnabled: true };
   const reasons = [];
+
+  if (esa){
+    // ---- ES 3808-1:2014 grading rules -----------------------------------
+    const g = bank.scoring.grading || { thresholds: {5:80,4:70,3:60,2:50,1:30}, basic_below: 30, deluxe_threshold: 90 };
+    const minPct = th.minPercent;  // configured minimum for the declared star
+    const s1 = scoreResult.sectionPct ? scoreResult.sectionPct[1] : scoreResult.compliance;
+    const s2 = scoreResult.sectionPct ? scoreResult.sectionPct[2] : scoreResult.compliance;
+    const bothSectionsMet = s1 >= minPct && s2 >= minPct;
+    const overallMet = scoreResult.compliance >= minPct;
+    if (!overallMet) reasons.push(`Overall compliance ${scoreResult.compliance}% is below the ${star}-star minimum of ${minPct}%`);
+    if (overallMet && !bothSectionsMet){
+      if (s1 < minPct) reasons.push(`Section 1 (Forms 1-3 Exterior/Bedrooms/Bathroom) scored ${s1}% — the minimum ${minPct}% must be achieved in BOTH sections`);
+      if (s2 < minPct) reasons.push(`Section 2 (Forms 4-12) scored ${s2}% — the minimum ${minPct}% must be achieved in BOTH sections`);
+    }
+    // entry gate
+    if (scoreResult.entryFailed && scoreResult.entryFailed.length){
+      reasons.unshift(`${scoreResult.entryFailed.length} entry requirement(s) (clause 4.1.1) not met — hotel is not eligible for grading`);
+    }
+    // mandatory items other than entry gate
+    if (th.mandatoryRulesEnabled){
+      const mandFailed = (scoreResult.failed || []).filter(q => q.mandatory && q.kind !== 'entry');
+      if (mandFailed.length) reasons.push(`${mandFailed.length} mandatory requirement(s) failed`);
+    }
+    // grade verdict per the standard's minimum % table (both sections rule)
+    let grade = 0, label = 'Basic';
+    const thTable = Object.entries(g.thresholds).map(([s,p]) => ({ star: +s, pct: p })).sort((a,b) => b.pct - a.pct);
+    for (const row of thTable){
+      if (scoreResult.compliance >= row.pct && s1 >= row.pct && s2 >= row.pct){ grade = row.star; label = (g.grade_labels||{})[String(row.star)] || ''; break; }
+    }
+    // 5 Star Deluxe above 90%
+    const deluxe = scoreResult.compliance > g.deluxe_threshold && s1 > g.deluxe_threshold && s2 > g.deluxe_threshold;
+    if (deluxe){ grade = 5; label = g.deluxe_label || '5 Star Deluxe'; }
+    const qualifies = bothSectionsMet && overallMet && !(scoreResult.entryFailed && scoreResult.entryFailed.length);
+    return { qualifies, ESA: true, meetsOverall: overallMet, bothSectionsMet, section1: s1, section2: s2,
+             grade, gradeLabel: label, deluxe, reasons,
+             remediationRule: 'Failed criteria get three months to remedy, with grading suspended; failure to comply results in the grading application being rejected.' };
+  }
+
+  // ---- legacy threshold evaluation ---------------------------------------
   const meetsOverall = scoreResult.compliance >= th.minPercent;
   if (!meetsOverall) reasons.push(`Overall compliance ${scoreResult.compliance}% is below the ${star}-star minimum of ${th.minPercent}%`);
   // category minimums
@@ -3108,43 +3247,164 @@ function startConfiguredAssessment(hotelId){
     toast(`No questionnaire configured for ${declaredStar}-star hotels. Ask the System Admin to import one.`, 'bad');
     return;
   }
-  const bank = getQuestionnaireBank();
-  const u = currentUser();
-  const insp = {
-    id: uid(), hotelId: h.id,
-    userId: u ? u.id : null, inspectorName: u ? u.name : (h.hotel.inspector || ''),
-    type: (h.outstandingIssues || []).some(i => i.status === 'open') ? 'followup' : 'initial',
-    engine: 'v3',
-    hotel: Object.assign({}, h.hotel, { inspector: u ? u.name : (h.hotel.inspector || ''), date: new Date().toISOString().slice(0,10) }),
-    declaredStar,
-    // questionnaire snapshot — historical assessments remain intact
-    questionnaireSnapshot: {
-      version: bank.version,
-      star: declaredStar,
-      questions: JSON.parse(JSON.stringify(questions)),
-      thresholds: JSON.parse(JSON.stringify(bank.thresholds[String(declaredStar)])),
-      scoring: JSON.parse(JSON.stringify(bank.scoring)),
-      snapshotAt: now()
-    },
-    answers: {}, findings: { strength:'', correction:'' },
-    status: 'draft', createdAt: now(), updatedAt: now(),
-    submittedAt: null, reviewedAt: null, approvedAt: null, approvedBy: null, rejectedBy: null, rejectedAt: null,
-    score: null, approvalHistory: []
-  };
-  inspections.unshift(insp);
-  h.inspectionIds = h.inspectionIds || [];
-  h.inspectionIds.unshift(insp.id);
-  persist(); saveHotels();
-  logAudit(h, 'assessment_started', `v3 configured assessment (${insp.type}) started for ${declaredStar}★ questionnaire ${bank.version}`);
-  openInspection(insp.id);
-  renderPrevIssuesPanel(h);
-  toast(`${insp.type === 'followup' ? 'Follow-up' : 'Initial'} assessment · ${declaredStar}-star questionnaire (${questions.length} questions)`, 'ok');
+  try {
+    const bank = getQuestionnaireBank();
+    const u = currentUser();
+    const insp = {
+      id: uid(), hotelId: h.id,
+      userId: u ? u.id : null, inspectorName: u ? u.name : (h.hotel.inspector || ''),
+      type: (h.outstandingIssues || []).some(i => i.status === 'open') ? 'followup' : 'initial',
+      engine: 'v3',
+      hotel: Object.assign({}, h.hotel, { inspector: u ? u.name : (h.hotel.inspector || ''), date: new Date().toISOString().slice(0,10) }),
+      declaredStar,
+      // questionnaire snapshot — historical assessments remain intact
+      questionnaireSnapshot: {
+        version: bank.version,
+        star: declaredStar,
+        questions: JSON.parse(JSON.stringify(questions)),
+        thresholds: JSON.parse(JSON.stringify(bank.thresholds[String(declaredStar)])),
+        scoring: JSON.parse(JSON.stringify(bank.scoring)),
+        snapshotAt: now()
+      },
+      answers: {}, findings: { strength:'', correction:'' },
+      status: 'draft', createdAt: now(), updatedAt: now(),
+      submittedAt: null, reviewedAt: null, approvedAt: null, approvedBy: null, rejectedBy: null, rejectedAt: null,
+      score: null, approvalHistory: []
+    };
+    inspections.unshift(insp);
+    h.inspectionIds = h.inspectionIds || [];
+    h.inspectionIds.unshift(insp.id);
+    persist(); saveHotels();
+    logAudit(h, 'assessment_started', `v3 configured assessment (${insp.type}) started for ${declaredStar}★ questionnaire ${bank.version}`);
+    openInspection(insp.id);
+    renderPrevIssuesPanel(h);
+    toast(`${insp.type === 'followup' ? 'Follow-up' : 'Initial'} assessment · ${declaredStar}-star questionnaire (${questions.length} questions)`, 'ok');
+  } catch (e) {
+    console.error('assessment start failed', e);
+    toast('Failed to start assessment: ' + (e && e.message || e), 'bad');
+  }
 }
 
 // Render the star-specific survey for a v3 assessment
+// ====================================================================
+//  ESA SURVEY RENDERER — ES 3808-1:2014 evaluation forms.
+//  Level groups render as ONE row with level buttons 1..6 (pick the level
+//  that applies — its indicative score is earned). Additional items are
+//  yes/no rows worth their printed points. Entry requirements are a
+//  mandatory gate section shown first.
+// ====================================================================
+function esaGroupKey(q){ return 'f' + q.formNo + '|' + (q.title || ''); }
+
+function renderEsaSurveyForm(insp, snap, disabled){
+  const qs = snap.questions;
+  let html = `<div class="form-head">
+    <div class="form-head-eyebrow">ES 3808-1:2014 evaluation forms · ${snap.version}</div>
+    <h2>${(insp.hotel.name||'Untitled').replace(/</g,'&lt;')}</h2>
+    <div class="meta">${qs.length} scored rows across 13 sections (entry gate + Forms 1–12) · levels carry the indicative score · Section 1 = Forms 1–3, Section 2 = Forms 4–12</div>
+  </div>`;
+
+  const byCat = {};
+  qs.forEach(q => { (byCat[q.category] = byCat[q.category] || []).push(q); });
+  const catNames = Object.keys(byCat).sort((a,b) => {
+    const n = s => parseInt((s.match(/^Form (\d+)/)||[0,99])[1], 10);
+    return n(a) - n(b);
+  });
+
+  catNames.forEach(cat => {
+    const items = byCat[cat];
+    const sec = items[0].section;
+    const sub = sec === 0 ? 'entry gate — all items mandatory' : `Section ${sec}`;
+    html += `<div class="crit-section">
+      <div class="crit-section-h">
+        <span class="name">${cat}<small>${items.length} rows · ${sub}</small></span>
+      </div>`;
+    // group items: level rows collapse by title
+    const groups = {}; const singles = [];
+    items.forEach(q => {
+      if (q.kind === 'level'){ const k = esaGroupKey(q); (groups[k] = groups[k] || []).push(q); }
+      else singles.push(q);
+    });
+    const groupList = Object.values(groups);
+    let rowNo = 0;
+    const nextNo = () => ++rowNo;
+
+    groupList.forEach(grp => {
+      const g0 = grp[0];
+      const maxPts = Math.max(...grp.map(x => x.maxScore));
+      const picked = grp.find(x => (insp.answers[x.id]||{}).value === 'yes') || null;
+      const gid = 'grp-' + g0.formNo + '-' + (g0.title||'').replace(/\W+/g,'');
+      html += `<div class="crit-row ${picked ? 'answered-yes' : ''}" data-esagroup="${gid}">
+        <div class="crit-num">${nextNo()}</div>
+        <div class="crit-text">
+          <span class="or">${g0.title}${g0.requirements ? ` <span class="badge badge-mand">mandatory</span>` : ''}</span>
+          ${g0.requirements ? `<span class="en" style="font-style:normal; color:var(--ink-mute)">${g0.requirements}</span>` : ''}
+          <span class="en" style="font-style:normal; font-size:11px; color:var(--ink-dim)">level group · max ${maxPts} pts — select the one level that applies</span>
+          ${picked ? `<span class="en" style="font-style:normal; color:var(--ok); font-size:12px">✓ ${picked.levelLabel} — ${picked.maxScore} pts · ${picked.text.length > 160 ? picked.text.slice(0,160)+'…' : picked.text}</span>` : ''}
+        </div>
+        <div class="crit-actions">
+          ${grp.slice().sort((a,b)=>a.level-b.level).map(x => {
+            const sel = picked && picked.id === x.id;
+            return `<button class="rbtn ${sel?'sel':''}" data-r="yes" data-lvlq="${x.id}" title="${x.levelLabel} — ${x.maxScore} pts"${disabled?' disabled':''} style="${sel?'outline:2px solid var(--gold);':''}">${x.level}</button>`;
+          }).join('')}
+        </div>
+      </div>`;
+    });
+
+    singles.forEach(q => {
+      const a = insp.answers[q.id] || {};
+      const cls = a.value ? `answered-${a.value}` : '';
+      const badge = q.mandatory || q.kind === 'entry' ? `<span class="badge badge-mand">mandatory</span>` : '';
+      html += `<div class="crit-row ${cls}" data-qid="${q.id}">
+        <div class="crit-num">${nextNo()}</div>
+        <div class="crit-text">
+          <span class="or">${q.text}${badge}</span>
+          <span class="en" style="font-style:normal; font-size:11px; color:var(--ink-dim)">${q.points} pts${q.maxScore !== q.points ? ` · max ${q.maxScore}` : ''}${q.kind === 'entry' ? ' · entry requirement' : ''}</span>
+        </div>
+        <div class="crit-actions">
+          <button class="rbtn ${a.value==='yes'?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="Yes"${disabled?' disabled':''}>✓</button>
+          <button class="rbtn ${a.value==='no'?'sel':''}" data-r="no" data-lvlq="${q.id}" title="No"${disabled?' disabled':''}>✕</button>
+          <button class="rbtn ${a.value==='na'?'sel':''}" data-r="na" data-lvlq="${q.id}" title="N/A"${disabled?' disabled':''}>—</button>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  document.getElementById('criteriaForm').innerHTML = html;
+
+  // wire interactions
+  document.querySelectorAll('[data-esagroup]').forEach(row => {
+    row.querySelectorAll('.rbtn[data-lvlq]').forEach(btn => {
+      btn.onclick = () => {
+        if (insp.status !== 'draft'){ toast('Locked: assessment submitted', 'bad'); return; }
+        const qid = btn.dataset.lvlq;
+        const q = snap.questions.find(x => x.id === qid);
+        if (!q) return;
+        if (q.kind === 'level'){
+          // selecting a level clears the other levels of its group
+          const grp = snap.questions.filter(x => x.kind === 'level' && esaGroupKey(x) === esaGroupKey(q));
+          grp.forEach(x => { delete insp.answers[x.id]; });
+          insp.answers[qid] = { value: 'yes', note: (insp.answers[qid]||{}).note || '' };
+        } else {
+          const cur = insp.answers[qid] || {};
+          insp.answers[qid] = { value: cur.value === btn.dataset.r ? null : btn.dataset.r, note: cur.note || '' };
+        }
+        insp.updatedAt = now(); persist();
+        renderEsaSurveyForm(insp, snap, insp.status !== 'draft');
+        updateSurveyProgress(insp); updateSurveyScore(insp);
+      };
+    });
+  });
+}
+
 function renderSurveyForm(insp){
   const snap = insp.questionnaireSnapshot;
   const disabled = insp.status !== 'draft';
+  const esaEngine = snap.scoring && snap.scoring.engine === 'esa';
+  if (esaEngine){
+    renderEsaSurveyForm(insp, snap, disabled);
+    return;
+  }
   let html = `<div class="form-head">
     <div class="form-head-eyebrow">${snap.star}-star questionnaire · snapshot ${snap.version}</div>
     <h2>${(insp.hotel.name||'Untitled').replace(/</g,'&lt;')}</h2>
@@ -3239,7 +3499,7 @@ function updateSurveyScore(insp){
   const snap = insp.questionnaireSnapshot;
   const s = computeSurveyScore(snap.questions, insp.answers);
   const ev = evaluateThresholds(snap.star, s);
-  insp.score = { score: s.compliance, mandFail: !!s.mandatoryFailed.length, eligible: ev.qualifies, star: ev.qualifies ? snap.star : null,
+  insp.score = { score: s.compliance, mandFail: !!(s.mandatoryFailed||[]).length, eligible: ev.qualifies, star: ev.qualifies ? snap.star : null,
                  yesCnt: Object.values(insp.answers).filter(a=>a&&a.value==='yes').length,
                  noCnt: Object.values(insp.answers).filter(a=>a&&a.value==='no').length,
                  naCnt: Object.values(insp.answers).filter(a=>a&&a.value==='na').length,
@@ -3248,6 +3508,39 @@ function updateSurveyScore(insp){
   persist();
   document.getElementById('scoreVal').textContent = Math.round(s.compliance);
   document.getElementById('scoreRing').style.setProperty('--p', s.compliance);
+
+  if (ev.ESA){
+    // ---- ESA ES 3808-1:2014 verdict --------------------------------
+    let stars = '';
+    const shownStars = ev.deluxe ? 5 : ev.grade;
+    for (let i=0;i<5;i++) stars += i < shownStars ? '★' : '<span class="off">★</span>';
+    document.getElementById('scoreStars').innerHTML = stars;
+    const v = document.getElementById('scoreVerdict');
+    const vs = document.getElementById('scoreVerdictSub');
+    if (s.entryFailed && s.entryFailed.length){
+      v.textContent = 'Not eligible for grading — entry requirements failed';
+      vs.textContent = `${s.entryFailed.length} entry requirement(s) of clause 4.1.1 not met. The hotel cannot be graded until every entry requirement is satisfied.`;
+    } else if (s.compliance === 0){
+      v.textContent = 'Not yet scored';
+      vs.textContent = 'Select levels and answer items to compute the evaluation.';
+    } else if (ev.deluxe){
+      v.textContent = '5 Star Deluxe — Exceptional';
+      vs.textContent = `Overall ${s.compliance}% (>90%) with Section 1 at ${ev.section1}% and Section 2 at ${ev.section2}%.`;
+    } else if (ev.grade > 0){
+      v.textContent = `${ev.grade}★ ${ev.gradeLabel} classification`;
+      vs.textContent = `Overall ${s.compliance}% · Section 1 ${ev.section1}% · Section 2 ${ev.section2}% — minimums met in both sections. Awaiting System Admin approval.`;
+    } else {
+      v.textContent = 'Basic (below 30%)';
+      vs.textContent = `Overall ${s.compliance}% · Section 1 ${ev.section1}% · Section 2 ${ev.section2}%. Below the 1★ minimum of 30%.`;
+    }
+    document.getElementById('scoreBreakdown').innerHTML = `
+      <div class="b"><div class="n">${Math.round(s.compliance)}%</div><div class="l">Overall</div></div>
+      <div class="b"><div class="n">${Math.round(ev.section1)}%</div><div class="l">Section 1</div></div>
+      <div class="b"><div class="n">${Math.round(ev.section2)}%</div><div class="l">Section 2</div></div>
+      <div class="b"><div class="n">${s.achieved}/${s.possible}</div><div class="l">Points</div></div>`;
+    return;
+  }
+
   let stars = '';
   for (let i=0;i<5;i++) stars += i < (ev.qualifies ? snap.star : 0) ? '★' : '<span class="off">★</span>';
   document.getElementById('scoreStars').innerHTML = stars;
@@ -3344,6 +3637,28 @@ function renderReviewBody(insp){
       <b>${insp.status === 'approved' ? 'Official record — approved' : insp.status === 'rejected' ? 'Rejected assessment' : 'Awaiting decision'}</b>
       ${readOnly ? '<span>·</span><span>' + (insp.approvalHistory[0] ? insp.approvalHistory[0].comment || '' : '') + '</span>' : ''}
     </div>
+    ${ev.ESA ? `
+    <div class="kpi-grid" style="margin-bottom:16px">
+      <div class="kpi accent"><div class="n">${Math.round(s.compliance)}%</div><div class="l">Overall</div></div>
+      <div class="kpi ${ev.section1 >= snap.thresholds.minPercent ? 'ok' : 'bad'}"><div class="n">${Math.round(ev.section1)}%</div><div class="l">Section 1 (Forms 1-3)</div></div>
+      <div class="kpi ${ev.section2 >= snap.thresholds.minPercent ? 'ok' : 'bad'}"><div class="n">${Math.round(ev.section2)}%</div><div class="l">Section 2 (Forms 4-12)</div></div>
+      <div class="kpi ${ev.grade ? 'accent' : 'bad'}"><div class="n">${ev.grade ? ev.grade + '★' : 'Basic'}</div><div class="l">${ev.deluxe ? '5 Star Deluxe' : (ev.gradeLabel || '')}</div></div>
+      <div class="kpi ${s.entryFailed && s.entryFailed.length ? 'bad' : 'ok'}"><div class="n">${s.entryFailed ? s.entryFailed.length : '0'}</div><div class="l">Entry req. failed</div></div>
+    </div>
+    <div class="report-section" style="margin-bottom:14px">
+      <h3>ES 3808-1:2014 grading evaluation</h3>
+      <div style="font-size:13px; color:var(--ink-mute); margin-bottom:10px">Minimum for ${snap.star}-star: <b style="color:var(--ink)">${snap.thresholds.minPercent}%</b> — the percentage must be scored in <b>both sections</b>. Above 90% qualifies for 5 Star Deluxe.</div>
+      <table class="report-table"><thead><tr><th>Measure</th><th class="num">Result</th><th class="num">Minimum</th><th>Met</th></tr></thead>
+        <tbody>
+          <tr><td>Overall compliance</td><td class="num">${s.compliance}%</td><td class="num">${snap.thresholds.minPercent}%</td><td>${s.compliance >= snap.thresholds.minPercent ? '✓' : '✕'}</td></tr>
+          <tr><td>Section 1 — Exterior / Bedrooms / Bathroom</td><td class="num">${ev.section1}%</td><td class="num">${snap.thresholds.minPercent}%</td><td>${ev.section1 >= snap.thresholds.minPercent ? '✓' : '✕'}</td></tr>
+          <tr><td>Section 2 — Forms 4-12</td><td class="num">${ev.section2}%</td><td class="num">${snap.thresholds.minPercent}%</td><td>${ev.section2 >= snap.thresholds.minPercent ? '✓' : '✕'}</td></tr>
+          <tr><td>Entry requirements (clause 4.1.1)</td><td class="num">${s.entryFailed ? s.entryFailed.length + ' failed' : 'all met'}</td><td class="num">all</td><td>${s.entryFailed && s.entryFailed.length ? '✕' : '✓'}</td></tr>
+        </tbody></table>
+      <div style="margin-top:10px; padding:10px 12px; background:rgba(217,119,6,.06); border:1px solid rgba(217,119,6,.25); border-radius:6px; font-size:12.5px; color:var(--warn)">Remediation rule: facilities failing to reach acceptable standard in any criterion are given three months to remedy the fault, with grading suspended until then; failure to comply results in the grading application being rejected.</div>
+      ${ev.reasons.length ? `<div style="margin-top:10px; padding:10px 12px; background:rgba(220,38,38,.06); border:1px solid rgba(220,38,38,.2); border-radius:6px; font-size:12.5px; color:var(--bad)">${ev.reasons.map(r => '• ' + r).join('<br>')}</div>` :
+        '<div style="margin-top:10px; padding:10px 12px; background:rgba(22,163,74,.06); border:1px solid rgba(22,163,74,.2); border-radius:6px; font-size:12.5px; color:var(--ok)">All grading thresholds satisfied in both sections.</div>'}
+    </div>` : `
     <div class="kpi-grid" style="margin-bottom:16px">
       <div class="kpi accent"><div class="n">${Math.round(s.compliance)}%</div><div class="l">Compliance</div></div>
       <div class="kpi"><div class="n">${s.achieved} / ${s.possible}</div><div class="l">Points (achieved/possible)</div></div>
@@ -3357,7 +3672,7 @@ function renderReviewBody(insp){
         <tbody>${ev.catDetail.map(c => `<tr><td>${c.category}</td><td class="num">${c.score}%</td><td class="num">${c.minimum}%</td><td>${c.met?'<span style="color:var(--ok)">✓</span>':'<span style="color:var(--bad)">✕</span>'}</td></tr>`).join('')}</tbody></table>` : ''}
       ${ev.reasons.length ? `<div style="margin-top:10px; padding:10px 12px; background:rgba(220,38,38,.06); border:1px solid rgba(220,38,38,.2); border-radius:6px; font-size:12.5px; color:var(--bad)">${ev.reasons.map(r => '• ' + r).join('<br>')}</div>` :
         '<div style="margin-top:10px; padding:10px 12px; background:rgba(22,163,74,.06); border:1px solid rgba(22,163,74,.2); border-radius:6px; font-size:12.5px; color:var(--ok)">All configured thresholds satisfied.</div>'}
-    </div>
+    </div>`}
     <div class="report-section" style="margin-bottom:14px">
       <h3>Answers (${snap.questions.length} questions · ${snap.star}-star questionnaire ${snap.version})</h3>
       ${Object.entries(byCat).map(([cat, qs]) => `
@@ -3570,15 +3885,15 @@ function handleImportFile(input){
       if (!obj['category']) rowErrs.push('Category is missing');
       const star = parseInt(obj['star classification'], 10);
       if (obj['star classification'] === '') rowErrs.push('Star Classification is missing');
-      else if (!(star >= 1 && star <= 5)) rowErrs.push(`Star Classification "${obj['star classification']}" invalid — must be 1, 2, 3, 4 or 5`);
+      else if (!(star === 0 || (star >= 1 && star <= 5))) rowErrs.push(`Star Classification "${obj['star classification']}" invalid — must be 0 (shared ESA bank for all stars) or 1, 2, 3, 4 or 5`);
       if (!obj['answer type']) rowErrs.push('Answer Type is missing');
       else if (!VALID_ANSWER_TYPES.includes(obj['answer type'].toLowerCase())) rowErrs.push(`Answer Type "${obj['answer type']}" invalid — must be yes_no, text or number`);
       const maxScore = parseFloat(obj['maximum score']);
       if (obj['maximum score'] === '') rowErrs.push('Maximum Score is missing');
-      else if (isNaN(maxScore) || maxScore <= 0) rowErrs.push(`Maximum Score "${obj['maximum score']}" invalid — must be a positive number`);
+      else if (isNaN(maxScore) || maxScore < 0) rowErrs.push(`Maximum Score "${obj['maximum score']}" invalid — must be zero or a positive number (ESA level-6 "Fail" rows score 0 by design)`);
       const weight = parseFloat(obj['weight']);
       if (obj['weight'] === '') rowErrs.push('Weight is missing');
-      else if (isNaN(weight) || weight <= 0) rowErrs.push(`Weight "${obj['weight']}" invalid — must be a positive number`);
+      else if (isNaN(weight) || weight < 0) rowErrs.push(`Weight "${obj['weight']}" invalid — must be zero or a positive number`);
       const mand = (obj['mandatory'] || '').toLowerCase();
       if (mand && !['yes','no','y','n','true','false'].includes(mand)) rowErrs.push(`Mandatory "${obj['mandatory']}" invalid — must be yes or no`);
       // duplicate detection (same text + star)
@@ -4823,6 +5138,116 @@ if (currentUser()){
     })
     .catch(() => setText('db-off', 'offline', 'API not reachable. Redeploy /api functions on Vercel.'))
     .finally(() => clearTimeout(timer));
+})();
+</script>
+<script src="esa-data.js"></script>
+<script>
+// ====================================================================
+//  ESA ES 3808-1:2014 QUESTIONNAIRE BANK REPLACEMENT
+//  Replaces the previous (v2-derived) default assessment questions with
+//  the official Ethiopian Standards Agency evaluation forms. Loaded from
+//  public/esa-data.js (window.ESA_DATA) — regenerated from the standard
+//  via scripts/build_esa_dataset.py + scripts/build_esa_assets.py.
+//
+//  Model (strictly per ES 3808-1:2014):
+//   - One shared bank for ALL stars; quality is captured by which level
+//     (1..6) applies, not by different questions per star.
+//   - Level groups: pick ONE level per group; the level's indicative
+//     score is the points earned. Additional items: yes = points.
+//   - Entry requirements (Form 0) are a mandatory gate.
+//   - Two-section rule: the minimum % must be achieved in BOTH sections
+//     (Section 1 = Forms 1-3, Section 2 = Forms 4-12).
+//   - Grades: 5★≥80%, 4★≥70%, 3★≥60%, 2★≥50%, 1★≥30%, <30% Basic,
+//     >90% = 5 Star Deluxe. 3-month remediation rule on failed criteria.
+// ====================================================================
+(function esaBankInit(){
+  'use strict';
+  const ESA = window.ESA_DATA;
+  if (!ESA){ console.error('ESA_DATA missing — esa-data.js not loaded'); return; }
+
+  const BANK_KEY = 'hotelinspection_questionnaire_bank_v3';
+  const ESA_VERSION = 'ES 3808-1:2014';
+
+  // Build the ESA questionnaire in the v3 bank format (per-star same bank).
+  function buildEsaBank(){
+    const thresholds = {};
+    Object.entries(ESA.grading.thresholds).forEach(([st, pct]) => {
+      thresholds[st] = { minPercent: pct, categoryMinimums: {}, mandatoryRulesEnabled: true };
+    });
+    const questions = ESA.questions.map((q, i) => ({
+      id: 'esa-' + (q.form_no) + '-' + (q.kind === 'level' ? q.title.replace(/\W+/g,'') + q.level : i),
+      text: q.text,
+      description: q.kind === 'level'
+        ? `${q.form_name} · ${q.title} — level ${q.level} (${q.level_label})`
+        : `${q.form_name} · ${q.title} — additional points`,
+      category: `Form ${q.form_no}: ${q.form_name}`,
+      formNo: q.form_no, section: q.section, title: q.title,
+      kind: q.kind, level: q.level, levelLabel: q.level_label,
+      star: 0, answerType: 'yes_no', maxScore: q.points, weight: 1,
+      mandatory: false, requirements: q.mandatory_note || ''
+    }));
+    const entry = ESA.entry_requirements.map((e, i) => ({
+      id: 'esa-entry-' + i, text: e.text,
+      description: 'Entry requirement (clause 4.1.1) — mandatory for all stars',
+      category: 'Form 0: Entry Requirements', formNo: 0, section: 0,
+      title: 'Entry requirement', kind: 'entry', level: null,
+      star: 0, answerType: 'yes_no', maxScore: 1, weight: 1,
+      mandatory: true, requirements: 'ES 3808-1:2014 clause 4.1.1'
+    }));
+    // categories in document order
+    const catNames = ['Form 0: Entry Requirements'].concat(
+      ESA.forms.map(f => `Form ${f.form_no}: ${f.name}`));
+    const byCat = {};
+    entry.concat(questions).forEach(q => { (byCat[q.category] = byCat[q.category] || []).push(q); });
+    const categories = catNames.map(n => ({ name: n, questions: byCat[n] || [] })).filter(c => c.questions.length);
+    const bank = {
+      version: ESA_VERSION, updatedAt: Date.now(), updatedBy: 'ESA standard',
+      questionnaires: {}, thresholds,
+      scoring: {
+        naHandling: 'exclude',
+        engine: 'esa',
+        sections: { 1: 'Forms 1-3 — Exterior / Bedrooms / Bathroom', 2: 'Forms 4-12 — the remaining categories' },
+        sectionForms: { 1: [1,2,3], 2: [4,5,6,7,8,9,10,11,12] },
+        grading: ESA.grading,
+        entryGate: true, levelModel: true,
+        notes: ESA.source_discrepancies || []
+      },
+      esa: { standard: ESA.standard, computed: ESA.computed, forms: ESA.forms }
+    };
+    // same bank for every star (star comes from % thresholds)
+    [1,2,3,4,5].forEach(st => { bank.questionnaires[String(st)] = { categories: JSON.parse(JSON.stringify(categories)) }; });
+    return bank;
+  }
+
+  function replaceBankWithEsa(){
+    try {
+      const existing = JSON.parse(localStorage.getItem(BANK_KEY) || 'null');
+      if (existing && existing.version === ESA_VERSION && existing.scoring && existing.scoring.engine === 'esa'){
+        return existing; // already the ESA bank
+      }
+      const bank = buildEsaBank();
+      localStorage.setItem(BANK_KEY, JSON.stringify(bank));
+      return bank;
+    } catch (e) {
+      console.error('ESA bank install failed', e);
+      return buildEsaBank();
+    }
+  }
+  const installed = replaceBankWithEsa();
+  console.log('[ESA] questionnaire bank installed:', ESA_VERSION,
+    '| questions per star:', installed.questionnaires['1'].categories.reduce((a,c)=>a+c.questions.length,0),
+    '| computed points:', ESA.computed.grand_total_points);
+
+  // expose for the UI layer
+  window.ESA_BANK = {
+    version: ESA_VERSION,
+    bank: installed,
+    sections: installed.scoring.sectionForms,
+    grading: ESA.grading,
+    entryRequirements: ESA.entry_requirements.length,
+    computed: ESA.computed,
+    rebuild: function(){ const b = buildEsaBank(); localStorage.setItem(BANK_KEY, JSON.stringify(b)); this.bank = b; return b; }
+  };
 })();
 </script>
 </body>

@@ -89,3 +89,76 @@ it for multi-inspector deployments on Vercel + Neon.
 ```bash
 python3 scripts/test_v3_survey.py   # full workflow: import → weights → thresholds → survey → submit → approve/reject → audit
 ```
+
+---
+
+# V3.1 — ESA ES 3808-1:2014 Questionnaire Replacement
+
+The previous assessment questions (v2-derived starter bank) are **replaced** by the
+official Ethiopian Standards Agency standard **ES 3808-1:2014 "Hotels — Rating
+Requirements and Classification"**, implemented strictly per the document.
+
+## What the standard says (and how it is implemented)
+
+- **One shared bank for all stars** — quality is captured by which *level* (1–6)
+  applies per criterion, not by different question sets per star.
+  Level labels: 1 Outstanding · 2 Excellent · 3 Very good · 4 Good ·
+  5 Satisfactory · 6 Fail.
+- **13 sections** — Form 0 (the ten clause-4.1.1 entry requirements, a
+  mandatory gate) + Forms 1–12 (Exterior, Bedrooms, Bathroom, Public Areas,
+  Bar & Dining, General Services, Housekeeping, Additional Facilities,
+  Sustainability, Kitchen, Safety & Security, Staff Facilities).
+- **Level groups** — most criteria are 6-row groups (level 1 → indicative score,
+  … level 6 → 0). The inspector picks exactly one level; its printed indicative
+  score is earned. *Additional items* (e.g. "Telephone (5 pts)") are yes/no rows.
+- **Two-section rule** — "Percentage must be scored in both Sections":
+  Section 1 = Forms 1–3, Section 2 = Forms 4–12. Each is scored as a percentage
+  and the grade minimum must be met in BOTH sections.
+- **Grading thresholds** — 5★ ≥ 80% · 4★ ≥ 70% · 3★ ≥ 60% · 2★ ≥ 50% ·
+  1★ ≥ 30% · below 30% = Basic. **Above 90% (in all measures) = 5 Star Deluxe.**
+- **Entry gate** — every clause-4.1.1 entry requirement must be met for the
+  hotel to be eligible for grading at all.
+- **3-month remediation rule** — failed criteria get three months to remedy
+  with grading suspended; failure to comply → application rejected. The rule is
+  surfaced in the review modal verdicts.
+
+## Bank contents (transcribed from the standard)
+
+- 462 scored rows (55 level groups + 150+ additional items) + 10 entry requirements.
+- Every printed indicative score is transcribed exactly. Where the standard's
+  printed subtotals do not match the sum of its own rows (5 forms), the
+  discrepancy is recorded in `esa.computed` / `scoring.notes` and the computed
+  row sums are used as denominators.
+
+## Files
+
+| File | Role |
+| --- | --- |
+| `public/esa-data.js` | The full ES 3808-1:2014 dataset (`window.ESA_DATA`), auto-generated |
+| `db/seed.esa.sql` | Server-side seed replacing prior bank content (idempotent) |
+| `download/esa_questionnaire_import.csv` | The ESA bank in the bulk-import CSV format |
+| `scripts/esa/esa_dataset.json` | Single source of truth for the generators |
+| `scripts/test_esa_survey.py` | Playwright suite: bank install, level UI, two-section scoring, grade verdicts, entry gate, review modal |
+
+## Regenerate the bank after editing the dataset
+
+```bash
+python3 scripts/build_esa_dataset.py    # esa_text.txt → esa_dataset.json
+python3 scripts/build_esa_assets.py     # → esa-data.js + CSV + seed.sql
+```
+
+## Schema changes
+
+- `questionnaires.star_level` / `questionnaire_questions.star_level` now accept **0**
+  (the shared ESA bank for all stars) alongside 1–5.
+- `questionnaire_questions.max_score` accepts **0** (ESA level-6 "Fail" rows score
+  zero points by the standard's own design).
+- The import validator (front-end and API) accepts star 0 and zero scores with the
+  same rules; everything else (duplicate detection, per-row errors) unchanged.
+
+## Test
+
+```bash
+python3 scripts/test_esa_survey.py    # ESA flow: install → levels → grading → entry gate → review
+python3 scripts/test_v3_survey.py     # full v3 workflow regression (import → … → audit) on the ESA engine
+```
