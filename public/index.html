@@ -3358,23 +3358,33 @@ function renderEsaSurveyForm(insp, snap, disabled){
       // every record has its indicative score; resolve from either field so
       // old frozen snapshots (no `points`) render the same as new ones
       const pts = q.points !== undefined && q.points !== null ? q.points : q.maxScore;
-      const scoreChip = isLevel
-        ? `<span class="pill" style="white-space:nowrap">${pts} pts</span>`
-        : `<span class="pill" style="white-space:nowrap">${pts !== undefined && pts !== null ? pts + ' pts' : ''}</span>${isEntry ? '<span class="badge badge-mand">entry requirement</span>' : ''}`;
+      // Form 0 is a pass/fail gate — no points chip; Form 1 level buttons
+      // carry their rubric value (25/20/15/10/5/0) and the description panel
+      const scoreChip = isEntry
+        ? `<span class="pill ${a.value === 'yes' ? 'pill-ok' : 'pill-mand'}" style="white-space:nowrap">${a.value === 'yes' ? 'pass' : 'fail'}</span>`
+        : isLevel
+          ? `<span class="pill" style="white-space:nowrap">${pts} pts</span>`
+          : `<span class="pill" style="white-space:nowrap">${pts !== undefined && pts !== null ? pts + ' pts' : ''}</span>`;
+      // level 1..6 of a group -> the picked level shows its full description
+      const descShown = isPicked ? `<div style="margin-top:4px; padding:8px 10px; background:var(--surface-2); border-left:2px solid var(--gold); border-radius:4px; font-size:11.5px; color:var(--ink)"><b>Selected: level ${q.level} — ${q.levelLabel} · ${pts} pts.</b> ${esc(q.text)}</div>` : '';
       html += `<div class="crit-row ${cls}" data-qid="${q.id}" ${isLevel ? `data-esagroup="${esaGroupKey(q)}"` : ''}>
         <div class="crit-num">${isLevel ? (q.level || '') : nextNo()}</div>
         <div class="crit-text">
           <span class="or" style="${isLevel ? 'font-size:12.5px' : ''}">${esc(q.text)}${mandBadge}${isLevel && q.requirements ? ` <span class="badge badge-mand">mandatory</span>` : ''}</span>
           ${isLevel && q.requirements ? `<span class="en" style="font-style:normal; color:var(--ink-mute); font-size:12px">${esc(q.requirements)}</span>` : ''}
-          ${isLevel ? `<span class="en" style="font-style:normal; font-size:11px; color:var(--ink-dim)">${q.title} · level ${q.level} (${q.levelLabel}) · group max ${q.maxScore} pts — select the one level that applies</span>` : ''}
+          ${isLevel ? `<span class="en" style="font-style:normal; font-size:11px; color:var(--ink-dim)">${q.title} · level ${q.level} (${q.levelLabel}) · ${pts} pts — select the one level that applies</span>` : ''}
+          ${descShown}
         </div>
         <div class="crit-actions">
           ${scoreChip}
           ${isLevel
-            ? `<button class="rbtn ${isPicked?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="${q.levelLabel} — ${pts} pts"${disabled?' disabled':''}>select</button>`
-            : `<button class="rbtn ${a.value==='yes'?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="Yes"${disabled?' disabled':''}>✓</button>
-               <button class="rbtn ${a.value==='no'?'sel':''}" data-r="no" data-lvlq="${q.id}" title="No"${disabled?' disabled':''}>✕</button>
-               <button class="rbtn ${a.value==='na'?'sel':''}" data-r="na" data-lvlq="${q.id}" title="N/A"${disabled?' disabled':''}>—</button>`}
+            ? `<button class="rbtn ${isPicked?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="Level ${q.level} — ${q.levelLabel} · ${pts} pts: ${esc(q.text).slice(0,140)}"${disabled?' disabled':''}>${pts}</button>`
+            : isEntry
+              ? `<button class="rbtn ${a.value==='yes'?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="Pass — requirement met"${disabled?' disabled':''}>✓</button>
+                 <button class="rbtn ${a.value==='no'?'sel':''}" data-r="no" data-lvlq="${q.id}" title="Fail — requirement not met"${disabled?' disabled':''}>✕</button>`
+              : `<button class="rbtn ${a.value==='yes'?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="Yes"${disabled?' disabled':''}>✓</button>
+                 <button class="rbtn ${a.value==='no'?'sel':''}" data-r="no" data-lvlq="${q.id}" title="No"${disabled?' disabled':''}>✕</button>
+                 <button class="rbtn ${a.value==='na'?'sel':''}" data-r="na" data-lvlq="${q.id}" title="N/A"${disabled?' disabled':''}>—</button>`}
         </div>
       </div>`;
     });
