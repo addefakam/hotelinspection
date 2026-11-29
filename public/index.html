@@ -303,6 +303,91 @@
   .muted{color:var(--ink-mute)}
   .gold{color:var(--gold)}
   a{color:var(--accent-deep)}
+
+  /* ==================== REPORTS ==================== */
+  .report-cat-label{font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-dim); padding:18px 0 8px; font-weight:600}
+  .report-cat-label:first-child{padding-top:0}
+  .reports-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px}
+  .report-card{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:20px; cursor:pointer; transition:all .18s ease; display:flex; flex-direction:column; gap:6px; position:relative; overflow:hidden}
+  .report-card::before{content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold); opacity:0; transition:opacity .18s}
+  .report-card:hover{border-color:var(--line-strong); box-shadow:var(--shadow); transform:translateY(-2px)}
+  .report-card:hover::before{opacity:1}
+  .report-card .rc-ic{width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:rgba(184,134,11,.08); color:var(--gold); font-size:18px; font-weight:700; margin-bottom:6px}
+  .report-card h4{font-family:var(--serif); font-size:16px; font-weight:700; color:var(--ink); letter-spacing:-.2px}
+  .report-card p{font-size:12.5px; color:var(--ink-mute); flex:1; line-height:1.5}
+  .report-card .rc-meta{font-size:10.5px; color:var(--ink-dim); letter-spacing:.5px; text-transform:uppercase; font-weight:600; margin-top:4px}
+  .report-card .rc-decision{font-size:11px; padding:4px 8px; border-radius:6px; background:rgba(128,190,255,.1); color:var(--accent-deep); border:1px solid rgba(128,190,255,.25); margin-top:6px; font-weight:500}
+
+  .report-header{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:22px; flex-wrap:wrap}
+  .report-header h2{font-family:var(--serif); font-size:24px; color:var(--ink); font-weight:700; letter-spacing:-.3px}
+  .report-header .sub{color:var(--ink-mute); font-size:13px; margin-top:2px}
+  .report-controls{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 16px; display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-bottom:20px}
+  .report-controls .field{min-width:180px; flex:1}
+  .report-controls .field label{font-size:10px}
+  .report-controls .field select, .report-controls .field input{padding:7px 10px; font-size:13px}
+
+  .kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:20px}
+  .kpi{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-sm); padding:16px}
+  .kpi .n{font-family:var(--serif); font-size:26px; font-weight:700; color:var(--ink); line-height:1; letter-spacing:-.5px}
+  .kpi .l{font-size:11px; color:var(--ink-mute); letter-spacing:.5px; text-transform:uppercase; margin-top:6px; font-weight:500}
+  .kpi.accent{background:rgba(184,134,11,.06); border-color:rgba(184,134,11,.2)}
+  .kpi.accent .n{color:var(--gold)}
+  .kpi.ok .n{color:var(--ok)}
+  .kpi.bad .n{color:var(--bad)}
+  .kpi.warn .n{color:var(--warn)}
+
+  .report-table{width:100%; border-collapse:collapse; font-size:13px; background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-sm); overflow:hidden}
+  .report-table th{text-align:left; padding:10px 12px; background:var(--surface-2); border-bottom:1px solid var(--line-strong); font-size:10.5px; letter-spacing:.5px; text-transform:uppercase; color:var(--ink-dim); font-weight:600; white-space:nowrap}
+  .report-table td{padding:10px 12px; border-bottom:1px solid var(--line); color:var(--ink); vertical-align:middle}
+  .report-table tr:last-child td{border-bottom:none}
+  .report-table tr:hover td{background:var(--surface)}
+  .report-table .nm{font-weight:600}
+  .report-table .num{font-family:var(--mono); text-align:right}
+
+  .bar-row{display:grid; grid-template-columns:160px 1fr 70px; gap:12px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); font-size:13px}
+  .bar-row:last-child{border-bottom:none}
+  .bar-row .lbl{color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .bar-row .bar-track{background:var(--surface-2); border-radius:6px; height:18px; position:relative; overflow:hidden}
+  .bar-row .bar-fill{height:100%; border-radius:6px; background:linear-gradient(90deg,var(--gold-soft),var(--gold)); transition:width .4s ease}
+  .bar-row .bar-fill.bad{background:linear-gradient(90deg,#ef4444,#dc2626)}
+  .bar-row .bar-fill.ok{background:linear-gradient(90deg,#22c55e,#16a34a)}
+  .bar-row .bar-fill.warn{background:linear-gradient(90deg,#f59e0b,#d97706)}
+  .bar-row .val{font-family:var(--mono); font-size:12px; color:var(--ink-mute); text-align:right}
+
+  .decision-banner{padding:18px 22px; border-radius:var(--radius); margin-bottom:20px; display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+  .decision-banner.approve{background:rgba(22,163,74,.08); border:1px solid rgba(22,163,74,.25); color:var(--ok)}
+  .decision-banner.reject{background:rgba(220,38,38,.08); border:1px solid rgba(220,38,38,.25); color:var(--bad)}
+  .decision-banner.pending{background:rgba(217,119,6,.08); border:1px solid rgba(217,119,6,.25); color:var(--warn)}
+  .decision-banner .ic{font-size:28px; line-height:1}
+  .decision-banner .t{font-family:var(--serif); font-size:17px; font-weight:700; color:var(--ink)}
+  .decision-banner .s{font-size:13px; color:var(--ink-mute); margin-top:2px}
+  .decision-banner .actions{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap}
+
+  .pie-chart{display:flex; gap:24px; align-items:center; flex-wrap:wrap; padding:8px 0}
+  .pie-chart svg{flex-shrink:0}
+  .pie-legend{display:flex; flex-direction:column; gap:8px}
+  .pie-legend .li{display:flex; align-items:center; gap:10px; font-size:13px}
+  .pie-legend .sw{width:14px; height:14px; border-radius:4px; flex-shrink:0}
+
+  .report-section{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:22px; margin-bottom:16px}
+  .report-section h3{font-family:var(--serif); font-size:17px; color:var(--ink); margin-bottom:6px; font-weight:700}
+  .report-section .desc{font-size:12.5px; color:var(--ink-mute); margin-bottom:14px}
+  .report-actions{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px}
+
+  .empty-report{text-align:center; padding:60px 20px; color:var(--ink-mute)}
+  .empty-report .ic{font-size:42px; margin-bottom:12px; opacity:.3}
+  .empty-report h3{font-family:var(--serif); color:var(--ink); font-size:18px; font-weight:600}
+
+  @media print{
+    .sidebar, .topbar, .menu-toggle, .report-actions, .report-controls, .back-btn, #userModal, #modal, #toast {display:none !important}
+    .main{margin-left:0 !important}
+    .wrap{max-width:100% !important; padding:0 !important}
+    .view{display:none !important}
+    .view.active{display:block !important}
+    .report-section{break-inside:avoid; box-shadow:none !important}
+    body{background:#fff !important; font-size:12px}
+    .report-table th, .decision-banner, .kpi, .bar-fill, .report-card .rc-ic, .pill {-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  }
 </style>
 </head>
 <body>
@@ -371,6 +456,7 @@
     <button class="btn btn-ghost" data-nav="dashboard" onclick="show('dashboard')"><span class="ic">◷</span> Dashboard</button>
     <button class="btn btn-ghost" data-nav="inspections" onclick="show('inspections')"><span class="ic">≣</span> Inspections</button>
     <button class="btn btn-ghost" data-nav="criteria" onclick="show('criteria')"><span class="ic">⚖</span> Criteria</button>
+    <button class="btn btn-ghost" data-nav="reports" onclick="show('reports')"><span class="ic">▤</span> Reports</button>
     <button class="btn btn-primary" onclick="newInspection()"><span class="ic">+</span> New Inspection</button>
     <div class="nav-section-label" id="adminNavLabel" style="display:none">Administration</div>
     <button class="btn btn-ghost btn-admin" data-nav="admin-overview" onclick="show('admin-overview')" id="navAdminOverview" style="display:none"><span class="ic">◆</span> Overview</button>
@@ -487,6 +573,96 @@
         <input class="btn btn-ghost" id="critFilter" placeholder="Filter..." oninput="renderCriteria()" style="min-width:180px; text-align:left">
       </div>
       <div class="sec-grid" id="secGrid"></div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reports" class="view">
+      <!-- Landing grid -->
+      <div id="reportsLanding">
+        <div class="section-head">
+          <div><h2>Reports &amp; Decision Support</h2><div class="sub">Generate actionable intelligence from inspection data · print or export to CSV</div></div>
+        </div>
+
+        <div class="report-cat-label">Certification decisions</div>
+        <div class="reports-grid">
+          <div class="report-card" onclick="openReport('certification')">
+            <div class="rc-ic">★</div>
+            <h4>Certification Decision Memo</h4>
+            <p>One-page printable memo for a single inspection: score, mandatory gate, star recommendation, failed items, and a clear approve / reject / conditional decision.</p>
+            <div class="rc-meta">For · Director sign-off</div>
+            <div class="rc-decision">Approve · Reject · Conditional</div>
+          </div>
+          <div class="report-card" onclick="openReport('history')">
+            <div class="rc-ic">↻</div>
+            <h4>Hotel History Card</h4>
+            <p>All inspections for one hotel over time with score trend, mandatory gate history, and findings. Used for appeals and re-certification.</p>
+            <div class="rc-meta">For · Owner appeals</div>
+          </div>
+        </div>
+
+        <div class="report-cat-label">Portfolio intelligence</div>
+        <div class="reports-grid">
+          <div class="report-card" onclick="openReport('portfolio')">
+            <div class="rc-ic">◈</div>
+            <h4>Executive Summary</h4>
+            <p>Aggregate KPIs across all inspections: volume, average score, mandatory pass rate, eligible for 1★ / 2★. With monthly trend and decision scenarios.</p>
+            <div class="rc-meta">For · Monthly briefing</div>
+          </div>
+          <div class="report-card" onclick="openReport('regional')">
+            <div class="rc-ic">◷</div>
+            <h4>Regional Compliance</h4>
+            <p>Per-region inspection volume, average score and pass rate. Surfaces under-served regions and where to deploy inspectors.</p>
+            <div class="rc-meta">For · Inspector allocation</div>
+          </div>
+          <div class="report-card" onclick="openReport('distribution')">
+            <div class="rc-ic">◐</div>
+            <h4>Star Distribution</h4>
+            <p>How many hotels earned 1★, 2★, were rejected (mandatory vs. score), or are pending. Donut chart plus pipeline decision.</p>
+            <div class="rc-meta">For · Ministry annual report</div>
+          </div>
+        </div>
+
+        <div class="report-cat-label">Quality &amp; training</div>
+        <div class="reports-grid">
+          <div class="report-card" onclick="openReport('mandatory')">
+            <div class="rc-ic">!</div>
+            <h4>Mandatory Failure Analysis</h4>
+            <p>Which mandatory criteria fail most often across all inspections. Targets industry-wide training and criteria revision.</p>
+            <div class="rc-meta">For · Training program design</div>
+          </div>
+          <div class="report-card" onclick="openReport('section')">
+            <div class="rc-ic">⊟</div>
+            <h4>Section Performance</h4>
+            <p>Average pass rate per section (24 sections). Identifies systemic weak spots in hotel operations industry-wide.</p>
+            <div class="rc-meta">For · Sector policy</div>
+          </div>
+        </div>
+
+        <div class="report-cat-label">Follow-up &amp; operations</div>
+        <div class="reports-grid">
+          <div class="report-card" onclick="openReport('reinspection')">
+            <div class="rc-ic">↺</div>
+            <h4>Re-inspection Tracker</h4>
+            <p>Hotels that failed or scored below threshold, with days since last visit. Sorted by urgency for inspector scheduling.</p>
+            <div class="rc-meta">For · Inspector scheduling</div>
+          </div>
+          <div class="report-card" onclick="openReport('corrective')">
+            <div class="rc-ic">✎</div>
+            <h4>Corrective Action Tracker</h4>
+            <p>All "points needing correction" logged by inspectors, grouped by hotel. Verifies follow-up visits.</p>
+            <div class="rc-meta">For · Verification visits</div>
+          </div>
+          <div class="report-card" onclick="openReport('inspector')" id="rcInspector">
+            <div class="rc-ic">◔</div>
+            <h4>Inspector Productivity</h4>
+            <p>Per-inspector volume, submitted ratio, average score given, eligibility rate. Highlights workload imbalance.</p>
+            <div class="rc-meta">For · Performance review · Admin only</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active report view (populated by JS) -->
+      <div id="reportView" class="hidden"></div>
     </section>
 
     <!-- ADMIN: OVERVIEW -->
@@ -762,6 +938,7 @@ const PAGE_TITLES = {
   inspections: ['Inspections', 'Drafts, submissions, and certified records'],
   form: ['Inspection form', 'Answer criteria to compute the rating'],
   criteria: ['Criteria', 'Browse the active criteria set'],
+  reports: ['Reports', 'Decision support analytics from inspection data'],
   'admin-overview': ['System Overview', 'Admin dashboard'],
   'admin-users': ['User Management', 'Create, edit, and manage user accounts'],
   'admin-criteria': ['Criteria Editor', 'Edit questions, weights, and mandatory flags']
@@ -787,6 +964,7 @@ function show(view){
   if (view === 'inspections') renderInspList();
   if (view === 'criteria') renderCriteria();
   if (view === 'dashboard') renderDashboard();
+  if (view === 'reports') backToReports();
   if (view === 'admin-overview') renderAdminOverview();
   if (view === 'admin-users') renderUsersTable();
   if (view === 'admin-criteria') renderCriteriaEditor();
@@ -1357,6 +1535,832 @@ function toast(msg, kind){
   clearTimeout(toastT);
   toastT = setTimeout(() => t.classList.remove('show'), 3200);
 }
+
+
+// ====================================================================
+//  REPORTS — decision support analytics from collected inspection data
+// ====================================================================
+const REPORTS = [
+  {id:'certification', title:'Certification Decision Memo', sub:'Printable sign-off memo for one inspection'},
+  {id:'history',       title:'Hotel History Card',          sub:'All inspections for one hotel over time'},
+  {id:'portfolio',     title:'Executive Summary',           sub:'Aggregate KPIs across all inspections'},
+  {id:'regional',      title:'Regional Compliance',         sub:'Inspection volume and score by region'},
+  {id:'distribution',  title:'Star Distribution',           sub:'Count of 1★, 2★, rejected, pending'},
+  {id:'mandatory',     title:'Mandatory Failure Analysis',  sub:'Most-failed mandatory criteria'},
+  {id:'section',       title:'Section Performance',         sub:'Average pass rate per section'},
+  {id:'reinspection',  title:'Re-inspection Tracker',       sub:'Failed / below-threshold hotels'},
+  {id:'corrective',    title:'Corrective Action Tracker',   sub:'Correction notes grouped by hotel'},
+  {id:'inspector',     title:'Inspector Productivity',      sub:'Per-inspector volume and quality'}
+];
+
+const REPORT_RENDERERS = {};
+const REPORT_CSV = {};
+
+function openReport(id){
+  const meta = REPORTS.find(r => r.id === id);
+  if (!meta) return;
+  const u = currentUser();
+  if (!u) { showAuthScreen(); return; }
+  if (id === 'inspector' && u.role !== 'admin'){
+    toast('Admin access required for Inspector Productivity report', 'bad'); return;
+  }
+  document.getElementById('reportsLanding').classList.add('hidden');
+  const v = document.getElementById('reportView');
+  v.classList.remove('hidden');
+  const fn = REPORT_RENDERERS[id];
+  const body = fn ? fn() : emptyReport('Report not implemented');
+  v.innerHTML = `
+    <div class="report-header">
+      <div>
+        <button class="btn btn-ghost btn-sm back-btn" onclick="backToReports()" style="margin-bottom:8px">← All reports</button>
+        <h2>${meta.title}</h2>
+        <div class="sub">${meta.sub}</div>
+      </div>
+      <div class="report-actions">
+        <button class="btn btn-sm" onclick="printReport()">🖨 Print / PDF</button>
+        <button class="btn btn-sm" onclick="exportReportCSV('${meta.id}')">⇩ CSV</button>
+      </div>
+    </div>
+    <div id="reportBody">${body}</div>
+  `;
+  wireReportControls(id);
+}
+
+function backToReports(){
+  const landing = document.getElementById('reportsLanding');
+  const view = document.getElementById('reportView');
+  if (!landing || !view) return;
+  landing.classList.remove('hidden');
+  view.classList.add('hidden');
+  view.innerHTML = '';
+}
+
+function printReport(){ window.print(); }
+
+function exportReportCSV(id){
+  const fn = REPORT_CSV[id];
+  if (!fn){ toast('No tabular data to export for this report', 'bad'); return; }
+  const data = fn();
+  if (!data){ toast('Generate the report first', 'bad'); return; }
+  const blob = new Blob([data], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${id}-report-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('CSV exported', 'ok');
+}
+
+// ===== shared helpers =====
+function scopedInspections(){
+  const u = currentUser();
+  if (!u) return [];
+  const list = u.role === 'admin' ? inspections : inspections.filter(i => i.userId === u.id);
+  // Hydrate missing scores so every report reads consistent numbers
+  return list.map(i => {
+    if (i.score && typeof i.score.score === 'number') return i;
+    const hydrated = Object.assign({}, i, { score: computeScore(i) });
+    return hydrated;
+  });
+}
+function csvEscape(v){
+  if (v === null || v === undefined) return '';
+  const s = String(v).replace(/"/g, '""');
+  return /[",\n]/.test(s) ? `"${s}"` : s;
+}
+function rowsToCSV(rows){
+  if (!rows || !rows.length) return '';
+  const headers = Object.keys(rows[0]);
+  const lines = [headers.join(',')];
+  rows.forEach(r => lines.push(headers.map(h => csvEscape(r[h])).join(',')));
+  return lines.join('\n');
+}
+function barRow(label, value, max, opts){
+  opts = opts || {};
+  const safeMax = max > 0 ? max : 1;
+  const pct = Math.min(100, (value / safeMax) * 100);
+  const cls = opts.cls || '';
+  const fmt = opts.fmt || (v => v);
+  return `<div class="bar-row">
+    <div class="lbl" title="${(label||'').replace(/"/g,'&quot;')}">${label||'—'}</div>
+    <div class="bar-track"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div>
+    <div class="val">${fmt(value)}</div>
+  </div>`;
+}
+function donutSVG(segments, size){
+  size = size || 170;
+  const r = size/2 - 14, cx = size/2, cy = size/2;
+  const total = segments.reduce((a,s)=>a+s.value,0) || 1;
+  let acc = 0;
+  const arcs = segments.map(s => {
+    const start = acc/total * 2 * Math.PI - Math.PI/2;
+    acc += s.value;
+    const end = acc/total * 2 * Math.PI - Math.PI/2;
+    const x1 = cx + r*Math.cos(start), y1 = cy + r*Math.sin(start);
+    const x2 = cx + r*Math.cos(end),   y2 = cy + r*Math.sin(end);
+    const large = (end - start) > Math.PI ? 1 : 0;
+    if (s.value === total) {
+      // single segment — render full circle
+      return `<circle cx="${cx}" cy="${cy}" r="${r}" stroke="${s.color}" stroke-width="22" fill="none" />`;
+    }
+    return `<path d="M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}" stroke="${s.color}" stroke-width="22" fill="none" />`;
+  }).join('');
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="font-family:var(--serif)">${arcs}<text x="${cx}" y="${cy}" text-anchor="middle" dy=".35em" font-size="24" font-weight="700" fill="#0d0d0d">${total}</text></svg>`;
+}
+function emptyReport(msg){
+  return `<div class="empty-report"><div class="ic">▤</div><h3>${msg || 'No data yet'}</h3><p style="margin-top:8px;color:var(--ink-mute);font-size:13px">Submit some inspections to generate this report.</p></div>`;
+}
+function fmtPct(v){ return Math.round(v) + '%'; }
+
+// ===== 1. Certification Decision Memo =====
+REPORT_RENDERERS.certification = function(){
+  const list = scopedInspections();
+  if (!list.length) return emptyReport('No inspections on record');
+  const opts = list.map(i => {
+    const sc = i.score || computeScore(i);
+    const tag = i.status === 'draft' ? 'draft' : `${Math.round(sc.score)}%${sc.mandFail?' · mand fail':(sc.star?' · '+sc.star+'★':'')}`;
+    return `<option value="${i.id}">${(i.hotel.name||'Untitled').replace(/</g,'&lt;')} · ${i.hotel.date||'—'} · ${tag}</option>`;
+  }).join('');
+  return `<div class="report-controls">
+    <div class="field full" style="flex:2"><label>Inspection</label><select id="rpt_certPicker"><option value="">— Select an inspection —</option>${opts}</select></div>
+    <button class="btn btn-primary btn-sm" onclick="renderCertificationMemo()">Generate memo</button>
+  </div>
+  <div id="rpt_certOut"><div class="empty-report"><div class="ic">★</div><h3>Select an inspection</h3><p style="margin-top:8px;color:var(--ink-mute);font-size:13px">Pick a submitted inspection above to generate the certification decision memo.</p></div></div>`;
+};
+function renderCertificationMemo(){
+  const sel = document.getElementById('rpt_certPicker');
+  if (!sel) return;
+  const id = sel.value;
+  const out = document.getElementById('rpt_certOut');
+  if (!out) return;
+  const insp = scopedInspections().find(i => i.id === id);
+  if (!insp){ out.innerHTML = emptyReport('Select an inspection'); return; }
+  const s = insp.score || computeScore(insp);
+  const verdict = s.mandFail ? 'reject' : (s.star ? 'approve' : (s.score === 0 ? 'pending' : 'reject'));
+  const verdictText = verdict === 'approve' ? `Recommended for ${s.star}-star certification` :
+                      verdict === 'reject' ? (s.mandFail ? 'Not eligible — mandatory gate failed' : 'Below 60% threshold') :
+                      'Awaiting sufficient answers';
+  const verdictCls = verdict === 'approve' ? 'approve' : verdict === 'reject' ? 'reject' : 'pending';
+  const stars = s.star ? '★'.repeat(s.star) + '<span class="off">★</span>'.repeat(2 - s.star) : '<span class="off">★★</span>';
+  const failedMand = [];
+  ALL_CRIT.forEach(c => {
+    const a = insp.answers[`${c.sid}:${c.idx}`];
+    if (c.m && a && a.result === 'no') failedMand.push({code:c.sid, text:c.e, note:a.note});
+  });
+  out.innerHTML = `
+    <div class="decision-banner ${verdictCls}">
+      <div class="ic">${verdict==='approve'?'✓':verdict==='reject'?'✕':'?'}</div>
+      <div><div class="t">${verdictText}</div><div class="s">Weighted score ${Math.round(s.score)}% · Mandatory ${s.mandFail?'FAIL':'PASS'} · ${s.yesCnt} yes / ${s.noCnt} no / ${s.naCnt} n/a</div></div>
+      <div class="actions"><button class="btn btn-sm" onclick="printReport()">Print memo</button></div>
+    </div>
+    <div class="report-section">
+      <h3>Hotel details</h3>
+      <div class="grid grid-2" style="gap:12px">
+        <div><div class="card-meta" style="margin-bottom:4px">Hotel</div><div style="font-size:14px;font-weight:600">${insp.hotel.name||'—'}</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">Owner / manager</div><div style="font-size:14px">${insp.hotel.owner||'—'}</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">City · Region</div><div style="font-size:14px">${insp.hotel.city||'—'} · ${insp.hotel.region||'—'}</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">License no.</div><div style="font-size:14px">${insp.hotel.license||'—'}</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">Star applied</div><div style="font-size:14px">${insp.hotel.star||1} star</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">Inspection date</div><div style="font-size:14px">${insp.hotel.date||'—'}</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">Inspector</div><div style="font-size:14px">${insp.inspectorName||insp.hotel.inspector||'—'}</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">Status</div><div style="font-size:14px;text-transform:capitalize">${insp.status}</div></div>
+      </div>
+    </div>
+    <div class="report-section">
+      <h3>Score breakdown</h3>
+      <div class="kpi-grid" style="margin-bottom:0">
+        <div class="kpi accent"><div class="n">${Math.round(s.score)}%</div><div class="l">Weighted score</div></div>
+        <div class="kpi ${s.mandFail?'bad':'ok'}"><div class="n">${s.mandFail?'FAIL':'PASS'}</div><div class="l">Mandatory gate</div></div>
+        <div class="kpi"><div class="n" style="color:var(--gold);font-size:22px">${stars}</div><div class="l">Star recommendation</div></div>
+      </div>
+    </div>
+    ${failedMand.length ? `<div class="report-section">
+      <h3>Failed mandatory criteria (${failedMand.length})</h3>
+      <div class="desc">These items block certification regardless of total score.</div>
+      <table class="report-table">
+        <thead><tr><th style="width:60px">Section</th><th>Criterion</th><th>Inspector note</th></tr></thead>
+        <tbody>${failedMand.map(f => `<tr><td><span class="pill">${f.code}</span></td><td>${f.text}</td><td style="color:var(--ink-mute);font-size:12px">${f.note||'—'}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>` : ''}
+    ${insp.findings && (insp.findings.strength || insp.findings.correction) ? `<div class="report-section">
+      <h3>Inspector findings</h3>
+      ${insp.findings.strength ? `<div style="margin-bottom:14px"><div class="card-meta" style="color:var(--ok);margin-bottom:4px">Strong points observed</div><div style="font-size:13.5px;white-space:pre-wrap">${insp.findings.strength}</div></div>` : ''}
+      ${insp.findings.correction ? `<div><div class="card-meta" style="color:var(--warn);margin-bottom:4px">Points needing correction</div><div style="font-size:13.5px;white-space:pre-wrap">${insp.findings.correction}</div></div>` : ''}
+    </div>` : ''}
+    <div class="report-section">
+      <h3>Recommendation</h3>
+      <div style="font-size:14px;line-height:1.6">${recommendationText(insp, s, verdict)}</div>
+    </div>
+    <div style="margin-top:20px; padding-top:14px; border-top:1px dashed var(--line); display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; font-size:12px; color:var(--ink-mute)">
+      <div><div style="margin-bottom:24px">Inspector signature</div><div style="border-top:1px solid var(--ink); padding-top:4px; color:var(--ink)">${insp.inspectorName||'—'}</div></div>
+      <div><div style="margin-bottom:24px">Date</div><div style="border-top:1px solid var(--ink); padding-top:4px; color:var(--ink)">${insp.hotel.date||'—'}</div></div>
+      <div><div style="margin-bottom:24px">Director approval</div><div style="border-top:1px solid var(--ink); padding-top:4px">&nbsp;</div></div>
+    </div>
+  `;
+}
+function recommendationText(insp, s, verdict){
+  const totalMand = computeStats(DATA).criteria_mandatory;
+  if (verdict === 'approve'){
+    return `<p>This hotel <b style="color:var(--ok)">meets</b> the requirements for <b>${s.star}-star certification</b>. The weighted score of <b>${Math.round(s.score)}%</b> is above the ${s.star===2?'75%':'60%'} threshold, and all ${totalMand} mandatory criteria were satisfied.</p><p style="margin-top:8px">Recommendation: <b>Issue ${s.star}-star certificate</b>, valid for 12 months from the inspection date.</p>`;
+  }
+  if (verdict === 'reject' && s.mandFail){
+    return `<p>This hotel <b style="color:var(--bad)">does not meet</b> the requirements for star certification because one or more <b>mandatory criteria</b> were marked <b>No</b>. The mandatory gate overrides the total score.</p><p style="margin-top:8px">Recommendation: <b>Reject certification</b> and require corrective action on the failed mandatory items before re-inspection. Re-inspection should focus on the listed mandatory failures.</p>`;
+  }
+  if (verdict === 'reject'){
+    return `<p>The weighted score of <b>${Math.round(s.score)}%</b> is below the 60% minimum threshold for star certification. While no mandatory criteria failed, overall compliance is insufficient.</p><p style="margin-top:8px">Recommendation: <b>Reject certification</b>. Encourage the hotel to address the weak sections (see Section Performance report) before applying for re-inspection.</p>`;
+  }
+  return `<p>This inspection does not yet have enough answered criteria to compute a reliable score. Please complete the inspection before generating a decision memo.</p>`;
+}
+REPORT_CSV.certification = function(){
+  const sel = document.getElementById('rpt_certPicker');
+  if (!sel || !sel.value) return '';
+  const insp = scopedInspections().find(i => i.id === sel.value);
+  if (!insp) return '';
+  const rows = ALL_CRIT.map(c => {
+    const a = insp.answers[`${c.sid}:${c.idx}`] || {};
+    return { section:c.sid, criterion:c.e, mandatory:c.m?'yes':'no', weight:c.w, result:a.result||'(unanswered)', note:a.note||'' };
+  });
+  return rowsToCSV(rows);
+};
+
+// ===== 2. Hotel History Card =====
+REPORT_RENDERERS.history = function(){
+  const hotels = [...new Set(scopedInspections().map(i => i.hotel.name).filter(Boolean))];
+  if (!hotels.length) return emptyReport('No inspections on record');
+  const opts = hotels.map(h => `<option value="${h.replace(/"/g,'&quot;')}">${h.replace(/</g,'&lt;')}</option>`).join('');
+  return `<div class="report-controls">
+    <div class="field full" style="flex:2"><label>Hotel</label><select id="rpt_histPicker"><option value="">— Select a hotel —</option>${opts}</select></div>
+    <button class="btn btn-primary btn-sm" onclick="renderHistoryCard()">Generate</button>
+  </div>
+  <div id="rpt_histOut"><div class="empty-report"><div class="ic">↻</div><h3>Select a hotel</h3><p style="margin-top:8px;color:var(--ink-mute);font-size:13px">Choose a hotel above to see its full inspection history.</p></div></div>`;
+};
+function renderHistoryCard(){
+  const sel = document.getElementById('rpt_histPicker');
+  if (!sel) return;
+  const name = sel.value;
+  const out = document.getElementById('rpt_histOut');
+  if (!out) return;
+  if (!name){ out.innerHTML = emptyReport('Select a hotel'); return; }
+  const list = scopedInspections().filter(i => i.hotel.name === name).sort((a,b)=>(a.hotel.date||'').localeCompare(b.hotel.date||''));
+  if (!list.length){ out.innerHTML = emptyReport('No inspections'); return; }
+  const latest = list[list.length-1];
+  const s = latest.score || computeScore(latest);
+  const trend = list.map(i => ({date:i.hotel.date||'—', score:Math.round((i.score&&i.score.score)||0), star:(i.score&&i.score.star)||0, mandFail:(i.score&&i.score.mandFail)||false, status:i.status}));
+  out.innerHTML = `
+    <div class="report-section">
+      <h3>${name.replace(/</g,'&lt;')}</h3>
+      <div class="desc">${list.length} inspection(s) on record · first: ${list[0].hotel.date||'—'} · latest: ${latest.hotel.date||'—'}</div>
+      <div class="kpi-grid" style="margin-bottom:0">
+        <div class="kpi accent"><div class="n">${Math.round(s.score)}%</div><div class="l">Latest score</div></div>
+        <div class="kpi ${s.mandFail?'bad':'ok'}"><div class="n">${s.mandFail?'FAIL':'PASS'}</div><div class="l">Latest mandatory</div></div>
+        <div class="kpi"><div class="n">${s.star?s.star+'★':'—'}</div><div class="l">Latest recommendation</div></div>
+        <div class="kpi"><div class="n">${list.length}</div><div class="l">Total inspections</div></div>
+      </div>
+    </div>
+    <div class="report-section">
+      <h3>Score trend</h3>
+      ${trend.map(t => barRow(t.date, t.score, 100, {cls: t.score>=75?'ok':t.score>=60?'warn':'bad', fmt:fmtPct})).join('')}
+    </div>
+    <div class="report-section">
+      <h3>Inspection history</h3>
+      <table class="report-table">
+        <thead><tr><th>Date</th><th>Inspector</th><th class="num">Score</th><th>Mandatory</th><th>Star</th><th>Status</th></tr></thead>
+        <tbody>${list.map(i => {
+          const sc = i.score || computeScore(i);
+          return `<tr><td>${i.hotel.date||'—'}</td><td>${i.inspectorName||'—'}</td><td class="num">${Math.round(sc.score)}%</td><td>${sc.mandFail?'<span style="color:var(--bad)">FAIL</span>':'<span style="color:var(--ok)">PASS</span>'}</td><td>${sc.star?sc.star+'★':'—'}</td><td style="text-transform:capitalize">${i.status}</td></tr>`;
+        }).join('')}</tbody>
+      </table>
+    </div>
+    ${latest.findings && (latest.findings.strength||latest.findings.correction) ? `<div class="report-section">
+      <h3>Latest findings</h3>
+      ${latest.findings.strength ? `<div style="margin-bottom:14px"><div class="card-meta" style="color:var(--ok);margin-bottom:4px">Strong points</div><div style="font-size:13px;white-space:pre-wrap">${latest.findings.strength}</div></div>` : ''}
+      ${latest.findings.correction ? `<div><div class="card-meta" style="color:var(--warn);margin-bottom:4px">Corrections</div><div style="font-size:13px;white-space:pre-wrap">${latest.findings.correction}</div></div>` : ''}
+    </div>` : ''}
+  `;
+}
+REPORT_CSV.history = function(){
+  const sel = document.getElementById('rpt_histPicker');
+  if (!sel || !sel.value) return '';
+  const list = scopedInspections().filter(i => i.hotel.name === sel.value);
+  const rows = list.map(i => {
+    const s = i.score || computeScore(i);
+    return { date:i.hotel.date, inspector:i.inspectorName, score:Math.round(s.score), mandatory_passed:s.mandFail?'no':'yes', star:s.star||0, status:i.status };
+  });
+  return rowsToCSV(rows);
+};
+
+// ===== 3. Executive Summary =====
+REPORT_RENDERERS.portfolio = function(){
+  const list = scopedInspections();
+  if (!list.length) return emptyReport();
+  const submitted = list.filter(i => i.status !== 'draft');
+  const approved = list.filter(i => i.status === 'approved');
+  const rejected = list.filter(i => i.status === 'rejected');
+  const scores = submitted.map(i => (i.score&&i.score.score)||0);
+  const avg = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) : 0;
+  const eligible1 = submitted.filter(i => i.score && i.score.star === 1).length;
+  const eligible2 = submitted.filter(i => i.score && i.score.star === 2).length;
+  const mandFail = submitted.filter(i => i.score && i.score.mandFail).length;
+  const passRate = submitted.length ? Math.round((submitted.length - mandFail) / submitted.length * 100) : 0;
+  const byMonth = {};
+  submitted.forEach(i => {
+    const m = (i.hotel.date||i.submittedAt||'').slice(0,7);
+    if (!m) return;
+    if (!byMonth[m]) byMonth[m] = {count:0, scoreSum:0};
+    byMonth[m].count++;
+    byMonth[m].scoreSum += (i.score&&i.score.score)||0;
+  });
+  const months = Object.keys(byMonth).sort();
+  const maxMonthCount = Math.max(1, ...months.map(m => byMonth[m].count));
+  return `
+    <div class="kpi-grid">
+      <div class="kpi"><div class="n">${list.length}</div><div class="l">Total inspections</div></div>
+      <div class="kpi"><div class="n">${submitted.length}</div><div class="l">Submitted</div></div>
+      <div class="kpi"><div class="n">${list.filter(i=>i.status==='draft').length}</div><div class="l">Drafts</div></div>
+      <div class="kpi accent"><div class="n">${avg}%</div><div class="l">Average score</div></div>
+      <div class="kpi ok"><div class="n">${passRate}%</div><div class="l">Mandatory pass rate</div></div>
+      <div class="kpi bad"><div class="n">${mandFail}</div><div class="l">Mandatory failures</div></div>
+      <div class="kpi"><div class="n">${eligible1}</div><div class="l">Eligible for 1★</div></div>
+      <div class="kpi"><div class="n">${eligible2}</div><div class="l">Eligible for 2★</div></div>
+      <div class="kpi"><div class="n">${approved.length}</div><div class="l">Approved</div></div>
+      <div class="kpi"><div class="n">${rejected.length}</div><div class="l">Rejected</div></div>
+    </div>
+    <div class="report-section">
+      <h3>Volume by month</h3>
+      <div class="desc">Submitted inspections per month — workload trend.</div>
+      ${months.length ? months.map(m => barRow(m, byMonth[m].count, maxMonthCount, {fmt:v=>v+' inspection'+(v===1?'':'s')})).join('') : '<div class="muted" style="font-size:13px">No dated inspections.</div>'}
+    </div>
+    <div class="report-section">
+      <h3>Decision scenarios</h3>
+      <div class="grid grid-2" style="gap:14px">
+        <div class="card" style="padding:18px">
+          <h3 style="font-size:14px;margin-bottom:8px">If all approved today</h3>
+          <div style="font-size:13px;color:var(--ink-mute);margin-bottom:10px">Based on current submissions:</div>
+          <div style="font-size:13px;margin-bottom:4px"><b>${eligible2}</b> hotels would earn <b style="color:var(--gold)">2-star</b></div>
+          <div style="font-size:13px;margin-bottom:4px"><b>${eligible1}</b> hotels would earn <b>1-star</b></div>
+          <div style="font-size:13px"><b>${mandFail}</b> would be <b style="color:var(--bad)">rejected</b> (mandatory gate)</div>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3 style="font-size:14px;margin-bottom:8px">Quality posture</h3>
+          <div style="font-size:13px;color:var(--ink-mute);margin-bottom:10px">Avg score: ${avg}% (target ≥ 70%)</div>
+          <div style="font-size:13px;line-height:1.6">${avg>=75?'Strong sector performance — most hotels clearing the 2-star bar.':avg>=60?'Moderate — most hotels clearing the 1-star bar, but 2-star is rare.':'Weak — most hotels falling below the 1-star threshold. Investigate regional patterns and mandatory failures.'}</div>
+        </div>
+      </div>
+    </div>
+  `;
+};
+REPORT_CSV.portfolio = function(){
+  const list = scopedInspections();
+  const rows = list.map(i => {
+    const s = i.score || computeScore(i);
+    return { id:i.id, hotel:i.hotel.name, date:i.hotel.date, inspector:i.inspectorName, status:i.status, score:Math.round(s.score), mandatory_passed:s.mandFail?'no':'yes', recommended_star:s.star||0 };
+  });
+  return rowsToCSV(rows);
+};
+
+// ===== 4. Regional Compliance =====
+REPORT_RENDERERS.regional = function(){
+  const list = scopedInspections();
+  if (!list.length) return emptyReport();
+  const byRegion = {};
+  list.forEach(i => {
+    const r = i.hotel.region || 'Unknown';
+    if (!byRegion[r]) byRegion[r] = {total:0, submitted:0, scoreSum:0, mandFail:0, eligible:0};
+    byRegion[r].total++;
+    if (i.status !== 'draft'){
+      byRegion[r].submitted++;
+      byRegion[r].scoreSum += (i.score&&i.score.score)||0;
+      if (i.score && i.score.mandFail) byRegion[r].mandFail++;
+      if (i.score && i.score.star) byRegion[r].eligible++;
+    }
+  });
+  const regions = Object.keys(byRegion).sort((a,b)=>byRegion[b].submitted-byRegion[a].submitted);
+  const maxCount = Math.max(1, ...regions.map(r => byRegion[r].total));
+  return `
+    <div class="report-section">
+      <h3>Inspection volume by region</h3>
+      <div class="desc">Where the inspection workload is concentrated.</div>
+      ${regions.map(r => barRow(r, byRegion[r].total, maxCount, {fmt:v=>v+' inspection'+(v===1?'':'s')})).join('')}
+    </div>
+    <div class="report-section">
+      <h3>Per-region breakdown</h3>
+      <table class="report-table">
+        <thead><tr><th>Region</th><th class="num">Total</th><th class="num">Submitted</th><th class="num">Avg score</th><th class="num">Eligible</th><th class="num">Mand. fails</th><th class="num">Pass rate</th></tr></thead>
+        <tbody>${regions.map(r => {
+          const d = byRegion[r];
+          const avg = d.submitted ? Math.round(d.scoreSum/d.submitted) : 0;
+          const pr = d.submitted ? Math.round((d.submitted-d.mandFail)/d.submitted*100) : 0;
+          return `<tr><td class="nm">${r}</td><td class="num">${d.total}</td><td class="num">${d.submitted}</td><td class="num">${avg}%</td><td class="num">${d.eligible}</td><td class="num">${d.mandFail}</td><td class="num">${pr}%</td></tr>`;
+        }).join('')}</tbody>
+      </table>
+    </div>
+    <div class="report-section">
+      <h3>Decision scenario · resource allocation</h3>
+      <div class="desc">Regions with submitted inspections but low pass rate need more inspectors or refresher training.</div>
+      ${regions.filter(r => byRegion[r].submitted > 0).slice(0,5).map(r => {
+        const d = byRegion[r];
+        const avg = Math.round(d.scoreSum/d.submitted);
+        const pr = Math.round((d.submitted-d.mandFail)/d.submitted*100);
+        const tone = pr>=70?'ok':pr>=50?'warn':'bad';
+        const advice = pr>=70?'Performing well — keep current inspection cadence.':pr>=50?'Borderline — schedule follow-ups and an inspector briefing on the criteria.':'Underperforming — surge inspector visits and review criteria understanding with inspectors.';
+        return `<div style="padding:12px 0; border-bottom:1px solid var(--line)"><div style="display:flex;gap:10px;align-items:center;margin-bottom:4px;flex-wrap:wrap"><b>${r}</b><span class="pill" style="background:rgba(${pr>=70?'22,163,74':pr>=50?'217,119,6':'220,38,38'},.08); color:var(--${tone})">${pr}% pass · avg ${avg}%</span></div><div style="font-size:12.5px;color:var(--ink-mute)">${advice}</div></div>`;
+      }).join('') || '<div class="muted" style="font-size:13px">No submitted inspections yet.</div>'}
+    </div>
+  `;
+};
+REPORT_CSV.regional = function(){
+  const list = scopedInspections();
+  const byRegion = {};
+  list.forEach(i => {
+    const r = i.hotel.region || 'Unknown';
+    if (!byRegion[r]) byRegion[r] = {total:0, submitted:0, scoreSum:0, mandFail:0, eligible:0};
+    byRegion[r].total++;
+    if (i.status !== 'draft'){
+      byRegion[r].submitted++;
+      byRegion[r].scoreSum += (i.score&&i.score.score)||0;
+      if (i.score && i.score.mandFail) byRegion[r].mandFail++;
+      if (i.score && i.score.star) byRegion[r].eligible++;
+    }
+  });
+  const rows = Object.keys(byRegion).map(r => {
+    const d = byRegion[r];
+    const avg = d.submitted ? Math.round(d.scoreSum/d.submitted) : 0;
+    const pr = d.submitted ? Math.round((d.submitted-d.mandFail)/d.submitted*100) : 0;
+    return { region:r, total:d.total, submitted:d.submitted, avg_score:avg, eligible:d.eligible, mandatory_failures:d.mandFail, pass_rate:pr };
+  });
+  return rowsToCSV(rows);
+};
+
+// ===== 5. Star Distribution =====
+REPORT_RENDERERS.distribution = function(){
+  const list = scopedInspections();
+  const submitted = list.filter(i => i.status !== 'draft');
+  if (!submitted.length) return emptyReport();
+  const counts = { '2-star':0, '1-star':0, 'Rejected (mandatory)':0, 'Rejected (score)':0, 'Pending (60–75%)':0 };
+  submitted.forEach(i => {
+    const s = i.score || computeScore(i);
+    if (s.mandFail) counts['Rejected (mandatory)']++;
+    else if (s.star === 2) counts['2-star']++;
+    else if (s.star === 1) counts['1-star']++;
+    else if (s.score < 60) counts['Rejected (score)']++;
+    else counts['Pending (60–75%)']++;
+  });
+  const palette = { '2-star':'#b8860b', '1-star':'#d4a93a', 'Rejected (mandatory)':'#dc2626', 'Rejected (score)':'#f59e0b', 'Pending (60–75%)':'#9b9b9b' };
+  const segments = Object.entries(counts).filter(([_,v]) => v > 0).map(([k,v]) => ({label:k, value:v, color:palette[k]}));
+  const total = segments.reduce((a,s)=>a+s.value,0);
+  const maxCount = Math.max(1, ...segments.map(s => s.value));
+  return `
+    <div class="report-section">
+      <h3>Distribution of submitted inspections</h3>
+      <div class="desc">${total} submitted inspection(s).</div>
+      <div class="pie-chart">
+        ${donutSVG(segments)}
+        <div class="pie-legend">${segments.map(s => `<div class="li"><div class="sw" style="background:${s.color}"></div><div><b>${s.value}</b> ${s.label} <span style="color:var(--ink-dim)">(${Math.round(s.value/total*100)}%)</span></div></div>`).join('')}</div>
+      </div>
+    </div>
+    <div class="report-section">
+      <h3>Counts</h3>
+      ${segments.map(s => barRow(s.label, s.value, maxCount, {cls: s.label.includes('Reject')?'bad':s.label.includes('Pending')?'warn':'ok', fmt:v=>v})).join('')}
+    </div>
+    <div class="report-section">
+      <h3>Decision scenario · certification pipeline</h3>
+      <div style="font-size:13.5px;line-height:1.7">
+        <p>Of <b>${total}</b> submitted inspections:</p>
+        <ul style="list-style:disc; margin-left:20px; margin-top:8px">
+          <li><b style="color:var(--gold)">${counts['2-star']}</b> hotels can be issued a 2-star certificate immediately.</li>
+          <li><b>${counts['1-star']}</b> hotels can be issued a 1-star certificate immediately.</li>
+          <li><b style="color:var(--bad)">${counts['Rejected (mandatory)'] + counts['Rejected (score)']}</b> require corrective action before re-inspection.</li>
+          <li><b style="color:var(--warn)">${counts['Pending (60–75%)']}</b> are borderline 1-star (60–75% with no mandatory failure) — review the inspector notes before deciding.</li>
+        </ul>
+      </div>
+    </div>
+  `;
+};
+REPORT_CSV.distribution = function(){
+  const list = scopedInspections().filter(i => i.status !== 'draft');
+  const counts = { '2-star':0, '1-star':0, 'Rejected (mandatory)':0, 'Rejected (score)':0, 'Pending (60–75%)':0 };
+  list.forEach(i => {
+    const s = i.score || computeScore(i);
+    if (s.mandFail) counts['Rejected (mandatory)']++;
+    else if (s.star === 2) counts['2-star']++;
+    else if (s.star === 1) counts['1-star']++;
+    else if (s.score < 60) counts['Rejected (score)']++;
+    else counts['Pending (60–75%)']++;
+  });
+  const rows = Object.entries(counts).map(([k,v]) => ({ outcome:k, count:v }));
+  return rowsToCSV(rows);
+};
+
+// ===== 6. Mandatory Failure Analysis =====
+REPORT_RENDERERS.mandatory = function(){
+  const list = scopedInspections();
+  const submitted = list.filter(i => i.status !== 'draft');
+  if (!submitted.length) return emptyReport();
+  const fails = {};
+  submitted.forEach(i => {
+    ALL_CRIT.forEach(c => {
+      if (!c.m) return;
+      const a = i.answers[`${c.sid}:${c.idx}`];
+      if (a && a.result === 'no'){
+        const key = `${c.sid}:${c.idx}`;
+        if (!fails[key]) fails[key] = {code:c.sid, text:c.e, count:0, hotels:[]};
+        fails[key].count++;
+        fails[key].hotels.push(i.hotel.name||'Untitled');
+      }
+    });
+  });
+  const arr = Object.values(fails).sort((a,b)=>b.count-a.count);
+  if (!arr.length) return `<div class="report-section"><h3>Mandatory failure analysis</h3><div class="desc">Across ${submitted.length} submitted inspection(s).</div><div class="decision-banner approve"><div class="ic">✓</div><div><div class="t">All mandatory criteria passing</div><div class="s">No targeted training required at this time.</div></div></div></div>`;
+  const maxCount = Math.max(1, ...arr.map(a => a.count));
+  return `
+    <div class="report-section">
+      <h3>Most-failed mandatory criteria</h3>
+      <div class="desc">Across ${submitted.length} submitted inspection(s). Target training and criteria revision at the top items.</div>
+      ${arr.slice(0,15).map(a => barRow(`[${a.code}] ${a.text}`, a.count, maxCount, {cls:'bad', fmt:v=>v+' hotel'+(v===1?'':'s')})).join('')}
+    </div>
+    <div class="report-section">
+      <h3>Affected hotels</h3>
+      <table class="report-table">
+        <thead><tr><th style="width:60px">Section</th><th>Criterion</th><th class="num">Failures</th><th>Hotels</th></tr></thead>
+        <tbody>${arr.slice(0,15).map(a => `<tr><td><span class="pill">${a.code}</span></td><td>${a.text}</td><td class="num">${a.count}</td><td style="font-size:12px;color:var(--ink-mute)">${a.hotels.join(', ')}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div class="report-section">
+      <h3>Decision scenario · training program</h3>
+      <div style="font-size:13.5px;line-height:1.7">
+        <p>The top failure is <b>"${arr[0].text}"</b> (${arr[0].count} hotel${arr[0].count===1?'':'s'}). ${arr[0].count>=3?'This is a systemic issue — schedule an industry-wide training session and review whether the criterion is clearly understood by inspectors and hoteliers.':'This is isolated to a few hotels — schedule one-on-one consultations with the affected owners.'}</p>
+        ${arr.length > 5 ? `<p style="margin-top:8px">${arr.length} distinct mandatory criteria have failed at least once. Consider a full criteria refresher workshop.</p>` : ''}
+      </div>
+    </div>
+  `;
+};
+REPORT_CSV.mandatory = function(){
+  const list = scopedInspections().filter(i => i.status !== 'draft');
+  const fails = {};
+  list.forEach(i => {
+    ALL_CRIT.forEach(c => {
+      if (!c.m) return;
+      const a = i.answers[`${c.sid}:${c.idx}`];
+      if (a && a.result === 'no'){
+        const key = `${c.sid}:${c.idx}`;
+        if (!fails[key]) fails[key] = {code:c.sid, text:c.e, count:0, hotels:[]};
+        fails[key].count++;
+        fails[key].hotels.push(i.hotel.name||'Untitled');
+      }
+    });
+  });
+  const rows = Object.values(fails).sort((a,b)=>b.count-a.count).map(a => ({ section:a.code, criterion:a.text, failure_count:a.count, hotels:a.hotels.join('; ') }));
+  return rowsToCSV(rows);
+};
+
+// ===== 7. Section Performance =====
+REPORT_RENDERERS.section = function(){
+  const list = scopedInspections();
+  const submitted = list.filter(i => i.status !== 'draft');
+  if (!submitted.length) return emptyReport();
+  const perSection = {};
+  DATA.sections.forEach(s => { perSection[s.code] = {code:s.code, name:s.en, nameOr:s.or, yes:0, no:0, na:0}; });
+  submitted.forEach(i => {
+    ALL_CRIT.forEach(c => {
+      const a = i.answers[`${c.sid}:${c.idx}`];
+      if (!a || !a.result) return;
+      const ps = perSection[c.sid];
+      if (!ps) return;
+      if (a.result === 'yes') ps.yes++;
+      else if (a.result === 'no') ps.no++;
+      else ps.na++;
+    });
+  });
+  const arr = Object.values(perSection).map(ps => {
+    const denom = ps.yes + ps.no;
+    const rate = denom ? Math.round(ps.yes / denom * 100) : null;
+    return {...ps, rate, denom};
+  }).filter(ps => ps.denom > 0).sort((a,b)=>(a.rate||0)-(b.rate||0));
+  if (!arr.length) return emptyReport('No answered criteria yet');
+  return `
+    <div class="report-section">
+      <h3>Section pass rate (lowest first)</h3>
+      <div class="desc">Yes / (yes + no) per section, across ${submitted.length} submitted inspection(s). Lowest rates are the weakest links.</div>
+      ${arr.map(ps => barRow(`[${ps.code}] ${ps.name}`, ps.rate, 100, {cls: ps.rate>=75?'ok':ps.rate>=60?'warn':'bad', fmt:fmtPct})).join('')}
+    </div>
+    <div class="report-section">
+      <h3>Detailed breakdown</h3>
+      <table class="report-table">
+        <thead><tr><th style="width:60px">Section</th><th>Name</th><th class="num">Yes</th><th class="num">No</th><th class="num">N/A</th><th class="num">Pass rate</th></tr></thead>
+        <tbody>${arr.map(ps => `<tr><td><span class="pill">${ps.code}</span></td><td>${ps.name}</td><td class="num">${ps.yes}</td><td class="num">${ps.no}</td><td class="num">${ps.na}</td><td class="num">${ps.rate}%</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div class="report-section">
+      <h3>Decision scenario · sector policy</h3>
+      <div style="font-size:13.5px;line-height:1.7">
+        ${arr[0].rate < 60 ? `<p>The weakest section is <b>${arr[0].name}</b> at <b style="color:var(--bad)">${arr[0].rate}%</b>. This is a system-wide weakness. Consider:</p><ul style="list-style:disc;margin-left:20px;margin-top:8px"><li>A refresher inspector briefing on how to assess this section.</li><li>An industry guidance note to hotel owners clarifying requirements.</li><li>A review of the criteria themselves — are they realistic for 1 &amp; 2-star hotels?</li></ul>` :
+        arr[0].rate < 75 ? `<p>The weakest section is <b>${arr[0].name}</b> at <b style="color:var(--warn)">${arr[0].rate}%</b>. Borderline — monitor for trends before intervening.</p>` :
+        `<p>All sections are passing at 75% or above. No systemic weakness detected.</p>`}
+      </div>
+    </div>
+  `;
+};
+REPORT_CSV.section = function(){
+  const list = scopedInspections().filter(i => i.status !== 'draft');
+  const perSection = {};
+  DATA.sections.forEach(s => { perSection[s.code] = {code:s.code, name:s.en, yes:0, no:0, na:0}; });
+  list.forEach(i => {
+    ALL_CRIT.forEach(c => {
+      const a = i.answers[`${c.sid}:${c.idx}`];
+      if (!a || !a.result) return;
+      const ps = perSection[c.sid]; if (!ps) return;
+      if (a.result === 'yes') ps.yes++; else if (a.result === 'no') ps.no++; else ps.na++;
+    });
+  });
+  const rows = Object.values(perSection).map(ps => {
+    const denom = ps.yes + ps.no;
+    return { section:ps.code, name:ps.name, yes:ps.yes, no:ps.no, na:ps.na, pass_rate: denom?Math.round(ps.yes/denom*100):0 };
+  });
+  return rowsToCSV(rows);
+};
+
+// ===== 8. Re-inspection Tracker =====
+REPORT_RENDERERS.reinspection = function(){
+  const list = scopedInspections();
+  const submitted = list.filter(i => i.status !== 'draft');
+  if (!submitted.length) return emptyReport();
+  const today = new Date();
+  const flagged = submitted.map(i => {
+    const s = i.score || computeScore(i);
+    const reason = s.mandFail ? 'Mandatory gate failed' : (s.score < 60 ? 'Score below 60%' : null);
+    const dateStr = i.hotel.date || i.submittedAt || '';
+    const d = dateStr ? new Date(dateStr) : null;
+    const days = d ? Math.floor((today - d) / 86400000) : null;
+    return { insp:i, score:s, reason, days };
+  }).filter(x => x.reason).sort((a,b) => (b.days||0) - (a.days||0));
+  if (!flagged.length) return `<div class="report-section"><h3>Re-inspection tracker</h3><div class="desc">Across ${submitted.length} submitted inspection(s).</div><div class="decision-banner approve"><div class="ic">✓</div><div><div class="t">All submitted inspections are eligible for certification</div><div class="s">No follow-ups required.</div></div></div></div>`;
+  const over90 = flagged.filter(f => f.days != null && f.days > 90).length;
+  return `
+    <div class="decision-banner pending">
+      <div class="ic">↺</div>
+      <div><div class="t">${flagged.length} hotel${flagged.length===1?'':'s'} need re-inspection</div><div class="s">Sorted by days since last inspection · oldest first. ${over90} waiting more than 90 days.</div></div>
+    </div>
+    <div class="report-section">
+      <h3>Re-inspection queue</h3>
+      <table class="report-table">
+        <thead><tr><th>Hotel</th><th>Region</th><th>Last inspection</th><th class="num">Days ago</th><th class="num">Score</th><th>Reason</th></tr></thead>
+        <tbody>${flagged.map(f => `<tr>
+          <td class="nm">${(f.insp.hotel.name||'Untitled').replace(/</g,'&lt;')}<div style="font-size:11px;color:var(--ink-dim)">${f.insp.hotel.license||'—'}</div></td>
+          <td>${f.insp.hotel.region||'—'}</td>
+          <td>${f.insp.hotel.date||'—'}</td>
+          <td class="num">${f.days!=null?f.days:'—'}</td>
+          <td class="num">${Math.round(f.score.score)}%</td>
+          <td><span class="pill pill-mand">${f.reason}</span></td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div class="report-section">
+      <h3>Decision scenario · inspector scheduling</h3>
+      <div style="font-size:13.5px;line-height:1.7">
+        <p>${over90} hotel(s) have been waiting <b>more than 90 days</b> for re-inspection. These should be prioritised this quarter.</p>
+        <p style="margin-top:8px">Recommended next step: export this list as CSV and assign to inspectors by region using the Regional Compliance report.</p>
+      </div>
+    </div>
+  `;
+};
+REPORT_CSV.reinspection = function(){
+  const list = scopedInspections().filter(i => i.status !== 'draft');
+  const today = new Date();
+  const rows = [];
+  list.forEach(i => {
+    const s = i.score || computeScore(i);
+    const reason = s.mandFail ? 'Mandatory gate failed' : (s.score < 60 ? 'Score below 60%' : null);
+    if (!reason) return;
+    const d = i.hotel.date ? new Date(i.hotel.date) : null;
+    rows.push({ hotel:i.hotel.name, region:i.hotel.region, license:i.hotel.license, last_inspection:i.hotel.date, days_since:d?Math.floor((today-d)/86400000):'', score:Math.round(s.score), reason });
+  });
+  return rowsToCSV(rows);
+};
+
+// ===== 9. Corrective Action Tracker =====
+REPORT_RENDERERS.corrective = function(){
+  const list = scopedInspections();
+  const withCorr = list.filter(i => i.findings && i.findings.correction && i.findings.correction.trim());
+  if (!withCorr.length) return emptyReport('No corrective notes logged');
+  return `
+    <div class="report-section">
+      <h3>Corrective notes by hotel</h3>
+      <div class="desc">${withCorr.length} inspection(s) with logged correction notes from inspectors.</div>
+      ${withCorr.map(i => {
+        const s = i.score || computeScore(i);
+        return `<div style="padding:14px 0; border-bottom:1px solid var(--line)">
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:6px;flex-wrap:wrap">
+            <b style="font-family:var(--serif);font-size:15px">${(i.hotel.name||'Untitled').replace(/</g,'&lt;')}</b>
+            <span class="pill">${i.hotel.date||'—'}</span>
+            ${s.mandFail?'<span class="pill pill-mand">mandatory fail</span>':''}
+            <span class="pill">${Math.round(s.score)}%</span>
+          </div>
+          <div style="font-size:13px;color:var(--ink);white-space:pre-wrap;padding-left:14px;border-left:2px solid var(--warn)">${(i.findings.correction||'').replace(/</g,'&lt;')}</div>
+          ${i.findings.strength ? `<div style="font-size:12px;color:var(--ink-mute);margin-top:8px;padding-left:14px;border-left:2px solid var(--ok)"><b>Strengths:</b> ${(i.findings.strength||'').replace(/</g,'&lt;')}</div>` : ''}
+        </div>`;
+      }).join('')}
+    </div>
+  `;
+};
+REPORT_CSV.corrective = function(){
+  const list = scopedInspections().filter(i => i.findings && i.findings.correction);
+  const rows = list.map(i => ({ hotel:i.hotel.name, date:i.hotel.date, region:i.hotel.region, inspector:i.inspectorName, score:Math.round((i.score&&i.score.score)||0), mandatory_failed:(i.score&&i.score.mandFail)?'yes':'no', correction_notes:i.findings.correction }));
+  return rowsToCSV(rows);
+};
+// ===== 10. Inspector Productivity =====
+REPORT_RENDERERS.inspector = function(){
+  const u = currentUser();
+  if (!u || u.role !== 'admin') return '<div class="empty-report"><div class="ic">◔</div><h3>Admin access required</h3><p style="margin-top:8px;color:var(--ink-mute);font-size:13px">Only admins can view inspector productivity.</p></div>';
+  const users = getUsers().filter(x => x.role === 'inspector' || x.role === 'admin');
+  const byInsp = {};
+  users.forEach(uu => { byInsp[uu.id] = {name:uu.name, region:uu.region, total:0, submitted:0, draft:0, scoreSum:0, eligible:0}; });
+  // Admin view: all inspections, hydrated scores
+  const all = inspections.map(i => (i.score && typeof i.score.score === 'number') ? i : Object.assign({}, i, { score: computeScore(i) }));
+  all.forEach(i => {
+    if (!byInsp[i.userId]) return;
+    byInsp[i.userId].total++;
+    if (i.status === 'draft') byInsp[i.userId].draft++;
+    else {
+      byInsp[i.userId].submitted++;
+      byInsp[i.userId].scoreSum += (i.score&&i.score.score)||0;
+      if (i.score && i.score.star) byInsp[i.userId].eligible++;
+    }
+  });
+  const arr = Object.values(byInsp).sort((a,b) => b.submitted - a.submitted);
+  if (!arr.length || arr.every(a => a.total === 0)) return emptyReport('No inspector activity yet');
+  const maxSubmitted = Math.max(1, ...arr.map(a => a.submitted));
+  const active = arr.filter(a => a.submitted > 0);
+  const totalSubmitted = arr.reduce((a,b)=>a+b.submitted,0);
+  return `
+    <div class="kpi-grid">
+      <div class="kpi"><div class="n">${users.length}</div><div class="l">Inspectors &amp; admins</div></div>
+      <div class="kpi"><div class="n">${active.length}</div><div class="l">Active (≥1 submitted)</div></div>
+      <div class="kpi"><div class="n">${inspections.length}</div><div class="l">Total inspections</div></div>
+      <div class="kpi accent"><div class="n">${totalSubmitted}</div><div class="l">Submitted</div></div>
+    </div>
+    <div class="report-section">
+      <h3>Inspections submitted per inspector</h3>
+      ${arr.filter(a => a.total > 0).map(a => barRow(a.name, a.submitted, maxSubmitted, {fmt:v=>v+' submitted'})).join('') || '<div class="muted" style="font-size:13px">No activity.</div>'}
+    </div>
+    <div class="report-section">
+      <h3>Detailed productivity</h3>
+      <table class="report-table">
+        <thead><tr><th>Inspector</th><th>Region</th><th class="num">Total</th><th class="num">Submitted</th><th class="num">Drafts</th><th class="num">Avg score</th><th class="num">Eligible</th></tr></thead>
+        <tbody>${arr.filter(a => a.total > 0).map(a => `<tr>
+          <td class="nm">${a.name}</td>
+          <td>${a.region||'—'}</td>
+          <td class="num">${a.total}</td>
+          <td class="num">${a.submitted}</td>
+          <td class="num">${a.draft}</td>
+          <td class="num">${a.submitted?Math.round(a.scoreSum/a.submitted)+'%':'—'}</td>
+          <td class="num">${a.eligible}</td>
+        </tr>`).join('') || '<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--ink-mute)">No activity.</td></tr>'}</tbody>
+      </table>
+    </div>
+    <div class="report-section">
+      <h3>Decision scenario · workload balance</h3>
+      <div style="font-size:13.5px;line-height:1.7">
+        ${(() => {
+          if (active.length < 2) return '<p>Not enough active inspectors to compare workload.</p>';
+          const top = active[0], bot = active[active.length-1];
+          const ratio = top.submitted / Math.max(1, bot.submitted);
+          return `<p>Top inspector <b>${top.name}</b> has submitted <b>${top.submitted}</b>; lowest active <b>${bot.name}</b> has <b>${bot.submitted}</b>.</p>
+                  <p style="margin-top:8px">${ratio > 3 ? 'Significant workload imbalance — consider redistributing the inspection calendar across regions.':'Workload is reasonably balanced.'}</p>`;
+        })()}
+      </div>
+    </div>
+  `;
+};
+REPORT_CSV.inspector = function(){
+  const users = getUsers();
+  const byInsp = {};
+  users.forEach(uu => { byInsp[uu.id] = {inspector:uu.name, region:uu.region, total:0, submitted:0, drafts:0, avg_score:0, eligible:0}; });
+  const all = inspections.map(i => (i.score && typeof i.score.score === 'number') ? i : Object.assign({}, i, { score: computeScore(i) }));
+  all.forEach(i => {
+    if (!byInsp[i.userId]) return;
+    byInsp[i.userId].total++;
+    if (i.status === 'draft') byInsp[i.userId].drafts++;
+    else {
+      byInsp[i.userId].submitted++;
+      byInsp[i.userId].avg_score += (i.score&&i.score.score)||0;
+      if (i.score && i.score.star) byInsp[i.userId].eligible++;
+    }
+  });
+  const rows = Object.values(byInsp).filter(a => a.total > 0).map(a => ({...a, avg_score: a.submitted?Math.round(a.avg_score/a.submitted):0}));
+  return rowsToCSV(rows);
+};
+
+// ===== wire up controls for picker-driven reports =====
+function wireReportControls(id){
+  if (id === 'certification'){
+    const sel = document.getElementById('rpt_certPicker');
+    if (sel) sel.onchange = renderCertificationMemo;
+  } else if (id === 'history'){
+    const sel = document.getElementById('rpt_histPicker');
+    if (sel) sel.onchange = renderHistoryCard;
+  }
+}
+
 
 // ====================================================================
 //  INIT
