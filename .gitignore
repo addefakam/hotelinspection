@@ -11,3 +11,6 @@ node_modules/
 
 # Local SQLite (legacy from earlier prototyping)
 db/*.db
+
+# Bun lockfile (we use npm + package-lock.json)
+bun.lock
