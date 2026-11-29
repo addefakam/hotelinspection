@@ -186,6 +186,9 @@
   .rbtn[data-r="no"].sel{background:var(--bad); color:#fff; border-color:var(--bad)}
   .rbtn[data-r="na"].sel{background:var(--ink-mute); color:#fff; border-color:var(--ink-mute)}
   .rbtn[data-r="yes"][data-lvlq]{width:auto; padding:0 12px; font-size:12.5px}
+  /* Form 1 value ladders: compact numbered buttons 0 -> row max (5-pt steps) */
+  .rbtn.valbtn{width:34px; height:34px; padding:0; font-size:12px; font-family:var(--mono)}
+  .rbtn.valbtn.sel{background:var(--ok); color:#fff; border-color:var(--ok)}
   .crit-row.lvl-dimmed .crit-text{opacity:.55}
   .crit-row.answered-yes{border-left:3px solid var(--ok)}
   .crit-row.answered-no{border-left:3px solid var(--bad)}
@@ -3068,7 +3071,10 @@ function computeSurveyScore(questions, answers){
         const g = groups[groupKey(q)];
         if (a && a.value === 'yes' && g.picked === null){
           g.picked = q;
-          achieved += q.maxScore;   // weight = 1 in ESA mode
+          // Form 1 ladders store the exact awarded value on the answer; other
+          // level rows award their own indicative score
+          g.awarded = (a.points !== undefined && a.points !== null) ? a.points : (q.maxScore || 0);
+          achieved += g.awarded;
           g.questions.forEach(x => { if (x.id !== q.id) failed.push(x); });
         }
       } else {
@@ -3103,7 +3109,7 @@ function computeSurveyScore(questions, answers){
     });
     Object.values(groups).forEach(g => {
       const s = g.section;
-      if (s === 1 || s === 2){ sec[s].possible += g.max; if (g.picked) sec[s].achieved += g.picked.maxScore; }
+      if (s === 1 || s === 2){ sec[s].possible += g.max; if (g.picked) sec[s].achieved += (g.awarded !== undefined ? g.awarded : g.picked.maxScore); }
     });
     const sectionPct = {
       1: sec[1].possible ? Math.round(sec[1].achieved / sec[1].possible * 10000) / 100 : 0,
@@ -3295,10 +3301,12 @@ function startConfiguredAssessment(hotelId){
 // Render the star-specific survey for a v3 assessment
 // ====================================================================
 //  ESA SURVEY RENDERER — ES 3808-1:2014 evaluation forms.
-//  Level groups render as ONE row with level buttons 1..6 (pick the level
-//  that applies — its indicative score is earned). Additional items are
-//  yes/no rows worth their printed points. Entry requirements are a
-//  mandatory gate section shown first.
+//  Every level record renders as its own row; picking a level earns its
+//  indicative score. Form 1 goes further: each of its six level rows
+//  carries a ladder of value buttons (0 -> row max in 5-pt steps) so the
+//  inspector can award an exact value, not just the row maximum.
+//  Additional items are yes/no rows worth their printed points. Entry
+//  requirements are a mandatory gate section shown first.
 // ====================================================================
 function esaGroupKey(q){ return 'f' + q.formNo + '|' + (q.title || ''); }
 
@@ -3358,26 +3366,40 @@ function renderEsaSurveyForm(insp, snap, disabled){
       // every record has its indicative score; resolve from either field so
       // old frozen snapshots (no `points`) render the same as new ones
       const pts = q.points !== undefined && q.points !== null ? q.points : q.maxScore;
+      // exact value awarded on this row (Form 1 ladders; = pts for fixed rows)
+      const pickedPts = (a.value === 'yes' && a.points !== undefined && a.points !== null) ? a.points : pts;
       // Form 0 is a pass/fail gate — no points chip; Form 1 level buttons
       // carry their rubric value (25/20/15/10/5/0) and the description panel
       const scoreChip = isEntry
         ? `<span class="pill ${a.value === 'yes' ? 'pill-ok' : 'pill-mand'}" style="white-space:nowrap">${a.value === 'yes' ? 'pass' : 'fail'}</span>`
-        : isLevel
-          ? `<span class="pill" style="white-space:nowrap">${pts} pts</span>`
-          : `<span class="pill" style="white-space:nowrap">${pts !== undefined && pts !== null ? pts + ' pts' : ''}</span>`;
+        : isLevel && q.formNo === 1
+          // Form 1 ladders: once a value is awarded show awarded/max
+          ? `<span class="pill ${a.value==='yes' ? 'pill-ok' : ''}" style="white-space:nowrap">${a.value==='yes' && pickedPts !== pts ? pickedPts + ' / ' + pts + ' pts' : pts + ' pts'}</span>`
+          : isLevel
+            ? `<span class="pill" style="white-space:nowrap">${pts} pts</span>`
+            : `<span class="pill" style="white-space:nowrap">${pts !== undefined && pts !== null ? pts + ' pts' : ''}</span>`;
       // level 1..6 of a group -> the picked level shows its full description
-      const descShown = isPicked ? `<div style="margin-top:4px; padding:8px 10px; background:var(--surface-2); border-left:2px solid var(--gold); border-radius:4px; font-size:11.5px; color:var(--ink)"><b>Selected: level ${q.level} — ${q.levelLabel} · ${pts} pts.</b> ${esc(q.text)}</div>` : '';
+      const descShown = isPicked ? `<div style="margin-top:4px; padding:8px 10px; background:var(--surface-2); border-left:2px solid var(--gold); border-radius:4px; font-size:11.5px; color:var(--ink)"><b>Selected: level ${q.level} — ${q.levelLabel} · ${pickedPts} pts.</b> ${esc(q.text)}</div>` : '';
+      // Form 1: ladder of value buttons 0 -> row max in 5-pt steps (exact award)
+      const isScale = isLevel && q.formNo === 1;
+      const ladder = isScale ? [] : null;
+      if (isScale){
+        const rowMax = q.points;
+        for (let v = rowMax; v >= 0; v -= 5) ladder.push(v);
+      }
       html += `<div class="crit-row ${cls}" data-qid="${q.id}" ${isLevel ? `data-esagroup="${esaGroupKey(q)}"` : ''}>
         <div class="crit-num">${isLevel ? (q.level || '') : nextNo()}</div>
         <div class="crit-text">
           <span class="or" style="${isLevel ? 'font-size:12.5px' : ''}">${esc(q.text)}${mandBadge}${isLevel && q.requirements ? ` <span class="badge badge-mand">mandatory</span>` : ''}</span>
           ${isLevel && q.requirements ? `<span class="en" style="font-style:normal; color:var(--ink-mute); font-size:12px">${esc(q.requirements)}</span>` : ''}
-          ${isLevel ? `<span class="en" style="font-style:normal; font-size:11px; color:var(--ink-dim)">${q.title} · level ${q.level} (${q.levelLabel}) · ${pts} pts — select the one level that applies</span>` : ''}
+          ${isLevel ? `<span class="en" style="font-style:normal; font-size:11px; color:var(--ink-dim)">${q.title} · level ${q.level} (${q.levelLabel}) · max ${pts} pts${isScale ? ' — assign any value in 5-pt steps' : ' — select the one level that applies'}</span>` : ''}
           ${descShown}
         </div>
         <div class="crit-actions">
           ${scoreChip}
-          ${isLevel
+          ${isScale
+            ? ladder.map(v => `<button class="rbtn valbtn ${a.value==='yes' && a.points===v ?'sel':''}" data-r="yes" data-val="${v}" data-lvlq="${q.id}" title="Award ${v} of ${pts} pts for level ${q.level} (${q.levelLabel})"${disabled?' disabled':''}>${v}</button>`).join('')
+            : isLevel
             ? `<button class="rbtn ${isPicked?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="Level ${q.level} — ${q.levelLabel} · ${pts} pts: ${esc(q.text).slice(0,140)}"${disabled?' disabled':''}>${pts}</button>`
             : isEntry
               ? `<button class="rbtn ${a.value==='yes'?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="Pass — requirement met"${disabled?' disabled':''}>✓</button>
@@ -3401,7 +3423,14 @@ function renderEsaSurveyForm(insp, snap, disabled){
         const qid = btn.dataset.lvlq;
         const q = snap.questions.find(x => x.id === qid);
         if (!q) return;
-        if (q.kind === 'level'){
+        if (q.kind === 'level' && q.formNo === 1 && btn.dataset.val !== undefined){
+          // Form 1 ladder: clear the group, select this level row and award
+          // the exact clicked value (0 -> row max in 5-pt steps)
+          const grp = snap.questions.filter(x => x.kind === 'level' && esaGroupKey(x) === esaGroupKey(q));
+          grp.forEach(x => { delete insp.answers[x.id]; });
+          const v = parseInt(btn.dataset.val, 10);
+          insp.answers[qid] = { value: 'yes', points: v, note: (insp.answers[qid]||{}).note || '' };
+        } else if (q.kind === 'level'){
           // selecting a record's level selects that level for its whole group
           const grp = snap.questions.filter(x => x.kind === 'level' && esaGroupKey(x) === esaGroupKey(q));
           grp.forEach(x => { delete insp.answers[x.id]; });
@@ -3705,7 +3734,10 @@ function renderReviewBody(insp){
             const isLevel = q.kind === 'level';
             const chip = a.value === 'yes' ? (isLevel ? `<span class="ans-chip ans-yes">LEVEL ${q.level} · ${q.levelLabel}</span>` : '<span class="ans-chip ans-yes">YES</span>') : a.value === 'no' ? '<span class="ans-chip ans-no">NO</span>' : a.value === 'na' ? '<span class="ans-chip ans-na">N/A</span>' : '<span class="ans-chip ans-un">—</span>';
             const qpts = q.points !== undefined && q.points !== null ? q.points : q.maxScore;
-            const ptsShown = a.value === 'yes' ? qpts + ' pts' : a.value === 'no' ? '0 pts' : '—';
+            // Form 1 ladders: show the exact awarded value, not the row max
+            const ptsShown = a.value === 'yes'
+              ? ((a.points !== undefined && a.points !== null && a.points !== qpts) ? a.points + ' / ' + qpts + ' pts' : qpts + ' pts')
+              : a.value === 'no' ? '0 pts' : '—';
             return `<div style="display:grid; grid-template-columns:44px minmax(200px,1fr) auto 100px; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); font-size:13px; align-items:start">
               <div style="font-family:var(--mono); font-size:11px; color:var(--ink-dim)">${isLevel ? 'lvl ' + (q.level||'') : q.kind === 'entry' ? 'E' : q.kind === 'record' ? 'R' : 'A'}</div>
               <div><div>${q.text}${q.mandatory || q.kind === 'entry' ? ' <span class="badge badge-mand">mandatory</span>' : ''}</div>${a.note ? `<div style="font-size:11.5px; color:var(--ink-mute); margin-top:2px">Note: ${a.note}</div>` : ''}</div>
