@@ -304,6 +304,32 @@
   .gold{color:var(--gold)}
   a{color:var(--accent-deep)}
 
+  /* ==================== INSPECTION FORM SECTIONS ==================== */
+  .form-section{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:18px 20px; margin-bottom:14px}
+  .form-section-title{font-family:var(--serif); font-size:14px; font-weight:700; color:var(--ink); margin-bottom:14px; display:flex; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px solid var(--line); letter-spacing:-.2px}
+  .form-section-title .pill{margin-left:auto}
+  .form-section-title small{font-family:var(--sans); font-size:11px; color:var(--ink-mute); font-weight:400}
+  .docs-grid{display:grid; gap:8px}
+  .doc-row{display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center; padding:10px 14px; background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-xs)}
+  .doc-row:hover{border-color:var(--line-strong)}
+  .doc-label{font-size:13.5px; color:var(--ink)}
+  .doc-label small{display:block; font-size:11px; color:var(--ink-mute); margin-top:1px}
+  .doc-actions{display:flex; gap:4px}
+  .doc-btn{padding:6px 12px; border:1px solid var(--line-strong); border-radius:6px; cursor:pointer; background:var(--bg); color:var(--ink-mute); font-size:12px; font-weight:500; transition:all .12s; font-family:var(--sans)}
+  .doc-btn:hover{border-color:var(--ink-dim); background:var(--surface-2)}
+  .doc-btn.sel-ok{background:rgba(22,163,74,.1); color:var(--ok); border-color:rgba(22,163,74,.4); font-weight:600}
+  .doc-btn.sel-bad{background:rgba(220,38,38,.1); color:var(--bad); border-color:rgba(220,38,38,.4); font-weight:600}
+  .doc-btn.sel-na{background:var(--surface-2); color:var(--ink-mute); border-color:var(--ink-dim); font-weight:600}
+  .doc-summary{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:10px}
+  .doc-summary .ds-item{display:flex; gap:8px; align-items:center; padding:8px 12px; background:var(--bg); border:1px solid var(--line); border-radius:6px; font-size:12.5px}
+  .doc-summary .ds-item .ic{width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0}
+  .doc-summary .ds-item.yes{border-color:rgba(22,163,74,.25)}
+  .doc-summary .ds-item.yes .ic{background:var(--ok); color:#fff}
+  .doc-summary .ds-item.no{border-color:rgba(220,38,38,.25)}
+  .doc-summary .ds-item.no .ic{background:var(--bad); color:#fff}
+  .doc-summary .ds-item.na .ic{background:var(--surface-2); color:var(--ink-dim)}
+  .doc-summary .ds-item.unset .ic{background:var(--surface-2); color:var(--ink-dim)}
+
   /* ==================== REPORTS ==================== */
   .report-cat-label{font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-dim); padding:18px 0 8px; font-weight:600}
   .report-cat-label:first-child{padding-top:0}
@@ -457,7 +483,6 @@
     <button class="btn btn-ghost" data-nav="inspections" onclick="show('inspections')"><span class="ic">≣</span> Inspections</button>
     <button class="btn btn-ghost" data-nav="criteria" onclick="show('criteria')"><span class="ic">⚖</span> Criteria</button>
     <button class="btn btn-ghost" data-nav="reports" onclick="show('reports')"><span class="ic">▤</span> Reports</button>
-    <button class="btn btn-primary" onclick="newInspection()"><span class="ic">+</span> New Inspection</button>
     <div class="nav-section-label" id="adminNavLabel" style="display:none">Administration</div>
     <button class="btn btn-ghost btn-admin" data-nav="admin-overview" onclick="show('admin-overview')" id="navAdminOverview" style="display:none"><span class="ic">◆</span> Overview</button>
     <button class="btn btn-ghost btn-admin" data-nav="admin-users" onclick="show('admin-users')" id="navAdminUsers" style="display:none"><span class="ic">◔</span> Users</button>
@@ -988,7 +1013,18 @@ function newInspection(){
   const u = currentUser();
   const insp = {
     id: uid(), userId: u ? u.id : null, inspectorName: u ? u.name : '',
-    hotel: { name:'', star:1, owner:'', city:'', region:'', license:'', date:new Date().toISOString().slice(0,10), inspector: u?u.name:'' },
+    hotel: {
+      // existing core fields
+      name:'', star:1, owner:'', license:'', city:'', region:'',
+      inspector: u ? u.name : '', date: new Date().toISOString().slice(0,10),
+      // new fields from the inspection header (Tài liệu-0.docx)
+      brandName:'', ownerNationality:'', yearStarted:'',
+      woreda:'', phone:'', fax:'', email:'',
+      roomsSingle:'', roomsDouble:'', roomsSuite:'', roomsPresidential:'',
+      staffTotal:'', staffPermanent:'', staffTemporary:'', staffKey:'', staffSupport:'',
+      inspectionTime:'',
+      docs: {}  // mandatory document checks
+    },
     answers: {}, findings: { strength:'', correction:'' },
     status: 'draft', createdAt: now(), updatedAt: now(), submittedAt: null, score: null
   };
@@ -1013,26 +1049,146 @@ function openInspection(id){
 }
 
 function renderHotelFields(insp){
-  const f = [
-    ['name','Hotel name', 'text'], ['star','Star applied', 'select'],
-    ['owner','Owner / manager', 'text'], ['license','License no.', 'text'],
-    ['city','City', 'text'], ['region','Region', 'text'],
-    ['inspector','Inspector name', 'text'], ['date','Inspection date', 'date']
-  ];
-  const html = f.map(([k,l,t]) => {
-    if (t === 'select'){
-      return `<div class="field"><label>${l}</label><select data-h="${k}">
-        <option value="1" ${insp.hotel.star==1?'selected':''}>1 star</option>
-        <option value="2" ${insp.hotel.star==2?'selected':''}>2 star</option></select></div>`;
+  // All fields from the inspection header (Tài liệu-0.docx) — 22 inputs + 7 mandatory doc checks
+  const sections = [
+    {
+      title: 'Hotel identification',
+      hint: 'Header items 1–4, 7–9',
+      fields: [
+        ['name',          'Hotel name (Maqaa hoteelichaa)',           'text'],
+        ['brandName',     'Brand name / international (Maqaa Addunyaawwaa)', 'text'],
+        ['star',          'Star applied (Sadarkaan Urjiin)',          'select-star'],
+        ['owner',         'Owner / manager (Abbaa Qabeenyaa)',         'text'],
+        ['ownerNationality', 'Owner nationality (Lammi)',             'select-nationality'],
+        ['yearStarted',   'Year service started (Bara tajaajila)',     'number'],
+        ['license',       'Trade license no. (Hayyama daldalaa)',      'text']
+      ]
+    },
+    {
+      title: 'Contact & location',
+      hint: 'Header item 5',
+      fields: [
+        ['city',    'City (Magaalaa)',           'text'],
+        ['woreda',  'Woreda / sub-city (Aanaa)', 'text'],
+        ['region',  'Region (Godina)',           'text'],
+        ['phone',   'Phone (Lakkoofsa bilbilaa)','tel'],
+        ['fax',     'Fax (Faaksii)',             'text'],
+        ['email',   'Email (Imeelii)',           'email']
+      ]
+    },
+    {
+      title: 'Room inventory',
+      hint: 'Header items 10–13',
+      fields: [
+        ['roomsSingle',        'Single rooms (Tokkoo)',         'number'],
+        ['roomsDouble',        'Double rooms (Lama)',           'number'],
+        ['roomsSuite',         'Suites (Suite)',                'number'],
+        ['roomsPresidential',  'Presidential suites (Pirezidaantii)', 'number']
+      ]
+    },
+    {
+      title: 'Staff',
+      hint: 'Header item 6',
+      fields: [
+        ['staffTotal',       'Total staff (Baay\'ina hojjettootaa)',     'number'],
+        ['staffPermanent',   'Permanent staff (Dhaabbataa)',             'number'],
+        ['staffTemporary',   'Temporary staff (Yeroo)',                  'number'],
+        ['staffKey',         'Key staff (Hojiiwwan ijoo)',               'number'],
+        ['staffSupport',     'Support staff (Deeggarsa)',                'number']
+      ]
+    },
+    {
+      title: 'Inspection',
+      hint: 'Header item 9',
+      fields: [
+        ['inspector',       'Inspector name', 'text'],
+        ['date',            'Inspection date (Guyyaa madaallii)', 'date'],
+        ['inspectionTime',  'Inspection time (Sa\'atti)',         'time']
+      ]
     }
-    return `<div class="field"><label>${l}</label><input data-h="${k}" type="${t}" value="${insp.hotel[k]||''}" placeholder="${l}"></div>`;
-  }).join('');
+  ];
+
+  const MANDATORY_DOCS = [
+    ['fire_safety',      'Fire safety certificate',           'Ragaa gama ittisa ibiddaa'],
+    ['hygiene',          'Hygiene / sanitation certificate',   'Ragaa gama qulqullinaatiin'],
+    ['security_system',  'Security / surveillance system',     'Sirna simannaa'],
+    ['trade_license',    'Trade license renewed',              'Hayyamni daldalaa haaromfamee'],
+    ['financial_audit',  'Financial audit (last year)',        'Ragaan gahumsaa bara faayinaansii'],
+    ['tax_vat',          'Tax payer ID + VAT certificate',     'ID kaffalaa gibiraa fi ragaa VAT'],
+    ['plc_legal',        'PLC legal documents & memorandum',   'Barreeffama fi Dambii Qaxarrii Seeraa PLC']
+  ];
+
+  let html = '';
+  sections.forEach(sec => {
+    html += `<div class="form-section">
+      <div class="form-section-title">${sec.title}<small>${sec.hint}</small></div>
+      <div class="field-grid">`;
+    sec.fields.forEach(([k, l, t]) => {
+      if (t === 'select-star'){
+        html += `<div class="field"><label>${l}</label><select data-h="${k}">
+          <option value="1" ${insp.hotel.star==1?'selected':''}>1 star</option>
+          <option value="2" ${insp.hotel.star==2?'selected':''}>2 star</option>
+        </select></div>`;
+      } else if (t === 'select-nationality'){
+        const cur = insp.hotel.ownerNationality || '';
+        html += `<div class="field"><label>${l}</label><select data-h="${k}">
+          <option value="">—</option>
+          <option value="ethiopian" ${cur==='ethiopian'?'selected':''}>Ethiopian (Lammi Itoophiyaa)</option>
+          <option value="foreign"   ${cur==='foreign'?'selected':''}>Foreign national (Lammii biyya alaa)</option>
+          <option value="joint"     ${cur==='joint'?'selected':''}>Joint venture</option>
+        </select></div>`;
+      } else {
+        const val = (insp.hotel[k] !== undefined && insp.hotel[k] !== null) ? insp.hotel[k] : '';
+        html += `<div class="field"><label>${l}</label><input data-h="${k}" type="${t}" value="${val}" placeholder="${l}"></div>`;
+      }
+    });
+    html += `</div></div>`;
+  });
+
+  // Mandatory documents section
+  const docs = insp.hotel.docs || {};
+  html += `<div class="form-section">
+    <div class="form-section-title">Mandatory documents <span class="pill pill-mand">all required · gate</span><small>Header items "Waantoota Dirqama guutamuu qaban"</small></div>
+    <div class="docs-grid">`;
+  MANDATORY_DOCS.forEach(([k, en, or]) => {
+    const cur = docs[k] || '';
+    html += `<div class="doc-row">
+      <div class="doc-label">${en}<small>${or}</small></div>
+      <div class="doc-actions">
+        <button type="button" class="doc-btn ${cur==='yes'?'sel-ok':''}" data-doc="${k}" data-v="yes">✓ Yes</button>
+        <button type="button" class="doc-btn ${cur==='no'?'sel-bad':''}" data-doc="${k}" data-v="no">✕ No</button>
+        <button type="button" class="doc-btn ${cur==='na'?'sel-na':''}" data-doc="${k}" data-v="na">— N/A</button>
+      </div>
+    </div>`;
+  });
+  html += `</div></div>`;
+
   document.getElementById('hotelFields').innerHTML = html;
+
+  // Wire up field inputs / selects
   document.querySelectorAll('[data-h]').forEach(el => {
-    el.oninput = () => {
-      insp.hotel[el.dataset.h] = el.type === 'number' ? +el.value : el.value;
-      if (el.dataset.h === 'name') document.getElementById('formTitle').textContent = el.value || 'New Inspection';
+    const handler = () => {
+      const key = el.dataset.h;
+      const val = el.type === 'number' ? (el.value === '' ? '' : +el.value) : el.value;
+      insp.hotel[key] = val;
+      if (key === 'name') document.getElementById('formTitle').textContent = val || 'New Inspection';
       insp.updatedAt = now(); persist();
+    };
+    el.oninput = handler;
+    if (el.tagName === 'SELECT') el.onchange = handler;
+  });
+
+  // Wire up mandatory doc buttons (three-way toggle)
+  document.querySelectorAll('.doc-btn').forEach(btn => {
+    btn.onclick = () => {
+      if (insp.status !== 'draft'){ toast('Locked: inspection submitted', 'bad'); return; }
+      const key = btn.dataset.doc;
+      const v = btn.dataset.v;
+      if (!insp.hotel.docs) insp.hotel.docs = {};
+      const cur = insp.hotel.docs[key];
+      insp.hotel.docs[key] = cur === v ? null : v;
+      insp.updatedAt = now(); persist();
+      renderHotelFields(insp);
     };
   });
 }
@@ -1717,15 +1873,76 @@ function renderCertificationMemo(){
       <h3>Hotel details</h3>
       <div class="grid grid-2" style="gap:12px">
         <div><div class="card-meta" style="margin-bottom:4px">Hotel</div><div style="font-size:14px;font-weight:600">${insp.hotel.name||'—'}</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">Brand name</div><div style="font-size:14px">${insp.hotel.brandName||'—'}</div></div>
         <div><div class="card-meta" style="margin-bottom:4px">Owner / manager</div><div style="font-size:14px">${insp.hotel.owner||'—'}</div></div>
-        <div><div class="card-meta" style="margin-bottom:4px">City · Region</div><div style="font-size:14px">${insp.hotel.city||'—'} · ${insp.hotel.region||'—'}</div></div>
-        <div><div class="card-meta" style="margin-bottom:4px">License no.</div><div style="font-size:14px">${insp.hotel.license||'—'}</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">Owner nationality</div><div style="font-size:14px;text-transform:capitalize">${insp.hotel.ownerNationality||'—'}</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">Year started</div><div style="font-size:14px">${insp.hotel.yearStarted||'—'}</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">Trade license no.</div><div style="font-size:14px">${insp.hotel.license||'—'}</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">City · Woreda</div><div style="font-size:14px">${insp.hotel.city||'—'}${insp.hotel.woreda?' · '+insp.hotel.woreda:''}</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">Region</div><div style="font-size:14px">${insp.hotel.region||'—'}</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">Phone</div><div style="font-size:14px">${insp.hotel.phone||'—'}</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">Email</div><div style="font-size:14px">${insp.hotel.email||'—'}</div></div>
         <div><div class="card-meta" style="margin-bottom:4px">Star applied</div><div style="font-size:14px">${insp.hotel.star||1} star</div></div>
-        <div><div class="card-meta" style="margin-bottom:4px">Inspection date</div><div style="font-size:14px">${insp.hotel.date||'—'}</div></div>
+        <div><div class="card-meta" style="margin-bottom:4px">Inspection date · time</div><div style="font-size:14px">${insp.hotel.date||'—'}${insp.hotel.inspectionTime?' · '+insp.hotel.inspectionTime:''}</div></div>
         <div><div class="card-meta" style="margin-bottom:4px">Inspector</div><div style="font-size:14px">${insp.inspectorName||insp.hotel.inspector||'—'}</div></div>
         <div><div class="card-meta" style="margin-bottom:4px">Status</div><div style="font-size:14px;text-transform:capitalize">${insp.status}</div></div>
       </div>
     </div>
+    ${(() => {
+      // Room & staff summary if any data present
+      const r = insp.hotel, hasRooms = r.roomsSingle||r.roomsDouble||r.roomsSuite||r.roomsPresidential;
+      const hasStaff = r.staffTotal||r.staffPermanent||r.staffTemporary||r.staffKey||r.staffSupport;
+      if (!hasRooms && !hasStaff) return '';
+      return `<div class="report-section">
+        <h3>Capacity</h3>
+        <div class="grid grid-2" style="gap:14px">
+          ${hasRooms ? `<div>
+            <div class="card-meta" style="margin-bottom:8px">Room inventory</div>
+            <div style="font-size:13px;line-height:1.7">
+              ${r.roomsSingle?`<div>Single: <b>${r.roomsSingle}</b></div>`:''}
+              ${r.roomsDouble?`<div>Double: <b>${r.roomsDouble}</b></div>`:''}
+              ${r.roomsSuite?`<div>Suites: <b>${r.roomsSuite}</b></div>`:''}
+              ${r.roomsPresidential?`<div>Presidential: <b>${r.roomsPresidential}</b></div>`:''}
+            </div>
+          </div>` : ''}
+          ${hasStaff ? `<div>
+            <div class="card-meta" style="margin-bottom:8px">Staff</div>
+            <div style="font-size:13px;line-height:1.7">
+              ${r.staffTotal?`<div>Total: <b>${r.staffTotal}</b></div>`:''}
+              ${r.staffPermanent?`<div>Permanent: <b>${r.staffPermanent}</b></div>`:''}
+              ${r.staffTemporary?`<div>Temporary: <b>${r.staffTemporary}</b></div>`:''}
+              ${r.staffKey?`<div>Key staff: <b>${r.staffKey}</b></div>`:''}
+              ${r.staffSupport?`<div>Support: <b>${r.staffSupport}</b></div>`:''}
+            </div>
+          </div>` : ''}
+        </div>
+      </div>`;
+    })()}
+    ${(() => {
+      // Mandatory documents summary
+      const docs = insp.hotel.docs || {};
+      const DOC_LABELS = {
+        fire_safety: 'Fire safety', hygiene: 'Hygiene', security_system: 'Security system',
+        trade_license: 'Trade license renewed', financial_audit: 'Financial audit',
+        tax_vat: 'Tax/VAT ID', plc_legal: 'PLC legal docs'
+      };
+      const entries = Object.keys(DOC_LABELS);
+      const anySet = entries.some(k => docs[k]);
+      if (!anySet) return '';
+      const missing = entries.filter(k => !docs[k] || docs[k] === 'no');
+      return `<div class="report-section">
+        <h3>Mandatory documents</h3>
+        <div class="doc-summary">
+          ${entries.map(k => {
+            const v = docs[k] || 'unset';
+            const cls = v === 'yes' ? 'yes' : v === 'no' ? 'no' : v === 'na' ? 'na' : 'unset';
+            const ic = v === 'yes' ? '✓' : v === 'no' ? '✕' : v === 'na' ? '—' : '?';
+            return `<div class="ds-item ${cls}"><div class="ic">${ic}</div><div>${DOC_LABELS[k]}</div></div>`;
+          }).join('')}
+        </div>
+        ${missing.length ? `<div style="margin-top:12px; padding:10px 14px; background:rgba(220,38,38,.06); border:1px solid rgba(220,38,38,.2); border-radius:6px; font-size:12.5px; color:var(--bad)"><b>${missing.length}</b> document${missing.length===1?'':'s'} missing or rejected — director must verify before sign-off.</div>` : `<div style="margin-top:12px; padding:10px 14px; background:rgba(22,163,74,.06); border:1px solid rgba(22,163,74,.2); border-radius:6px; font-size:12.5px; color:var(--ok)">All mandatory documents submitted.</div>`}
+      </div>`;
+    })()}
     <div class="report-section">
       <h3>Score breakdown</h3>
       <div class="kpi-grid" style="margin-bottom:0">
