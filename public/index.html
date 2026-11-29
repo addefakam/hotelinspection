@@ -299,6 +299,65 @@
     .editor-crit-label{display:none}
     .editor-section-meta{grid-template-columns:1fr}
   }
+  /* ==================== V3: SURVEY CONFIG / APPROVALS ==================== */
+  /* 9 assessment statuses */
+  .st-submitted_for_review{background:rgba(128,190,255,.12); color:var(--accent-deep)}
+  .st-pending_approval{background:rgba(217,119,6,.1); color:var(--warn); animation:pulse 1.6s infinite}
+  .st-under_warning{background:rgba(217,119,6,.12); color:var(--warn)}
+  .st-corrective_action_required{background:rgba(217,119,6,.16); color:#b45309}
+  .st-reassessment_required{background:rgba(220,38,38,.12); color:var(--bad); animation:pulse 1.3s infinite}
+  .st-compliant{background:rgba(22,163,74,.14); color:var(--ok)}
+
+  /* Import zone */
+  .import-zone{border:2px dashed var(--line-strong); border-radius:var(--radius); padding:26px 20px; text-align:center; background:var(--surface); transition:all .15s; cursor:pointer}
+  .import-zone:hover{border-color:var(--gold); background:rgba(184,134,11,.03)}
+  .import-zone .ic{font-size:30px; color:var(--gold); margin-bottom:8px}
+  .import-zone h4{font-family:var(--serif); font-size:16px; color:var(--ink); font-weight:600; margin-bottom:4px}
+  .import-zone p{font-size:12.5px; color:var(--ink-mute)}
+  .import-file-name{display:flex; align-items:center; gap:8px; justify-content:center; font-size:13px; color:var(--ink); margin-top:12px; padding:8px 12px; background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-xs)}
+  .import-errors{margin-top:16px}
+  .import-errors h5{font-size:12px; text-transform:uppercase; letter-spacing:.5px; color:var(--bad); font-weight:600; margin-bottom:8px}
+  .err-row{display:grid; grid-template-columns:70px 1fr; gap:10px; font-size:12.5px; padding:7px 10px; background:rgba(220,38,38,.05); border:1px solid rgba(220,38,38,.15); border-radius:6px; margin-bottom:6px; color:var(--ink)}
+  .err-row .rw{font-family:var(--mono); color:var(--bad); font-weight:600}
+  .imp-summary{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; margin:16px 0}
+  .imp-sum{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-xs); padding:12px; text-align:center}
+  .imp-sum .n{font-family:var(--serif); font-size:22px; font-weight:700}
+  .imp-sum .l{font-size:10.5px; color:var(--ink-mute); text-transform:uppercase; letter-spacing:.5px; margin-top:3px}
+  .imp-sum.ok .n{color:var(--ok)} .imp-sum.bad .n{color:var(--bad)} .imp-sum.gold .n{color:var(--gold)}
+
+  /* Console tab bar */
+  .console-tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:18px}
+  .console-tabs .chip{padding:7px 14px; border-radius:var(--radius-xs); border:1px solid var(--line-strong); background:var(--bg); color:var(--ink-mute); font-size:13px; font-weight:500; cursor:pointer; transition:all .12s; font-family:var(--sans)}
+  .console-tabs .chip:hover{border-color:var(--ink-dim); color:var(--ink)}
+  .console-tabs .chip.active{background:var(--ink); color:#fff; border-color:var(--ink)}
+
+  /* Question manager rows */
+  .qa-row{display:grid; grid-template-columns:minmax(180px,2.2fr) minmax(120px,1.4fr) 64px 78px 90px 56px 32px; gap:8px; align-items:start; padding:10px 12px; border-bottom:1px solid var(--line)}
+  .qa-row:last-child{border-bottom:none}
+  .qa-row input[type="text"], .qa-row input[type="number"], .qa-row select, .qa-row textarea{width:100%; border:1px solid var(--line); border-radius:6px; padding:6px 8px; font-size:12.5px; font-family:var(--sans); background:var(--bg); color:var(--ink)}
+  .qa-row textarea{resize:vertical; min-height:38px}
+  .qa-row input:focus, .qa-row select:focus, .qa-row textarea:focus{outline:none; border-color:var(--accent-deep)}
+  .qa-head{display:grid; grid-template-columns:minmax(180px,2.2fr) minmax(120px,1.4fr) 64px 78px 90px 56px 32px; gap:8px; padding:6px 12px; font-size:10px; text-transform:uppercase; letter-spacing:.5px; color:var(--ink-dim); font-weight:600; background:var(--surface-2)}
+  @media(max-width:900px){.qa-row, .qa-head{grid-template-columns:1fr 1fr}.qa-head{display:none}}
+
+  /* Threshold editor */
+  .th-star-card{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-sm); padding:18px 20px; margin-bottom:14px}
+  .th-star-card .star-head{display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap}
+  .th-star-card .star-head .st{font-family:var(--serif); font-size:17px; font-weight:700; color:var(--gold)}
+  .th-star-card .star-head .pill{white-space:nowrap}
+  .catmin-row{display:grid; grid-template-columns:1fr 110px 32px; gap:8px; margin-bottom:6px; align-items:center}
+  .catmin-row input, .catmin-row select{border:1px solid var(--line); border-radius:6px; padding:6px 8px; font-size:13px; background:var(--bg); width:100%}
+
+  /* Review modal bits */
+  .review-modal{max-width:900px}
+  .rv-banner{padding:14px 18px; border-radius:var(--radius-sm); margin-bottom:16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; font-size:13.5px}
+  .rv-banner.lock{background:rgba(217,119,6,.06); border:1px solid rgba(217,119,6,.25); color:var(--warn)}
+  .rv-banner.reject{background:rgba(220,38,38,.06); border:1px solid rgba(220,38,38,.25)}
+  .ans-chip{display:inline-block; min-width:34px; text-align:center; padding:2px 8px; border-radius:8px; font-size:11px; font-weight:700}
+  .ans-yes{background:rgba(22,163,74,.12); color:var(--ok)}
+  .ans-no{background:rgba(220,38,38,.12); color:var(--bad)}
+  .ans-na{background:var(--surface-2); color:var(--ink-mute)}
+  .ans-un{background:var(--surface-2); color:var(--ink-dim)}
   .hidden{display:none !important}
   .muted{color:var(--ink-mute)}
   .gold{color:var(--gold)}
@@ -393,6 +452,10 @@
   .hotel-status.st-reassessment_required::before{background:var(--bad); animation:pulse 1.2s infinite}
   .hotel-status.st-rejected{background:rgba(220,38,38,.1); color:var(--bad)}
   .hotel-status.st-rejected::before{background:var(--bad)}
+  .hotel-status.st-compliant{background:rgba(22,163,74,.1); color:var(--ok)}
+  .hotel-status.st-compliant::before{background:var(--ok)}
+  .hotel-status.st-corrective_action_required{background:rgba(217,119,6,.12); color:var(--warn)}
+  .hotel-status.st-corrective_action_required::before{background:var(--warn); animation:pulse 1.6s infinite}
 
   /* Outstanding issues panel (in inspection form and hotel detail) */
   .issues-panel{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-sm); margin-bottom:16px; overflow:hidden}
@@ -594,6 +657,7 @@
     <button class="btn btn-ghost btn-admin" data-nav="admin-overview" onclick="show('admin-overview')" id="navAdminOverview" style="display:none"><span class="ic">◆</span> Overview</button>
     <button class="btn btn-ghost btn-admin" data-nav="admin-users" onclick="show('admin-users')" id="navAdminUsers" style="display:none"><span class="ic">◔</span> Users</button>
     <button class="btn btn-ghost btn-admin" data-nav="admin-criteria" onclick="show('admin-criteria')" id="navAdminCriteria" style="display:none"><span class="ic">✎</span> Criteria Editor</button>
+    <button class="btn btn-ghost btn-admin" data-nav="admin-console" onclick="show('admin-console')" id="navAdminConsole" style="display:none"><span class="ic">⌸</span> System Console</button>
   </nav>
   <div class="sidebar-foot">
     <div class="user-chip" id="userChip">
@@ -690,7 +754,7 @@
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap">
           <button class="btn btn-sm" onclick="saveInspection(true)">Save draft</button>
-          <button class="btn btn-primary btn-sm" onclick="submitInspection()">Submit</button>
+          <button class="btn btn-primary btn-sm" id="formSubmitBtn" onclick="submitInspection()">Submit</button>
         </div>
       </div>
       <div id="criteriaForm"></div>
@@ -843,6 +907,23 @@
       </div>
     </section>
 
+    <!-- SYSTEM ADMIN DASHBOARD (v3) -->
+    <section id="admin-console" class="view">
+      <div class="section-head">
+        <div><h2>System Administration</h2><div class="sub" id="consoleSub">Questionnaire import · weights · thresholds · approvals</div></div>
+      </div>
+      <div class="console-tabs">
+        <button class="chip active" data-ctab="questionnaires" onclick="setConsoleTab('questionnaires')">⇩ Import & Questionnaires</button>
+        <button class="chip" data-ctab="weights" onclick="setConsoleTab('weights')">⚖ Weights & Scoring</button>
+        <button class="chip" data-ctab="thresholds" onclick="setConsoleTab('thresholds')">★ Classification Thresholds</button>
+        <button class="chip" data-ctab="mandatory" onclick="setConsoleTab('mandatory')">! Mandatory Requirements</button>
+        <button class="chip" data-ctab="approvals" onclick="setConsoleTab('approvals')">✓ Approvals <span id="approvalBadge" class="pill pill-mand" style="display:none; margin-left:6px">0</span></button>
+        <button class="chip" data-ctab="compliance" onclick="setConsoleTab('compliance')">◷ Compliance & Warnings</button>
+        <button class="chip" data-ctab="history" onclick="setConsoleTab('history')">▤ Audit & History</button>
+      </div>
+      <div id="consoleBody"></div>
+    </section>
+
   </div>
 </div>
 
@@ -901,6 +982,19 @@
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
       <button class="btn btn-primary" id="modalConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW MODAL (admin approval of assessments) -->
+<div class="modal-bg" id="reviewModal">
+  <div class="modal review-modal">
+    <h3 id="rvTitle">Review assessment</h3>
+    <div id="rvBody" style="max-height:62vh; overflow-y:auto; padding-right:6px"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeReviewModal()">Close</button>
+      <button class="btn btn-danger" id="rvRejectBtn" onclick="adminRejectAssessment()">✕ Reject</button>
+      <button class="btn btn-primary" id="rvApproveBtn" onclick="adminApproveAssessment()">✓ Approve</button>
     </div>
   </div>
 </div>
@@ -1001,7 +1095,7 @@ function showAppShell(){
   // admin nav
   const isAdmin = u.role === 'admin';
   document.getElementById('adminNavLabel').style.display = isAdmin ? '' : 'none';
-  ['navAdminOverview','navAdminUsers','navAdminCriteria'].forEach(id => {
+  ['navAdminOverview','navAdminUsers','navAdminCriteria','navAdminConsole'].forEach(id => {
     document.getElementById(id).style.display = isAdmin ? '' : 'none';
   });
   show('dashboard');
@@ -1141,6 +1235,15 @@ function computeHotelStatus(hotel){
     return 'under_warning';
   }
 
+  // v3: a rejected assessment awaiting correction on the hotel
+  const latestV3 = linked.filter(i => i.questionnaireSnapshot)
+    .sort((a,b) => (b.submittedAt||'').localeCompare(a.submittedAt||''))[0];
+  if (latestV3 && latestV3.status === 'rejected' && !openIssues.length){
+    // admin rejected the assessment itself (data/quality issue) — corrective
+    // action required before the hotel can be reassessed
+    return 'corrective_action_required';
+  }
+
   if (!linked.length){
     // No submitted inspections yet — eligibility for assessment depends
     // on mandatory documents being submitted.
@@ -1158,6 +1261,8 @@ function computeHotelStatus(hotel){
   const score = latest.score || computeScore(latest);
   const hadIssues = (hotel.outstandingIssues || []).some(i => i.status === 'verified');
   if (hadIssues) return 'passed';  // verified resolutions lift the warning
+  // v3 approved assessment that meets its classification thresholds
+  if (latest.status === 'approved' && latest.questionnaireSnapshot && score.eligible) return 'compliant';
   // No prior issues ever → use the latest inspection's score directly
   if (score.mandFail || score.score < 60) return 'rejected';
   return 'passed';
@@ -1250,6 +1355,53 @@ function syncOutstandingIssues(hotel, submittedInspection){
   // inspections on render (that would resurrect verified issues).
   if (!submittedInspection) return;
   const latest = submittedInspection;
+  // v3 engine: failed criteria come from the questionnaire snapshot
+  if (latest.questionnaireSnapshot){
+    const snap = latest.questionnaireSnapshot;
+    const s = computeSurveyScore(snap.questions, latest.answers);
+    const failedKeys = new Set(s.failed.map(f => f.id));
+    const newIssues = [];
+    failedKeys.forEach(qid => {
+      const existingOpen = hotel.outstandingIssues.find(i => i.criterionKey === qid && i.status === 'open');
+      if (existingOpen){
+        existingOpen.reportedInInspectionId = latest.id;
+        existingOpen.reportedAt = latest.submittedAt || now();
+      } else {
+        const existingVerified = hotel.outstandingIssues.find(i => i.criterionKey === qid && i.status === 'verified');
+        if (existingVerified){
+          existingVerified.status = 'open';
+          existingVerified.verifiedBy = null; existingVerified.verifiedByName = null;
+          existingVerified.verifiedAt = null; existingVerified.verifiedInInspectionId = null;
+          existingVerified.reportedInInspectionId = latest.id;
+          existingVerified.reportedAt = latest.submittedAt || now();
+          logAudit(hotel, 'warning_reopened', `Issue [${existingVerified.section}] re-opened — criterion failed again in assessment ${latest.id.slice(0,12)}`);
+        } else {
+          const q = snap.questions.find(x => x.id === qid);
+          newIssues.push({
+            id: issueUid(),
+            criterionKey: qid,
+            section: q ? q.category : '—',
+            criterionText: q ? q.text : '',
+            mandatory: q ? !!q.mandatory : false,
+            severity: q && q.mandatory ? 'mandatory' : 'major',
+            correctiveAction: '',
+            deadline: null,
+            reportedAt: latest.submittedAt || now(),
+            reportedBy: latest.userId,
+            reportedByName: latest.inspectorName,
+            reportedInInspectionId: latest.id,
+            status: 'open',
+            verifiedBy: null, verifiedByName: null, verifiedAt: null, verifiedInInspectionId: null
+          });
+        }
+      }
+    });
+    if (newIssues.length){
+      hotel.outstandingIssues.push(...newIssues);
+      logAudit(hotel, 'warning_added', `${newIssues.length} new outstanding issue${newIssues.length===1?'':'s'} from assessment ${latest.id.slice(0,12)}`);
+    }
+    return;
+  }
   const latestScore = latest.score || computeScore(latest);
   const failedKeys = new Set((latestScore.failedCriteria || []).map(f => f.key));
 
@@ -1419,8 +1571,7 @@ function renderHotelRegistration(hotelData, readOnly){
     sec.fields.forEach(([k,l,t]) => {
       if (t === 'select-star'){
         html += `<div class="field"><label>${l}</label><select data-rh="${k}"${disabled?' disabled':''}>
-          <option value="1" ${hotelData.star==1?'selected':''}>1 star</option>
-          <option value="2" ${hotelData.star==2?'selected':''}>2 star</option>
+          ${[1,2,3,4,5].map(sv => `<option value="${sv}" ${hotelData.star==sv?'selected':''}>${sv} star${sv>1?'s':''}</option>`).join('')}
         </select></div>`;
       } else if (t === 'select-nationality'){
         const cur = hotelData.ownerNationality || '';
@@ -1573,8 +1724,10 @@ function saveHotelModal(){
 const HOTEL_STATUSES = [
   ['all', 'All'],
   ['awaiting_assessment', 'Awaiting assessment'],
+  ['compliant', 'Compliant'],
   ['passed', 'Passed'],
   ['under_warning', 'Under warning'],
+  ['corrective_action_required', 'Corrective action required'],
   ['reassessment_required', 'Reassessment required'],
   ['rejected', 'Rejected'],
   ['registered', 'Registered']
@@ -1772,13 +1925,14 @@ function renderHotelDetailBody(h){
           <thead><tr><th>Date</th><th>Inspector</th><th class="num">Score</th><th>Mandatory</th><th>Star</th><th>Status</th></tr></thead>
           <tbody>${insp.map(i => {
             const s = i.score || computeScore(i);
+            const stLabel = i.questionnaireSnapshot ? (ASSESSMENT_STATUS_LABELS[i.status] || i.status) : i.status;
             return `<tr style="cursor:pointer" onclick="closeHotelDetailModal(); openInspection('${i.id}')">
               <td>${i.hotel && i.hotel.date || '—'}</td>
               <td>${i.inspectorName||'—'}</td>
               <td class="num">${i.status==='draft'?'—':Math.round(s.score)+'%'}</td>
               <td>${s.mandFail?'<span style="color:var(--bad)">FAIL</span>':'<span style="color:var(--ok)">PASS</span>'}</td>
               <td>${s.star?s.star+'★':'—'}</td>
-              <td style="text-transform:capitalize">${i.status}${i.status==='draft'?' (draft)':''}</td>
+              <td style="text-transform:capitalize">${stLabel}${i.status==='draft'?' (draft)':''}</td>
             </tr>`;
           }).join('')}</tbody>
         </table>
@@ -1880,55 +2034,10 @@ function recordCorrectiveAction(hotelId, issueId){
 
 // ====================================================================
 //  Start a new assessment linked to a registered hotel
+//  v3: routes to the configurable questionnaire engine (star-specific)
 // ====================================================================
 function startAssessment(hotelId){
-  const h = findHotel(hotelId);
-  if (!h){ toast('Hotel not found', 'bad'); return; }
-  // Business rule 1: registration must be completed
-  if (h.status === 'registered'){
-    toast('Complete registration (mandatory documents) before starting an assessment', 'bad');
-    openHotelDetail(hotelId);
-    return;
-  }
-  // Business rule 7: rejected hotels — only admin can re-assess
-  if (h.status === 'rejected' && currentUser().role !== 'admin'){
-    toast('Hotel rejected · only an admin can authorise a reassessment', 'bad');
-    return;
-  }
-  const u = currentUser();
-  // Snapshot the hotel data into the inspection (preserves original
-  // registered classification for comparison — business rule 4)
-  const insp = {
-    id: uid(),
-    hotelId: h.id,
-    userId: u ? u.id : null,
-    inspectorName: u ? u.name : (h.hotel.inspector || ''),
-    type: (h.outstandingIssues || []).some(i => i.status === 'open') ? 'followup' : 'initial',
-    previousInspectionId: null,
-    hotel: Object.assign({}, h.hotel, {
-      inspector: u ? u.name : (h.hotel.inspector || ''),
-      date: new Date().toISOString().slice(0,10)
-    }),
-    answers: {},
-    findings: { strength:'', correction:'' },
-    status: 'draft',
-    createdAt: now(),
-    updatedAt: now(),
-    submittedAt: null,
-    approvedAt: null,
-    approvedBy: null,
-    score: null
-  };
-  inspections.unshift(insp);
-  h.inspectionIds = h.inspectionIds || [];
-  h.inspectionIds.unshift(insp.id);
-  persist();
-  saveHotels();
-  logAudit(h, 'assessment_started', `${insp.type} assessment ${insp.id.slice(0,12)} started by ${u ? u.name : '—'}`);
-  openInspection(insp.id);
-  // Show any outstanding issues from previous assessments at the top of the form
-  renderPrevIssuesPanel(h);
-  toast(`${insp.type === 'followup' ? 'Follow-up' : 'Initial'} assessment started for ${h.hotel.name}`, 'ok');
+  startConfiguredAssessment(hotelId);
 }
 
 function renderPrevIssuesPanel(h){
@@ -1978,7 +2087,8 @@ const PAGE_TITLES = {
   reports: ['Reports', 'Decision support analytics from inspection data'],
   'admin-overview': ['System Overview', 'Admin dashboard'],
   'admin-users': ['User Management', 'Create, edit, and manage user accounts'],
-  'admin-criteria': ['Criteria Editor', 'Edit questions, weights, and mandatory flags']
+  'admin-criteria': ['Criteria Editor', 'Edit questions, weights, and mandatory flags'],
+  'admin-console': ['System Administration', 'Questionnaires · weights · thresholds · approvals']
 };
 function show(view){
   const u = currentUser();
@@ -2006,6 +2116,7 @@ function show(view){
   if (view === 'admin-overview') renderAdminOverview();
   if (view === 'admin-users') renderUsersTable();
   if (view === 'admin-criteria') renderCriteriaEditor();
+  if (view === 'admin-console') renderConsole();
 }
 function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); }
 
@@ -2084,6 +2195,28 @@ function openInspection(id){
   const insp = inspections.find(i => i.id === id);
   if (!insp){ toast('Inspection not found', 'bad'); return; }
   show('form');
+  if (insp.questionnaireSnapshot){
+    // v3 configured assessment — star-specific survey with frozen snapshot
+    document.getElementById('formTitle').textContent = insp.hotel.name || 'New Assessment';
+    const snap = insp.questionnaireSnapshot;
+    const stats = { total: snap.questions.length, mand: snap.questions.filter(q=>q.mandatory).length };
+    document.getElementById('formMeta').textContent = `${snap.star}-star questionnaire ${snap.version} · ${stats.total} questions · ${stats.mand} mandatory · status: ${ASSESSMENT_STATUS_LABELS[insp.status] || insp.status}`;
+    renderHotelFields(insp);
+    document.getElementById('criteriaForm').innerHTML = '';
+    renderSurveyForm(insp);
+    document.getElementById('prevIssuesPanel').innerHTML = '';
+    if (insp.hotelId){
+      const h = findHotel(insp.hotelId);
+      if (h) renderPrevIssuesPanel(h);
+    }
+    document.getElementById('fStrength').value = insp.findings.strength || '';
+    document.getElementById('fCorrection').value = insp.findings.correction || '';
+    // Replace submit/delete buttons with v3 actions
+    const actionsBar = document.querySelector('#form .progress-wrap + #criteriaForm + .findings + .score-panel + div');
+    updateSurveyProgress(insp);
+    updateSurveyScore(insp);
+    return;
+  }
   document.getElementById('formTitle').textContent = insp.hotel.name || 'New Inspection';
   document.getElementById('formMeta').textContent = `Criteria set v${getCriteriaVersion()} · ${computeStats(DATA).criteria_total} criteria · status: ${insp.status}`;
   renderHotelFields(insp);
@@ -2390,6 +2523,7 @@ function saveInspection(silent){
 function submitInspection(){
   const insp = inspections.find(i => i.id === currentId);
   if (!insp) return;
+  if (insp.questionnaireSnapshot){ submitSurvey(); return; }  // v3 engine
   const s = computeScore(insp);
   const ansCount = Object.values(insp.answers).filter(a=>a.result).length;
   const total = computeStats(DATA).criteria_total;
@@ -2427,32 +2561,51 @@ function doSubmit(insp, s){
 }
 
 function deleteInspection(){
-  openModal('Delete this inspection?',
+  const insp = inspections.find(i => i.id === currentId);
+  if (!insp) return;
+  if (insp.status === 'approved' || (insp.questionnaireSnapshot && insp.status === 'approved')){
+    toast('Approved assessments are official records and cannot be deleted', 'bad');
+    return;
+  }
+  openModal('Delete this assessment?',
     'This cannot be undone. The draft and all answers will be permanently removed.',
-    () => { inspections = inspections.filter(i => i.id !== currentId); persist(); toast('Inspection deleted', 'ok'); show('inspections'); });
+    () => { inspections = inspections.filter(i => i.id !== currentId); persist(); toast('Assessment deleted', 'ok'); show('inspections'); });
 }
 
 function renderInspList(){
   const u = currentUser();
   const list = u && u.role === 'admin' ? inspections : inspections.filter(i => i.userId === (u && u.id));
-  document.getElementById('inspSub').textContent = u && u.role === 'admin' ? 'All inspections (admin view)' : 'Your drafts, submissions, and certified records';
+  document.getElementById('inspSub').textContent = u && u.role === 'admin' ? 'All assessments (admin view) · review & approve pending submissions' : 'Your drafts, submissions, and certified records';
   const el = document.getElementById('inspList');
   if (!list.length){
-    el.innerHTML = `<div class="empty"><div class="ic">★</div><h3>No inspections yet</h3><p style="margin-top:8px">Click "New Inspection" to begin.</p></div>`;
+    el.innerHTML = `<div class="empty"><div class="ic">★</div><h3>No assessments yet</h3><p style="margin-top:8px">Start one from a registered hotel's card.</p></div>`;
     return;
   }
   el.innerHTML = list.map(i => {
-    const s = i.score || computeScore(i);
-    const sc = i.status === 'draft' ? 'st-draft' : i.status === 'submitted' ? 'st-submitted' : i.status === 'approved' ? 'st-approved' : 'st-rejected';
-    const st = i.status.charAt(0).toUpperCase() + i.status.slice(1);
+    const s = i.score || (i.questionnaireSnapshot ? null : computeScore(i));
+    const isV3 = !!i.questionnaireSnapshot;
+    // 9-status chip for v3, legacy chips otherwise
+    let sc, st;
+    if (isV3){
+      st = ASSESSMENT_STATUS_LABELS[i.status] || i.status;
+      sc = assessmentStatusClass(i.status);
+    } else {
+      sc = i.status === 'draft' ? 'st-draft' : i.status === 'submitted' ? 'st-submitted' : i.status === 'approved' ? 'st-approved' : 'st-rejected';
+      st = i.status.charAt(0).toUpperCase() + i.status.slice(1);
+    }
     const by = u && u.role === 'admin' && i.inspectorName ? ` · ${i.inspectorName}` : '';
-    return `<div class="insp-item" onclick="openInspection('${i.id}')">
+    const starTag = isV3 ? `${i.questionnaireSnapshot.star}★ questionnaire` : `${i.hotel.star||1}★ applied`;
+    const scorePct = i.status === 'draft' ? '—' : Math.round(s ? s.score : (i.score ? i.score.score : 0)) + '%';
+    const adminReview = u && u.role === 'admin' && isV3 && i.status === 'submitted_for_review' ? `<button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); openReviewModal('${i.id}')" title="Review & approve">✓ Review</button>` : '';
+    const reopen = isV3 && i.status === 'rejected' && (u.role === 'admin' || i.userId === u.id) ? `<button class="btn btn-sm" onclick="event.stopPropagation(); reopenRejectedAssessment('${i.id}')" title="Correct and resubmit">↺ Reopen</button>` : '';
+    return `<div class="insp-item" style="grid-template-columns:1fr auto auto auto; gap:10px" onclick="openInspection('${i.id}')">
       <div>
-        <div class="h">${i.hotel.name || 'Untitled inspection'}</div>
-        <div class="m">${i.hotel.city || '—'} · ${i.hotel.star||1}★ applied · ${i.hotel.date||'no date'}${by}</div>
+        <div class="h">${i.hotel.name || 'Untitled assessment'}</div>
+        <div class="m">${i.hotel.city || '—'} · ${starTag} · ${i.hotel.date||'no date'}${by}</div>
       </div>
-      <div class="insp-score">${i.status==='draft'?'—':Math.round(s.score)+'%'}</div>
+      <div class="insp-score">${scorePct}</div>
       <div class="insp-status ${sc}">${st}</div>
+      <div style="display:flex; gap:6px; align-items:center">${adminReview}${reopen}</div>
     </div>`;
   }).join('');
 }
@@ -2765,8 +2918,1163 @@ function exportCriteria(){
 }
 
 // ====================================================================
-//  MODAL + TOAST
+//  V3 SURVEY ENGINE — configurable questionnaire bank (per-star),
+//  bulk CSV import, dynamic survey generation, weighted scoring with
+//  configurable thresholds, admin approval workflow, 9 statuses.
+//  All configuration is DATA (localStorage), never hardcoded.
 // ====================================================================
+const QB_KEY = 'hotelinspection_questionnaire_bank_v3';
+const SYSTEM_LOG_KEY = 'hotelinspection_system_log_v3';
+const STARS = [1,2,3,4,5];
+
+// ---- Questionnaire bank structure: -------------------------------
+// { version, updatedAt, updatedBy,
+//   questionnaires: { "1": {categories:[{name, questions:[{id,text,description,category,star,answerType,maxScore,weight,mandatory,requirements}]}]}, ... "5": {...} },
+//   thresholds: { "1": {minPercent, categoryMinimums:{cat:min}, mandatoryRulesEnabled}, ... },
+//   scoring: { naHandling } }
+
+function defaultQuestionnaireBank(){
+  // Seed a light starter bank derived from the embedded v2.0 criteria for
+  // 1-2 star (migrated by category), empty for 3-5. Admins then import
+  // their official questionnaires via CSV.
+  const bank = { version: 'v3.0', updatedAt: now(), updatedBy: 'system', questionnaires: {}, thresholds: {}, scoring: { naHandling: 'exclude' } };
+  const cats = DATA.sections.slice(0, 8).map(s => ({ name: s.en, questions: s.c.slice(0, 3).map(c => ({ id: 'q-' + Math.random().toString(36).slice(2,9), text: c.e, description: c.o, category: s.en, star: 1, answerType: 'yes_no', maxScore: c.w, weight: c.w, mandatory: !!c.m, requirements: '' })) }));
+  const cats2 = DATA.sections.slice(0, 8).map(s => ({ name: s.en, questions: s.c.slice(0, 3).map(c => ({ id: 'q-' + Math.random().toString(36).slice(2,9), text: c.e, description: c.o, category: s.en, star: 2, answerType: 'yes_no', maxScore: c.w, weight: c.w, mandatory: !!c.m, requirements: '' })) }));
+  bank.questionnaires['1'] = { categories: cats };
+  bank.questionnaires['2'] = { categories: cats2 };
+  [3,4,5].forEach(st => { bank.questionnaires[String(st)] = { categories: [] }; });
+  // Default thresholds (deliberately visible-and-editable, not hardcoded logic):
+  [1,2,3,4,5].forEach(st => {
+    bank.thresholds[String(st)] = {
+      minPercent: st === 1 ? 60 : st === 2 ? 75 : 60 + (st-1)*7.5,
+      categoryMinimums: {},        // {"category name": minPercent}
+      mandatoryRulesEnabled: true  // mandatory questions must pass regardless of score
+    };
+  });
+  return bank;
+}
+
+function getQuestionnaireBank(){
+  let bank = JSON.parse(localStorage.getItem(QB_KEY) || 'null');
+  if (!bank){
+    bank = defaultQuestionnaireBank();
+    localStorage.setItem(QB_KEY, JSON.stringify(bank));
+  }
+  if (!bank.thresholds) bank.thresholds = {};
+  STARS.forEach(st => { if (!bank.thresholds[String(st)]) bank.thresholds[String(st)] = { minPercent: 60, categoryMinimums: {}, mandatoryRulesEnabled: true }; });
+  if (!bank.scoring) bank.scoring = { naHandling: 'exclude' };
+  return bank;
+}
+function saveQuestionnaireBank(bank){
+  const u = currentUser();
+  bank.updatedAt = now();
+  bank.updatedBy = u ? u.name : 'system';
+  localStorage.setItem(QB_KEY, JSON.stringify(bank));
+}
+function systemLog(action, details){
+  const u = currentUser();
+  const log = JSON.parse(localStorage.getItem(SYSTEM_LOG_KEY) || '[]');
+  log.unshift({ at: now(), actorName: u ? u.name : 'system', actorRole: u ? u.role : 'system', action, details });
+  if (log.length > 500) log.length = 500;
+  localStorage.setItem(SYSTEM_LOG_KEY, JSON.stringify(log));
+}
+
+// ---- star questionnaire access helpers ---------------------------
+function getQuestionnaireForStar(star){
+  const bank = getQuestionnaireBank();
+  return bank.questionnaires[String(star)] || { categories: [] };
+}
+function allQuestionsForStar(star){
+  const q = getQuestionnaireForStar(star);
+  return q.categories.flatMap(cat => cat.questions);
+}
+function getQuestionById(id){
+  for (const st of STARS){
+    for (const cat of getQuestionnaireForStar(st).categories){
+      const found = cat.questions.find(q => q.id === id);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+function categoryNamesForStar(star){
+  return getQuestionnaireForStar(star).categories.map(c => c.name);
+}
+
+// ====================================================================
+//  SCORING ENGINE — weighted, driven entirely by questionnaire data
+// ====================================================================
+const ANSWER_VALUE = { 'yes': 1, 'no': 0, 'na': null };
+function computeSurveyScore(questions, answers){
+  // answers: { questionId: {value:'yes'|'no'|'na', note} }
+  let achieved = 0, possible = 0, answeredCount = 0;
+  const failed = [], categoryScores = {};
+  questions.forEach(q => {
+    const a = answers[q.id];
+    if (a && a.value){
+      answeredCount++;
+      const earned = ANSWER_VALUE[a.value] !== null ? ANSWER_VALUE[a.value] * q.maxScore : null;
+      if (earned !== null){
+        const weighted = earned * q.weight;
+        achieved += weighted;
+        possible += q.maxScore * q.weight;
+        if (a.value === 'no') failed.push(q);
+      }
+      // category accumulation only for scored (non-na) answers
+      if (a.value !== 'na'){
+        const cat = q.category || 'Uncategorised';
+        categoryScores[cat] = categoryScores[cat] || { achieved: 0, possible: 0 };
+        categoryScores[cat].achieved += ANSWER_VALUE[a.value] * q.maxScore * q.weight;
+        categoryScores[cat].possible += q.maxScore * q.weight;
+      }
+    }
+  });
+  const totalPossible = questions.reduce((a,q) => a + q.maxScore * q.weight, 0);
+  const compliance = possible ? Math.round((achieved / possible) * 10000) / 100 : 0;
+  const mandatoryFailed = failed.filter(q => q.mandatory);
+  return { achieved, possible, totalPossible, compliance, answeredCount, failed, mandatoryFailed, categoryScores };
+}
+
+function evaluateThresholds(star, scoreResult){
+  const bank = getQuestionnaireBank();
+  const th = bank.thresholds[String(star)] || { minPercent: 60, categoryMinimums: {}, mandatoryRulesEnabled: true };
+  const reasons = [];
+  const meetsOverall = scoreResult.compliance >= th.minPercent;
+  if (!meetsOverall) reasons.push(`Overall compliance ${scoreResult.compliance}% is below the ${star}-star minimum of ${th.minPercent}%`);
+  // category minimums
+  let categoryMinimumsMet = true;
+  const catDetail = [];
+  Object.entries(th.categoryMinimums || {}).forEach(([cat, min]) => {
+    const cs = scoreResult.categoryScores[cat];
+    if (cs && cs.possible > 0){
+      const catPct = Math.round((cs.achieved / cs.possible) * 10000) / 100;
+      const met = catPct >= min;
+      if (!met) categoryMinimumsMet = false;
+      catDetail.push({ category: cat, score: catPct, minimum: min, met });
+      if (!met) reasons.push(`Category "${cat}" scored ${catPct}% — below its ${min}% minimum`);
+    }
+  });
+  // mandatory rules
+  let mandatoryMet = true;
+  if (th.mandatoryRulesEnabled && scoreResult.mandatoryFailed.length){
+    mandatoryMet = false;
+    reasons.push(`${scoreResult.mandatoryFailed.length} mandatory requirement${scoreResult.mandatoryFailed.length===1?'':'s'} failed (must pass regardless of score)`);
+  }
+  const qualifies = meetsOverall && categoryMinimumsMet && mandatoryMet;
+  return { qualifies, meetsOverall, categoryMinimumsMet, mandatoryMet, reasons, catDetail, threshold: th };
+}
+
+// ====================================================================
+//  ASSESSMENT STATUS MODEL (9 statuses) -----------------------------
+// draft | submitted_for_review | pending_approval | approved | rejected
+// | under_warning | corrective_action_required | reassessment_required | compliant
+// ====================================================================
+const ASSESSMENT_STATUS_LABELS = {
+  draft: 'Draft',
+  submitted_for_review: 'Submitted for Review',
+  pending_approval: 'Pending Approval',
+  approved: 'Approved',
+  rejected: 'Rejected',
+  under_warning: 'Under Warning',
+  corrective_action_required: 'Corrective Action Required',
+  reassessment_required: 'Reassessment Required',
+  compliant: 'Compliant'
+};
+function assessmentStatusClass(st){ return 'st-' + String(st || 'draft').replace(/_/g, '_'); }
+function renderAssessmentStatusChip(status){
+  const label = ASSESSMENT_STATUS_LABELS[status] || status;
+  return `<span class="insp-status ${assessmentStatusClass(status)}">${label}</span>`;
+}
+
+// ====================================================================
+//  DYNAMIC SURVEY — v3 assessments snapshot the star questionnaire
+//  so later config changes never alter a completed assessment.
+// ====================================================================
+function startConfiguredAssessment(hotelId){
+  const h = findHotel(hotelId);
+  if (!h){ toast('Hotel not found', 'bad'); return; }
+  if (h.status === 'registered'){
+    toast('Complete registration (mandatory documents) before starting an assessment', 'bad');
+    openHotelDetail(hotelId);
+    return;
+  }
+  if (h.status === 'rejected' && (!currentUser() || currentUser().role !== 'admin')){
+    toast('Hotel rejected · only an admin can authorise a reassessment', 'bad');
+    return;
+  }
+  const declaredStar = h.declaredStar || h.hotel.star || 1;
+  const questions = allQuestionsForStar(declaredStar);
+  if (!questions.length){
+    toast(`No questionnaire configured for ${declaredStar}-star hotels. Ask the System Admin to import one.`, 'bad');
+    return;
+  }
+  const bank = getQuestionnaireBank();
+  const u = currentUser();
+  const insp = {
+    id: uid(), hotelId: h.id,
+    userId: u ? u.id : null, inspectorName: u ? u.name : (h.hotel.inspector || ''),
+    type: (h.outstandingIssues || []).some(i => i.status === 'open') ? 'followup' : 'initial',
+    engine: 'v3',
+    hotel: Object.assign({}, h.hotel, { inspector: u ? u.name : (h.hotel.inspector || ''), date: new Date().toISOString().slice(0,10) }),
+    declaredStar,
+    // questionnaire snapshot — historical assessments remain intact
+    questionnaireSnapshot: {
+      version: bank.version,
+      star: declaredStar,
+      questions: JSON.parse(JSON.stringify(questions)),
+      thresholds: JSON.parse(JSON.stringify(bank.thresholds[String(declaredStar)])),
+      scoring: JSON.parse(JSON.stringify(bank.scoring)),
+      snapshotAt: now()
+    },
+    answers: {}, findings: { strength:'', correction:'' },
+    status: 'draft', createdAt: now(), updatedAt: now(),
+    submittedAt: null, reviewedAt: null, approvedAt: null, approvedBy: null, rejectedBy: null, rejectedAt: null,
+    score: null, approvalHistory: []
+  };
+  inspections.unshift(insp);
+  h.inspectionIds = h.inspectionIds || [];
+  h.inspectionIds.unshift(insp.id);
+  persist(); saveHotels();
+  logAudit(h, 'assessment_started', `v3 configured assessment (${insp.type}) started for ${declaredStar}★ questionnaire ${bank.version}`);
+  openInspection(insp.id);
+  renderPrevIssuesPanel(h);
+  toast(`${insp.type === 'followup' ? 'Follow-up' : 'Initial'} assessment · ${declaredStar}-star questionnaire (${questions.length} questions)`, 'ok');
+}
+
+// Render the star-specific survey for a v3 assessment
+function renderSurveyForm(insp){
+  const snap = insp.questionnaireSnapshot;
+  const disabled = insp.status !== 'draft';
+  let html = `<div class="form-head">
+    <div class="form-head-eyebrow">${snap.star}-star questionnaire · snapshot ${snap.version}</div>
+    <h2>${(insp.hotel.name||'Untitled').replace(/</g,'&lt;')}</h2>
+    <div class="meta">${snap.questions.length} questions · frozen at assessment start — later questionnaire edits do not affect this assessment</div>
+  </div>`;
+  const byCat = {};
+  snap.questions.forEach(q => { (byCat[q.category] = byCat[q.category] || []).push(q); });
+  Object.entries(byCat).forEach(([cat, qs]) => {
+    const mandCount = qs.filter(q => q.mandatory).length;
+    html += `<div class="crit-section">
+      <div class="crit-section-h">
+        <span class="name">${cat}<small>${qs.length} questions${mandCount?` · ${mandCount} mandatory`:''}</small></span>
+      </div>`;
+    qs.forEach((q, i) => {
+      const a = insp.answers[q.id] || {};
+      const cls = a.value ? `answered-${a.value}` : '';
+      const badge = q.mandatory ? `<span class="badge badge-mand">mandatory</span>` : '';
+      const maxLbl = q.maxScore > 1 ? `max ${q.maxScore} pts` : '1 pt';
+      const wLbl = q.weight !== 1 ? `weight ×${q.weight}` : '';
+      if (q.answerType === 'text' || q.answerType === 'number'){
+        const val = (a.value || '') + (a.note || '');
+        html += `<div class="crit-row ${cls}" data-qid="${q.id}">
+          <div class="crit-num">${i+1}</div>
+          <div class="crit-text">
+            <span class="or">${q.text}${badge}</span>
+            ${q.description ? `<span class="en">${q.description}</span>` : ''}
+            ${q.requirements ? `<span class="en" style="font-style:normal; color:var(--ink-mute)">Requirement: ${q.requirements}</span>` : ''}
+            <span class="en" style="font-style:normal; font-size:11px; color:var(--ink-dim)">${maxLbl}${wLbl?' · '+wLbl:''} · answer type: ${q.answerType}</span>
+          </div>
+          <div class="crit-actions" style="align-items:center">
+            <textarea class="crit-note" data-qtext="${q.id}" placeholder="${q.answerType === 'number' ? 'Numeric value' : 'Answer'}..." ${disabled?'disabled':''}>${(a.value||'')}</textarea>
+          </div>
+        </div>`;
+      } else {
+        html += `<div class="crit-row ${cls}" data-qid="${q.id}">
+          <div class="crit-num">${i+1}</div>
+          <div class="crit-text">
+            <span class="or">${q.text}${badge}</span>
+            ${q.description ? `<span class="en">${q.description}</span>` : ''}
+            ${q.requirements ? `<span class="en" style="font-style:normal; color:var(--ink-mute)">Requirement: ${q.requirements}</span>` : ''}
+            <span class="en" style="font-style:normal; font-size:11px; color:var(--ink-dim)">${maxLbl}${wLbl?' · '+wLbl:''} · answer type: ${q.answerType}</span>
+          </div>
+          <div class="crit-actions">
+            <button class="rbtn ${a.value==='yes'?'sel':''}" data-r="yes" title="Yes"${disabled?' disabled':''}>✓</button>
+            <button class="rbtn ${a.value==='no'?'sel':''}" data-r="no" title="No"${disabled?' disabled':''}>✕</button>
+            <button class="rbtn ${a.value==='na'?'sel':''}" data-r="na" title="N/A"${disabled?' disabled':''}>—</button>
+          </div>
+          ${a.value ? `<textarea class="crit-note" data-qnote="${q.id}" placeholder="Inspector note (optional)..." ${disabled?'disabled':''}>${a.note||''}</textarea>` : ''}
+        </div>`;
+      }
+    });
+    html += `</div>`;
+  });
+  document.getElementById('criteriaForm').innerHTML = html;
+  document.querySelectorAll('.crit-row[data-qid]').forEach(row => {
+    const qid = row.dataset.qid;
+    row.querySelectorAll('.rbtn').forEach(btn => {
+      btn.onclick = () => {
+        if (insp.status !== 'draft'){ toast('Locked: assessment submitted', 'bad'); return; }
+        const r = btn.dataset.r;
+        const cur = insp.answers[qid] || {};
+        insp.answers[qid] = { value: cur.value === r ? null : r, note: cur.note || '' };
+        insp.updatedAt = now(); persist();
+        renderSurveyForm(insp); updateSurveyProgress(insp); updateSurveyScore(insp);
+      };
+    });
+    const note = row.querySelector('[data-qnote]');
+    if (note){
+      note.oninput = () => { if (!insp.answers[qid]) insp.answers[qid] = {value:null}; insp.answers[qid].note = note.value; insp.updatedAt = now(); persist(); };
+    }
+    const textAns = row.querySelector('[data-qtext]');
+    if (textAns){
+      textAns.oninput = () => { insp.answers[qid] = insp.answers[qid] || {value:null}; insp.answers[qid].value = textAns.value; insp.updatedAt = now(); persist(); };
+    }
+  });
+}
+
+function updateSurveyProgress(insp){
+  const qs = insp.questionnaireSnapshot.questions;
+  let ans=0, yes=0, no=0, na=0;
+  Object.values(insp.answers).forEach(a => { if (a && a.value){ ans++; if(a.value==='yes')yes++; else if(a.value==='no')no++; else na++; } });
+  const pct = qs.length ? Math.round(ans/qs.length*100) : 0;
+  document.getElementById('pAns').textContent = ans;
+  document.getElementById('pYes').textContent = yes;
+  document.getElementById('pNo').textContent = no;
+  document.getElementById('pNa').textContent = na;
+  document.getElementById('pPct').textContent = pct + '%';
+  document.getElementById('pFill').style.width = pct + '%';
+}
+
+function updateSurveyScore(insp){
+  const snap = insp.questionnaireSnapshot;
+  const s = computeSurveyScore(snap.questions, insp.answers);
+  const ev = evaluateThresholds(snap.star, s);
+  insp.score = { score: s.compliance, mandFail: !!s.mandatoryFailed.length, eligible: ev.qualifies, star: ev.qualifies ? snap.star : null,
+                 yesCnt: Object.values(insp.answers).filter(a=>a&&a.value==='yes').length,
+                 noCnt: Object.values(insp.answers).filter(a=>a&&a.value==='no').length,
+                 naCnt: Object.values(insp.answers).filter(a=>a&&a.value==='na').length,
+                 failedCriteria: s.failed.map(f => ({ key: f.id, section: f.category, text: f.text, mandatory: f.mandatory, weight: f.weight })),
+                 v3: { achieved: s.achieved, possible: s.possible, compliance: s.compliance, thresholdCheck: ev } };
+  persist();
+  document.getElementById('scoreVal').textContent = Math.round(s.compliance);
+  document.getElementById('scoreRing').style.setProperty('--p', s.compliance);
+  let stars = '';
+  for (let i=0;i<5;i++) stars += i < (ev.qualifies ? snap.star : 0) ? '★' : '<span class="off">★</span>';
+  document.getElementById('scoreStars').innerHTML = stars;
+  const v = document.getElementById('scoreVerdict');
+  const vs = document.getElementById('scoreVerdictSub');
+  if (s.mandatoryFailed.length){ v.textContent = 'Not eligible — mandatory requirements failed'; vs.textContent = `${s.mandatoryFailed.length} mandatory requirement${s.mandatoryFailed.length===1?'':'s'} marked No. These must pass regardless of overall score.`; }
+  else if (s.compliance === 0){ v.textContent = 'Not yet scored'; vs.textContent = 'Answer questions to compute a recommendation.'; }
+  else if (ev.qualifies){ v.textContent = `Meets ${snap.star}-star classification thresholds`; vs.textContent = `Compliance ${s.compliance}% ≥ ${snap.thresholds.minPercent}% required minimum. Approval by the System Admin is required before the result becomes official.`; }
+  else { v.textContent = 'Does not meet classification thresholds'; vs.textContent = ev.reasons[0] || 'Below the configured threshold.'; }
+  document.getElementById('scoreBreakdown').innerHTML = `
+    <div class="b"><div class="n">${Math.round(s.compliance)}%</div><div class="l">Compliance</div></div>
+    <div class="b"><div class="n">${s.achieved}/${s.possible}</div><div class="l">Points</div></div>
+    <div class="b"><div class="n">${s.answeredCount}/${snap.questions.length}</div><div class="l">Answered</div></div>
+    <div class="b"><div class="n" style="color:${s.mandatoryFailed.length?'var(--bad)':'var(--ok)'}">${s.mandatoryFailed.length?'FAIL':'PASS'}</div><div class="l">Mandatory</div></div>`;
+}
+
+function submitSurvey(){
+  const insp = inspections.find(i => i.id === currentId);
+  if (!insp || !insp.questionnaireSnapshot) return;
+  const qs = insp.questionnaireSnapshot.questions;
+  const ansCount = Object.values(insp.answers).filter(a => a && a.value).length;
+  if (ansCount === 0){
+    toast('Answer at least one question before submitting', 'bad');
+    return;
+  }
+  if (ansCount < qs.length){
+    openModal('Submit incomplete assessment?',
+      `${ansCount} of ${qs.length} questions answered. Submit anyway? Unanswered questions are excluded from scoring.`,
+      () => doSubmitSurvey(insp));
+    return;
+  }
+  doSubmitSurvey(insp);
+}
+
+function doSubmitSurvey(insp){
+  const snap = insp.questionnaireSnapshot;
+  const s = computeSurveyScore(snap.questions, insp.answers);
+  const ev = evaluateThresholds(snap.star, s);
+  insp.status = 'submitted_for_review';
+  insp.submittedAt = now();
+  insp.score = {
+    score: s.compliance, mandFail: !!s.mandatoryFailed.length, eligible: ev.qualifies,
+    star: ev.qualifies ? snap.star : null,
+    failedCriteria: s.failed.map(f => ({ key: f.id, section: f.category, text: f.text, mandatory: f.mandatory, weight: f.weight })),
+    v3: { achieved: s.achieved, possible: s.possible, compliance: s.compliance, thresholdCheck: ev }
+  };
+  insp.approvalHistory = insp.approvalHistory || [];
+  insp.approvalHistory.unshift({ at: now(), action: 'submitted', actor: insp.inspectorName || 'inspector', comment: `Score ${Math.round(s.compliance)}% · ${s.failed.length} failed criteria` });
+  insp.updatedAt = now(); persist();
+  if (insp.hotelId){
+    const h = findHotel(insp.hotelId);
+    if (h){
+      if (!h.inspectionIds.includes(insp.id)){ h.inspectionIds = h.inspectionIds || []; h.inspectionIds.unshift(insp.id); }
+      logAudit(h, 'assessment_submitted', `v3 score ${Math.round(s.compliance)}% · ${ev.qualifies?'meets':'does not meet'} ${snap.star}★ thresholds · ${s.failed.length} failed criteria · awaiting System Admin approval`);
+      saveHotels();
+    }
+  }
+  toast(`Submitted for review · compliance ${Math.round(s.compliance)}% · pending System Admin approval`, 'ok');
+  show('inspections');
+}
+
+// ====================================================================
+//  ADMIN APPROVAL WORKFLOW
+// ====================================================================
+function openReviewModal(assessmentId){
+  const u = currentUser();
+  if (!u || u.role !== 'admin'){ toast('Admin access required', 'bad'); return; }
+  const insp = inspections.find(i => i.id === assessmentId);
+  if (!insp){ toast('Assessment not found', 'bad'); return; }
+  reviewModalId = assessmentId;
+  renderReviewBody(insp);
+  document.getElementById('reviewModal').classList.add('show');
+}
+let reviewModalId = null;
+function closeReviewModal(){
+  document.getElementById('reviewModal').classList.remove('show');
+  reviewModalId = null;
+}
+
+function renderReviewBody(insp){
+  const snap = insp.questionnaireSnapshot;
+  const s = computeSurveyScore(snap.questions, insp.answers);
+  const ev = evaluateThresholds(snap.star, s);
+  const byCat = {};
+  snap.questions.forEach(q => { (byCat[q.category] = byCat[q.category] || []).push(q); });
+  const h = insp.hotelId ? findHotel(insp.hotelId) : null;
+  const stChip = renderAssessmentStatusChip(insp.status);
+  const readOnly = insp.status !== 'submitted_for_review';
+  document.getElementById('rvTitle').innerHTML = `Review assessment · ${(insp.hotel.name||'Untitled').replace(/</g,'&lt;')} ${stChip}`;
+  document.getElementById('rvApproveBtn').style.display = readOnly ? 'none' : '';
+  document.getElementById('rvRejectBtn').style.display = readOnly ? 'none' : '';
+  document.getElementById('rvBody').innerHTML = `
+    <div class="rv-banner ${readOnly ? (insp.status === 'approved' ? 'lock' : 'reject') : 'lock'}">
+      <b>${insp.status === 'approved' ? 'Official record — approved' : insp.status === 'rejected' ? 'Rejected assessment' : 'Awaiting decision'}</b>
+      ${readOnly ? '<span>·</span><span>' + (insp.approvalHistory[0] ? insp.approvalHistory[0].comment || '' : '') + '</span>' : ''}
+    </div>
+    <div class="kpi-grid" style="margin-bottom:16px">
+      <div class="kpi accent"><div class="n">${Math.round(s.compliance)}%</div><div class="l">Compliance</div></div>
+      <div class="kpi"><div class="n">${s.achieved} / ${s.possible}</div><div class="l">Points (achieved/possible)</div></div>
+      <div class="kpi ${ev.qualifies?'ok':'bad'}"><div class="n">${ev.qualifies ? 'MEETS' : 'FAILS'}</div><div class="l">${snap.star}-star thresholds</div></div>
+      <div class="kpi ${s.mandatoryFailed.length?'bad':'ok'}"><div class="n">${s.mandatoryFailed.length || '0'}</div><div class="l">Mandatory failed</div></div>
+    </div>
+    <div class="report-section" style="margin-bottom:14px">
+      <h3>Threshold evaluation</h3>
+      <div style="font-size:13px; color:var(--ink-mute); margin-bottom:10px">Minimum compliance for ${snap.star}-star: <b style="color:var(--ink)">${snap.thresholds.minPercent}%</b>${snap.thresholds.mandatoryRulesEnabled ? ' · all mandatory requirements must pass' : ''}</div>
+      ${ev.catDetail.length ? `<table class="report-table"><thead><tr><th>Category</th><th class="num">Score</th><th class="num">Minimum</th><th>Met</th></tr></thead>
+        <tbody>${ev.catDetail.map(c => `<tr><td>${c.category}</td><td class="num">${c.score}%</td><td class="num">${c.minimum}%</td><td>${c.met?'<span style="color:var(--ok)">✓</span>':'<span style="color:var(--bad)">✕</span>'}</td></tr>`).join('')}</tbody></table>` : ''}
+      ${ev.reasons.length ? `<div style="margin-top:10px; padding:10px 12px; background:rgba(220,38,38,.06); border:1px solid rgba(220,38,38,.2); border-radius:6px; font-size:12.5px; color:var(--bad)">${ev.reasons.map(r => '• ' + r).join('<br>')}</div>` :
+        '<div style="margin-top:10px; padding:10px 12px; background:rgba(22,163,74,.06); border:1px solid rgba(22,163,74,.2); border-radius:6px; font-size:12.5px; color:var(--ok)">All configured thresholds satisfied.</div>'}
+    </div>
+    <div class="report-section" style="margin-bottom:14px">
+      <h3>Answers (${snap.questions.length} questions · ${snap.star}-star questionnaire ${snap.version})</h3>
+      ${Object.entries(byCat).map(([cat, qs]) => `
+        <div style="margin-bottom:14px">
+          <div class="card-meta" style="margin-bottom:6px">${cat}</div>
+          ${qs.map(q => {
+            const a = insp.answers[q.id] || {};
+            const chip = a.value === 'yes' ? '<span class="ans-chip ans-yes">YES</span>' : a.value === 'no' ? '<span class="ans-chip ans-no">NO</span>' : a.value === 'na' ? '<span class="ans-chip ans-na">N/A</span>' : '<span class="ans-chip ans-un">—</span>';
+            return `<div style="display:grid; grid-template-columns:minmax(200px,1fr) 60px 70px; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); font-size:13px; align-items:start">
+              <div><div>${q.text}${q.mandatory?' <span class="badge badge-mand">mandatory</span>':''}</div>${a.note ? `<div style="font-size:11.5px; color:var(--ink-mute); margin-top:2px">Note: ${a.note}</div>` : ''}</div>
+              <div>${chip}</div>
+              <div style="font-family:var(--mono); font-size:11px; color:var(--ink-mute); text-align:right">${a.value==='yes' ? (q.maxScore*q.weight)+' pts' : a.value==='no' ? '0 pts' : '—'}</div>
+            </div>`;
+          }).join('')}
+        </div>`).join('')}
+    </div>
+    ${s.failed.length ? `<div class="report-section" style="margin-bottom:14px">
+      <h3>Failed criteria (${s.failed.length})</h3>
+      <table class="report-table"><thead><tr><th style="width:60px">Category</th><th>Criterion</th><th>Type</th></tr></thead>
+      <tbody>${s.failed.map(f => `<tr><td><span class="pill">${f.category}</span></td><td>${f.text}</td><td>${f.mandatory?'<span style="color:var(--bad)">mandatory</span>':'<span style="color:var(--ink-mute)">standard</span>'}</td></tr>`).join('')}</tbody></table>
+    </div>` : ''}
+    ${insp.findings && (insp.findings.strength || insp.findings.correction) ? `<div class="report-section" style="margin-bottom:14px">
+      <h3>Evidence & findings</h3>
+      ${insp.findings.strength ? `<div style="margin-bottom:10px"><div class="card-meta" style="color:var(--ok); margin-bottom:4px">Strong points</div><div style="font-size:13px; white-space:pre-wrap">${insp.findings.strength}</div></div>` : ''}
+      ${insp.findings.correction ? `<div><div class="card-meta" style="color:var(--warn); margin-bottom:4px">Points needing correction</div><div style="font-size:13px; white-space:pre-wrap">${insp.findings.correction}</div></div>` : ''}
+    </div>` : ''}
+    <div class="report-section" style="margin-bottom:0">
+      <h3>Decision history</h3>
+      ${(insp.approvalHistory || []).length ? `<div class="audit-log">${insp.approvalHistory.map(e => `
+        <div class="audit-entry"><div class="dot"></div><div class="body">
+          <div><span class="a">${e.action.replace(/_/g,' ')}</span> <span style="color:var(--ink-dim); font-size:11.5px">· ${new Date(e.at).toLocaleString()}</span></div>
+          <div class="d">by ${e.actor}${e.comment ? ' — ' + e.comment : ''}</div>
+        </div></div>`).join('')}</div>` : '<div class="muted" style="font-size:13px">No decisions yet.</div>'}
+      ${h ? `<div style="margin-top:10px; font-size:12px; color:var(--ink-mute)">Hotel: ${h.hotel.name} · ${h.declaredStar}★ declared · current status: ${(h.status||'').replace(/_/g,' ')}</div>` : ''}
+    </div>`;
+}
+
+function adminApproveAssessment(){
+  const u = currentUser();
+  if (!u || u.role !== 'admin'){ toast('Admin access required', 'bad'); return; }
+  const insp = inspections.find(i => i.id === reviewModalId);
+  if (!insp) return;
+  if (insp.status !== 'submitted_for_review'){ toast('Only submitted assessments can be approved', 'bad'); return; }
+  const comment = prompt('Optional approval comment:');
+  if (comment === null) return;
+  const snap = insp.questionnaireSnapshot;
+  const s = computeSurveyScore(snap.questions, insp.answers);
+  const ev = evaluateThresholds(snap.star, s);
+  insp.status = 'approved';
+  insp.approvedAt = now(); insp.approvedBy = u.name; insp.reviewedAt = now();
+  insp.approvalHistory.unshift({ at: now(), action: 'approved', actor: u.name, comment: comment.trim() || `Approved · compliance ${Math.round(s.compliance)}%` });
+  insp.updatedAt = now(); persist();
+  const h = insp.hotelId ? findHotel(insp.hotelId) : null;
+  if (h){
+    logAudit(h, 'assessment_approved', `Approved by ${u.name} · compliance ${Math.round(s.compliance)}% · ${ev.qualifies ? 'meets ' + snap.star + '★ classification' : 'does not meet classification thresholds'} — result is now an official inspection record`);
+    syncOutstandingIssues(h, insp);
+    refreshHotelStatus(h);
+    saveHotels();
+  }
+  systemLog('assessment_approved', `${h ? h.hotel.name + ' · ' : ''}compliance ${Math.round(s.compliance)}% · by ${u.name}`);
+  toast('Assessment approved · now an official inspection record', 'ok');
+  renderReviewBody(insp);
+  refreshApprovalBadge();
+  renderInspList();
+}
+
+function adminRejectAssessment(){
+  const u = currentUser();
+  if (!u || u.role !== 'admin'){ toast('Admin access required', 'bad'); return; }
+  const insp = inspections.find(i => i.id === reviewModalId);
+  if (!insp) return;
+  if (insp.status !== 'submitted_for_review'){ toast('Only submitted assessments can be rejected', 'bad'); return; }
+  const reason = prompt('Rejection reason (required):');
+  if (reason === null) return;
+  if (!reason.trim()){ toast('A rejection reason is required', 'bad'); return; }
+  const snap = insp.questionnaireSnapshot;
+  const s = computeSurveyScore(snap.questions, insp.answers);
+  insp.status = 'rejected';
+  insp.rejectedAt = now(); insp.rejectedBy = u.name; insp.reviewedAt = now();
+  insp.approvalHistory.unshift({ at: now(), action: 'rejected', actor: u.name, comment: reason.trim() });
+  insp.updatedAt = now(); persist();
+  const h = insp.hotelId ? findHotel(insp.hotelId) : null;
+  if (h){
+    logAudit(h, 'assessment_rejected', `Rejected by ${u.name}: ${reason.trim()} · returned to inspector ${insp.inspectorName} for correction or reassessment`);
+    refreshHotelStatus(h);
+    saveHotels();
+  }
+  systemLog('assessment_rejected', `${h ? h.hotel.name + ' · ' : ''}reason: ${reason.trim()}`);
+  toast('Assessment rejected · returned to inspector with reason', 'bad');
+  renderReviewBody(insp);
+  refreshApprovalBadge();
+  renderInspList();
+}
+
+// Inspector re-opens a rejected assessment for correction
+function reopenRejectedAssessment(id){
+  const u = currentUser();
+  const insp = inspections.find(i => i.id === id);
+  if (!insp) return;
+  if (insp.status !== 'rejected'){ toast('Only rejected assessments can be reopened', 'bad'); return; }
+  if (u && insp.userId && u.id !== insp.userId && u.role !== 'admin'){ toast('Only the submitting inspector or an admin can reopen this assessment', 'bad'); return; }
+  insp.status = 'draft';
+  insp.approvalHistory.unshift({ at: now(), action: 'reopened_for_correction', actor: u ? u.name : 'inspector', comment: 'Rejected assessment returned to draft for correction / reassessment' });
+  insp.updatedAt = now(); persist();
+  toast('Assessment reopened as draft · correct and resubmit', 'ok');
+  openInspection(id);
+}
+
+function refreshApprovalBadge(){
+  const el = document.getElementById('approvalBadge');
+  if (!el) return;
+  const pending = inspections.filter(i => i.questionnaireSnapshot && i.status === 'submitted_for_review').length;
+  el.textContent = pending;
+  el.style.display = pending ? '' : 'none';
+}
+
+// ====================================================================
+//  BULK QUESTIONNAIRE IMPORT (CSV)
+//  Columns: Question Text, Description, Category, Star Classification,
+//           Answer Type, Maximum Score, Weight, Mandatory, Requirements
+// ====================================================================
+const IMPORT_COLUMNS = [
+  { key: 'Question Text', required: true,  example: 'Does the hotel have a 24-hour reception?' },
+  { key: 'Description', required: false, example: 'Reception desk must be staffed at all hours' },
+  { key: 'Category', required: true,  example: 'Front Office' },
+  { key: 'Star Classification', required: true, example: '1' },
+  { key: 'Answer Type', required: true,  example: 'yes_no' },
+  { key: 'Maximum Score', required: true,  example: '2' },
+  { key: 'Weight', required: true,  example: '2' },
+  { key: 'Mandatory', required: false, example: 'yes / no' },
+  { key: 'Requirements', required: false, example: 'Ethiopian standard ES-2610 clause 4.2' }
+];
+const VALID_ANSWER_TYPES = ['yes_no', 'text', 'number'];
+const IMPORT_TEMP_KEY = 'hotelinspection_import_preview_v3';
+
+function downloadQuestionnaireTemplate(){
+  const header = IMPORT_COLUMNS.map(c => c.key).join(',');
+  const rows = [
+    csvEscape('Does the hotel have a 24-hour reception desk?'),
+    csvEscape('Reception must be staffed at all hours'),
+    csvEscape('Front Office'), '1', 'yes_no', '2', '3', 'yes',
+    csvEscape('ES-2610 clause 4.2')
+  ];
+  const rows2 = [
+    csvEscape('Are all guest rooms equipped with a flat-screen TV?'),
+    csvEscape('At least 32-inch screen with multiple channels'),
+    csvEscape('Guest Bedrooms'), '2', 'yes_no', '2', '1', 'no',
+    csvEscape('')
+  ];
+  const csv = header + '\n' + rows.join(',') + '\n' + rows2.join(',') + '\n';
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'questionnaire-import-template.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  systemLog('template_downloaded', 'CSV import template downloaded');
+  toast('Template downloaded — fill one row per question', 'ok');
+}
+
+function parseCSVLine(line){
+  // RFC4180-ish: quotes with "" escapes, commas
+  const out = [];
+  let cur = '', inQ = false;
+  for (let i = 0; i < line.length; i++){
+    const ch = line[i];
+    if (inQ){
+      if (ch === '"'){
+        if (line[i+1] === '"'){ cur += '"'; i++; }
+        else inQ = false;
+      } else cur += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === ','){ out.push(cur); cur = ''; }
+      else cur += ch;
+    }
+  }
+  out.push(cur);
+  return out.map(s => s.trim());
+}
+
+function handleImportFile(input){
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (!/\.csv$/i.test(file.name)){ toast('Please upload a .csv file (export your Excel sheet as CSV)', 'bad'); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const text = String(reader.result || '');
+    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l.length);
+    if (lines.length < 2){ toast('File is empty or has no data rows', 'bad'); renderImportTab(); return; }
+    const header = parseCSVLine(lines[0]).map(h => h.toLowerCase());
+    const expected = IMPORT_COLUMNS.map(c => c.key.toLowerCase());
+    const missing = expected.filter(k => !header.includes(k));
+    if (missing.length){
+      localStorage.removeItem(IMPORT_TEMP_KEY);
+      renderImportTab({ headerError: `Missing required column(s): ${missing.join(', ')}. Download the template for the exact format.` });
+      return;
+    }
+    const colIdx = expected.map(k => header.indexOf(k));
+    const errors = [];
+    const parsed = [];
+    const seenTexts = {};
+    lines.slice(1).forEach((line, li) => {
+      const rowNo = li + 2; // header = row 1
+      const cells = parseCSVLine(line);
+      const obj = {};
+      expected.forEach((k, ci) => { obj[k] = (cells[colIdx[ci]] || '').trim(); });
+      const rowErrs = [];
+      if (!obj['question text']) rowErrs.push('Question Text is missing');
+      if (!obj['category']) rowErrs.push('Category is missing');
+      const star = parseInt(obj['star classification'], 10);
+      if (obj['star classification'] === '') rowErrs.push('Star Classification is missing');
+      else if (!(star >= 1 && star <= 5)) rowErrs.push(`Star Classification "${obj['star classification']}" invalid — must be 1, 2, 3, 4 or 5`);
+      if (!obj['answer type']) rowErrs.push('Answer Type is missing');
+      else if (!VALID_ANSWER_TYPES.includes(obj['answer type'].toLowerCase())) rowErrs.push(`Answer Type "${obj['answer type']}" invalid — must be yes_no, text or number`);
+      const maxScore = parseFloat(obj['maximum score']);
+      if (obj['maximum score'] === '') rowErrs.push('Maximum Score is missing');
+      else if (isNaN(maxScore) || maxScore <= 0) rowErrs.push(`Maximum Score "${obj['maximum score']}" invalid — must be a positive number`);
+      const weight = parseFloat(obj['weight']);
+      if (obj['weight'] === '') rowErrs.push('Weight is missing');
+      else if (isNaN(weight) || weight <= 0) rowErrs.push(`Weight "${obj['weight']}" invalid — must be a positive number`);
+      const mand = (obj['mandatory'] || '').toLowerCase();
+      if (mand && !['yes','no','y','n','true','false'].includes(mand)) rowErrs.push(`Mandatory "${obj['mandatory']}" invalid — must be yes or no`);
+      // duplicate detection (same text + star)
+      if (obj['question text']){
+        const dupeKey = obj['question text'].toLowerCase() + '||' + star;
+        if (seenTexts[dupeKey]) rowErrs.push(`Duplicate question: identical text already on row ${seenTexts[dupeKey]} for the same star classification`);
+        else seenTexts[dupeKey] = rowNo;
+      }
+      if (rowErrs.length) errors.push({ row: rowNo, errors: rowErrs });
+      else parsed.push({
+        text: obj['question text'],
+        description: obj['description'] || '',
+        category: obj['category'],
+        star,
+        answerType: obj['answer type'].toLowerCase(),
+        maxScore, weight,
+        mandatory: ['yes','y','true'].includes(mand),
+        requirements: obj['requirements'] || ''
+      });
+    });
+    localStorage.setItem(IMPORT_TEMP_KEY, JSON.stringify({ fileName: file.name, parsed, errors, at: now() }));
+    renderImportTab();
+    systemLog('import_validated', `${file.name}: ${parsed.length} valid, ${errors.length} error rows`);
+  };
+  reader.readAsText(file);
+}
+
+function confirmImport(){
+  const preview = JSON.parse(localStorage.getItem(IMPORT_TEMP_KEY) || 'null');
+  if (!preview || !preview.parsed.length){ toast('Nothing to import — upload a valid file first', 'bad'); return; }
+  if (preview.errors.length){ toast('Fix the listed errors and re-upload before importing', 'bad'); return; }
+  openModal('Finalize questionnaire import?',
+    `${preview.parsed.length} validated questions will be added to the questionnaire bank (grouped by star classification and category). Existing questions stay in place; duplicates within the file were already rejected. Completed assessments keep their own frozen questionnaire snapshots.`,
+    () => {
+      const bank = getQuestionnaireBank();
+      preview.parsed.forEach(q => {
+        const qn = bank.questionnaires[String(q.star)] = bank.questionnaires[String(q.star)] || { categories: [] };
+        let cat = qn.categories.find(c => c.name.toLowerCase() === q.category.toLowerCase());
+        if (!cat){ cat = { name: q.category, questions: [] }; qn.categories.push(cat); }
+        cat.questions.push({ id: 'q-' + Date.now() + '-' + Math.random().toString(36).slice(2,9), text: q.text, description: q.description, category: q.category, star: q.star, answerType: q.answerType, maxScore: q.maxScore, weight: q.weight, mandatory: q.mandatory, requirements: q.requirements });
+      });
+      saveQuestionnaireBank(bank);
+      systemLog('import_finalized', `${preview.fileName}: ${preview.parsed.length} questions imported across stars ${[...new Set(preview.parsed.map(q=>q.star))].join(', ')}`);
+      localStorage.removeItem(IMPORT_TEMP_KEY);
+      renderImportTab();
+      toast(`${preview.parsed.length} questions imported · questionnaires updated`, 'ok');
+    });
+}
+
+// ====================================================================
+//  SYSTEM ADMIN CONSOLE (tabbed dashboard)
+// ====================================================================
+let consoleTab = 'questionnaires';
+function setConsoleTab(tab){
+  consoleTab = tab;
+  document.querySelectorAll('.console-tabs .chip').forEach(c => c.classList.toggle('active', c.dataset.ctab === tab));
+  renderConsoleBody();
+}
+function renderConsole(){
+  refreshApprovalBadge();
+  renderConsoleBody();
+}
+function renderConsoleBody(){
+  const el = document.getElementById('consoleBody');
+  if (!el) return;
+  if (consoleTab === 'questionnaires') renderImportTab();
+  else if (consoleTab === 'weights') renderWeightsTab();
+  else if (consoleTab === 'thresholds') renderThresholdsTab();
+  else if (consoleTab === 'mandatory') renderMandatoryTab();
+  else if (consoleTab === 'approvals') renderApprovalsTab();
+  else if (consoleTab === 'compliance') renderComplianceTab();
+  else if (consoleTab === 'history') renderHistoryTab();
+}
+
+// ---- Tab: import & questionnaires ----
+function renderImportTab(state){
+  const preview = state && state.headerError ? state : JSON.parse(localStorage.getItem(IMPORT_TEMP_KEY) || 'null');
+  const bank = getQuestionnaireBank();
+  const el = document.getElementById('consoleBody');
+  const starCounts = {};
+  STARS.forEach(st => { starCounts[st] = allQuestionsForStar(st).length; });
+  el.innerHTML = `
+    <div class="report-section">
+      <h3>1 · Download the import template</h3>
+      <div class="desc">CSV template containing the required questionnaire fields: question text, description, category, star classification, answer type, maximum score, weight, and applicable requirements.</div>
+      <button class="btn btn-primary" onclick="downloadQuestionnaireTemplate()">⇩ Download CSV template</button>
+    </div>
+    <div class="report-section">
+      <h3>2 · Upload &amp; validate</h3>
+      <div class="desc">Upload your filled template. The file is validated before anything is saved: missing fields, invalid values, duplicate questions, and incorrect star classifications are reported row by row.</div>
+      <div class="import-zone" onclick="document.getElementById('importFileInput').click()">
+        <div class="ic">⇪</div>
+        <h4>Click to upload the questionnaire CSV</h4>
+        <p>One row per question · questions may target different star classifications in the same file</p>
+      </div>
+      <input type="file" id="importFileInput" accept=".csv,text/csv" class="hidden" onchange="handleImportFile(this)">
+      ${state && state.headerError ? `<div class="import-errors"><h5>File rejected</h5><div class="err-row"><span class="rw">file</span><span>${state.headerError}</span></div></div>` : ''}
+      ${preview ? `
+        <div class="imp-summary">
+          <div class="imp-sum"><div class="n">${preview.parsed.length}</div><div class="l">Valid rows</div></div>
+          <div class="imp-sum ${preview.errors.length ? 'bad' : 'ok'}"><div class="n">${preview.errors.length}</div><div class="l">Error rows</div></div>
+          <div class="imp-sum gold"><div class="n">${[...new Set(preview.parsed.map(q=>q.star))].filter(Boolean).join(' ') || '—'}</div><div class="l">Stars in file</div></div>
+        </div>
+        ${preview.errors.length ? `<div class="import-errors"><h5>Validation errors (${preview.errors.length}) — fix these rows and re-upload</h5>
+          ${preview.errors.map(e => `<div class="err-row"><span class="rw">row ${e.row}</span><span>${e.errors.join(' · ')}</span></div>`).join('')}
+        </div>` : ''}
+        ${!preview.errors.length && preview.parsed.length ? `
+          <div class="report-section" style="margin:14px 0 0">
+            <h3>3 · Preview before import</h3>
+            <div class="desc">${preview.parsed.length} questions grouped by star classification and category. Nothing is saved until you finalize.</div>
+            <div class="table-wrap"><table class="admin-table">
+              <thead><tr><th>Star</th><th>Category</th><th>Question</th><th>Type</th><th class="num">Max score</th><th class="num">Weight</th><th>Mandatory</th></tr></thead>
+              <tbody>${preview.parsed.slice(0, 50).map(q => `<tr>
+                <td><span class="pill">${q.star}★</span></td><td>${q.category}</td><td class="nm">${q.text}</td><td>${q.answerType}</td>
+                <td class="num">${q.maxScore}</td><td class="num">×${q.weight}</td><td>${q.mandatory?'<span style="color:var(--bad)">yes</span>':'no'}</td></tr>`).join('')}
+                ${preview.parsed.length > 50 ? `<tr><td colspan="7" style="color:var(--ink-mute)">… ${preview.parsed.length - 50} more rows</td></tr>` : ''}
+              </tbody></table></div>
+            <div style="margin-top:14px; display:flex; gap:10px; justify-content:flex-end">
+              <button class="btn btn-ghost" onclick="discardImport()">Discard file</button>
+              <button class="btn btn-primary" onclick="confirmImport()">✓ Finalize import (${preview.parsed.length} questions)</button>
+            </div>
+          </div>` : ''}
+      ` : ''}
+    </div>
+    <div class="report-section">
+      <h3>Current questionnaires by star classification</h3>
+      <div class="desc">Each star classification has its own questionnaire. Inspectors see only the questionnaire matching the hotel's declared star.</div>
+      <div class="kpi-grid">
+        ${STARS.map(st => { const qn = getQuestionnaireForStar(st); return `
+          <div class="kpi ${qn.categories.length ? 'accent' : ''}">
+            <div class="n">${starCounts[st]}</div>
+            <div class="l">${st}-star questions · ${qn.categories.length} categories</div>
+          </div>`; }).join('')}
+      </div>
+      ${STARS.map(st => {
+        const qn = getQuestionnaireForStar(st);
+        if (!qn.categories.length) return '';
+        return `<div class="th-star-card">
+          <div class="star-head"><span class="st">${st}-star questionnaire</span><span class="pill">${qn.categories.length} categories</span><span class="pill">${qn.categories.reduce((a,c)=>a+c.questions.length,0)} questions</span></div>
+          ${qn.categories.map((c, ci) => `
+            <div style="margin-bottom:8px">
+              <div style="font-size:13px; font-weight:600; color:var(--ink)">${c.name} <span class="pill" style="margin-left:4px">${c.questions.length} questions</span></div>
+              <div style="font-size:12px; color:var(--ink-mute); margin-top:2px">${c.questions.slice(0,2).map(q => q.text.length > 60 ? q.text.slice(0,60)+'…' : q.text).join(' · ') || '—'}</div>
+            </div>`).join('')}
+        </div>`;
+      }).join('')}
+    </div>`;
+}
+
+function discardImport(){
+  localStorage.removeItem(IMPORT_TEMP_KEY);
+  renderImportTab();
+  toast('Import file discarded', 'ok');
+}
+
+// ---- Tab: weights & scoring ----
+function renderWeightsTab(){
+  const bank = getQuestionnaireBank();
+  const el = document.getElementById('consoleBody');
+  const starSel = weightsTabStar || 1;
+  const qn = getQuestionnaireForStar(starSel);
+  const cats = qn.categories;
+  const totalPossible = cats.reduce((a,c) => a + c.questions.reduce((b,q) => b + q.maxScore * q.weight, 0), 0);
+  el.innerHTML = `
+    <div class="report-section">
+      <h3>Question weights &amp; maximum scores</h3>
+      <div class="desc">Maximum score defines the points a question can earn; weight multiplies its importance in the overall compliance percentage. Both are fully configurable per question, per star classification.</div>
+      <div class="report-controls">
+        <div class="field"><label>Star classification</label>
+          <select onchange="setWeightsTabStar(this.value)">${STARS.map(s => `<option value="${s}" ${s===starSel?'selected':''}>${s}-star</option>`).join('')}</select>
+        </div>
+        <div style="font-size:13px; align-self:end; color:var(--ink-mute)">Total possible points: <b style="color:var(--ink)">${totalPossible}</b> · ${cats.reduce((a,c)=>a+c.questions.length,0)} questions</div>
+      </div>
+      <div class="qa-head"><span>Question</span><span>Category</span><span>Max score</span><span>Weight</span><span>Answer type</span><span>Mandatory</span><span></span></div>
+      ${cats.map((c, ci) => `
+        <div style="margin:16px 0">
+          <div style="font-size:13px; font-weight:600; color:var(--ink); margin-bottom:6px">${c.name} <span class="pill" style="margin-left:4px">${c.questions.length} questions</span></div>
+          ${c.questions.map((q, qi) => `
+            <div class="qa-row">
+              <textarea data-wq="${q.id}" rows="2">${q.text}</textarea>
+              <input type="text" data-wcat="${q.id}" value="${(q.category||'').replace(/"/g,'&quot;')}">
+              <input type="number" min="1" step="0.5" data-Wmax="${q.id}" value="${q.maxScore}">
+              <input type="number" min="0.5" step="0.5" data-Ww="${q.id}" value="${q.weight}">
+              <select data-Wtype="${q.id}">${VALID_ANSWER_TYPES.map(t => `<option value="${t}" ${q.answerType===t?'selected':''}>${t}</option>`).join('')}</select>
+              <input type="checkbox" data-Wmand="${q.id}" ${q.mandatory?'checked':''} style="accent-color:var(--bad); width:18px; margin-top:8px">
+              <button class="btn btn-danger btn-sm" style="height:32px" onclick="deleteQuestion('${q.id}')" title="Delete">✕</button>
+            </div>`).join('')}
+          <button class="btn btn-sm" style="margin-top:8px" onclick="addQuestion(${starSel}, ${JSON.stringify(c.name).replace(/"/g,'&quot;')})">+ Add question</button>
+        </div>`).join('') || '<div class="muted" style="font-size:13px">No questions yet for this star — import a questionnaire first.</div>'}
+      <div style="margin-top:16px; display:flex; gap:10px; justify-content:flex-end">
+        <button class="btn btn-primary" onclick="saveWeightsEdits(${starSel})">Save ${starSel}-star questionnaire</button>
+      </div>
+    </div>`;
+  // wire live edits
+  const live = {};
+  document.querySelectorAll('[data-wq],[data-wcat],[data-Wmax],[data-Ww],[data-Wtype],[data-Wmand]').forEach(inp => {
+    const handler = () => { liveEdits[inp.dataset.wq || inp.dataset.wcat || inp.dataset.Wmax || inp.dataset.Ww || inp.dataset.Wtype || inp.dataset.Wmand] = true; };
+    inp.oninput = handler; inp.onchange = handler;
+  });
+}
+let weightsTabStar = 1;
+let liveEdits = {};
+function setWeightsTabStar(st){ weightsTabStar = parseInt(st,10); renderWeightsTab(); }
+
+function saveWeightsEdits(star){
+  const bank = getQuestionnaireBank();
+  const qn = bank.questionnaires[String(star)];
+  if (!qn){ toast('No questionnaire for this star', 'bad'); return; }
+  let updated = 0;
+  qn.categories.forEach(c => c.questions.forEach(q => {
+    const txt = document.querySelector(`[data-wq="${q.id}"]`);
+    const cat = document.querySelector(`[data-wcat="${q.id}"]`);
+    const mx = document.querySelector(`[data-Wmax="${q.id}"]`);
+    const w = document.querySelector(`[data-Ww="${q.id}"]`);
+    const ty = document.querySelector(`[data-Wtype="${q.id}"]`);
+    const md = document.querySelector(`[data-Wmand="${q.id}"]`);
+    if (txt && txt.value.trim()) q.text = txt.value.trim();
+    if (cat && cat.value.trim()) q.category = cat.value.trim();
+    if (mx){ const v = parseFloat(mx.value); if (!isNaN(v) && v > 0) q.maxScore = v; }
+    if (w){ const v = parseFloat(w.value); if (!isNaN(v) && v > 0) q.weight = v; }
+    if (ty) q.answerType = ty.value;
+    if (md) q.mandatory = md.checked;
+    updated++;
+  }));
+  saveQuestionnaireBank(bank);
+  systemLog('questionnaire_edited', `${star}-star questionnaire updated (${updated} questions) — weights, max scores, answer types, mandatory flags`);
+  toast(`${updated} questions saved for ${star}-star`, 'ok');
+  renderWeightsTab();
+}
+
+function deleteQuestion(qid){
+  const q = getQuestionById(qid);
+  openModal('Delete question?', `Remove "${q ? q.text.slice(0,60) : 'this question'}" from the questionnaire? Existing assessments keep their frozen snapshot and are unaffected.`,
+    () => {
+      const bank = getQuestionnaireBank();
+      STARS.forEach(st => {
+        const qn = bank.questionnaires[String(st)];
+        if (!qn) return;
+        qn.categories.forEach(c => { c.questions = c.questions.filter(x => x.id !== qid); });
+        qn.categories = qn.categories.filter(c => c.questions.length);
+      });
+      saveQuestionnaireBank(bank);
+      systemLog('question_deleted', `"${q ? q.text.slice(0,40) : qid}" removed from the questionnaire bank`);
+      toast('Question deleted', 'ok');
+      renderWeightsTab();
+    });
+}
+
+function addQuestion(star, categoryName){
+  const bank = getQuestionnaireBank();
+  const qn = bank.questionnaires[String(star)] = bank.questionnaires[String(star)] || { categories: [] };
+  let cat = qn.categories.find(c => c.name === categoryName);
+  if (!cat){ cat = { name: categoryName, questions: [] }; qn.categories.push(cat); }
+  cat.questions.push({ id: 'q-' + Date.now() + '-' + Math.random().toString(36).slice(2,9), text: 'New question', description: '', category: categoryName, star, answerType: 'yes_no', maxScore: 1, weight: 1, mandatory: false, requirements: '' });
+  saveQuestionnaireBank(bank);
+  systemLog('question_added', `Question added to ${star}-star · ${categoryName}`);
+  renderWeightsTab();
+}
+
+// ---- Tab: thresholds ----
+function renderThresholdsTab(){
+  const bank = getQuestionnaireBank();
+  const el = document.getElementById('consoleBody');
+  const catNames = [...new Set(STARS.flatMap(st => categoryNamesForStar(st)))];
+  el.innerHTML = `
+    <div class="report-section">
+      <h3>Classification thresholds</h3>
+      <div class="desc">Minimum requirements for each star classification. The system compares every assessment against these thresholds to determine whether the hotel meets its classification. Change them whenever official standards change — scoring logic reads these values, nothing is hardcoded.</div>
+      ${STARS.map(st => {
+        const th = bank.thresholds[String(st)];
+        const catMinRows = Object.entries(th.categoryMinimums || {});
+        return `<div class="th-star-card">
+          <div class="star-head"><span class="st">${st}-star</span><span class="pill">classification minimums</span></div>
+          <div class="field-grid">
+            <div class="field"><label>Minimum compliance %</label>
+              <input type="number" min="0" max="100" step="0.5" data-th="${st}" data-thf="minPercent" value="${th.minPercent}">
+            </div>
+            <div class="field" style="align-self:end">
+              <label style="display:flex; gap:8px; align-items:center; text-transform:none; letter-spacing:0"><input type="checkbox" data-th="${st}" data-thf="mandatoryRulesEnabled" ${th.mandatoryRulesEnabled?'checked':''} style="width:16px"> Mandatory requirements must pass regardless of overall score</label>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <div class="card-meta" style="margin-bottom:6px">Minimum required scores for critical categories</div>
+            ${catMinRows.map(([cat, min]) => `
+              <div class="catmin-row">
+                <input type="text" value="${cat}" data-catmin-name="${st}|${cat}" placeholder="Category name">
+                <input type="number" min="0" max="100" value="${min}" data-catmin-val="${st}|${cat}" placeholder="Min %">
+                <button class="btn btn-danger btn-sm" onclick="removeCategoryMinimum(${st}, '${cat.replace(/'/g,"\\'")}')">✕</button>
+              </div>`).join('')}
+            <div class="catmin-row">
+              <select data-catmin-new-name="${st}"><option value="">— Select category —</option>${catNames.map(n => `<option value="${n}">${n}</option>`).join('')}</select>
+              <input type="number" min="0" max="100" placeholder="Min %" data-catmin-new-val="${st}">
+              <button class="btn btn-sm" onclick="addCategoryMinimum(${st})">+ Add</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('')}
+      <div style="display:flex; gap:10px; justify-content:flex-end">
+        <button class="btn btn-primary" onclick="saveThresholdsEdits()">Save thresholds</button>
+      </div>
+    </div>`;
+}
+
+function addCategoryMinimum(star){
+  const nameSel = document.querySelector(`[data-catmin-new-name="${star}"]`);
+  const valInp = document.querySelector(`[data-catmin-new-val="${star}"]`);
+  const cat = nameSel ? nameSel.value : '';
+  const val = valInp ? parseFloat(valInp.value) : NaN;
+  if (!cat){ toast('Choose a category first', 'bad'); return; }
+  if (isNaN(val) || val < 0 || val > 100){ toast('Enter a minimum percentage between 0 and 100', 'bad'); return; }
+  const bank = getQuestionnaireBank();
+  bank.thresholds[String(star)].categoryMinimums = bank.thresholds[String(star)].categoryMinimums || {};
+  bank.thresholds[String(star)].categoryMinimums[cat] = val;
+  saveQuestionnaireBank(bank);
+  systemLog('threshold_changed', `${star}-star: category minimum for "${cat}" set to ${val}%`);
+  renderThresholdsTab();
+}
+function removeCategoryMinimum(star, cat){
+  const bank = getQuestionnaireBank();
+  delete bank.thresholds[String(star)].categoryMinimums[cat];
+  saveQuestionnaireBank(bank);
+  systemLog('threshold_changed', `${star}-star: category minimum for "${cat}" removed`);
+  renderThresholdsTab();
+}
+function saveThresholdsEdits(){
+  const bank = getQuestionnaireBank();
+  STARS.forEach(st => {
+    const th = bank.thresholds[String(st)];
+    const min = document.querySelector(`[data-th="${st}"][data-thf="minPercent"]`);
+    if (min){
+      const v = parseFloat(min.value);
+      if (!isNaN(v) && v >= 0 && v <= 100) th.minPercent = v;
+    }
+    const mand = document.querySelector(`[data-th="${st}"][data-thf="mandatoryRulesEnabled"]`);
+    if (mand) th.mandatoryRulesEnabled = mand.checked;
+    document.querySelectorAll(`[data-catmin-name="${st}|"]`).forEach(() => {}); // no-op; category edits saved via add/remove
+  });
+  saveQuestionnaireBank(bank);
+  systemLog('threshold_changed', `Classification thresholds saved for all stars: ${STARS.map(st => st + '★ ≥ ' + bank.thresholds[String(st)].minPercent + '%').join(' · ')}`);
+  toast('Thresholds saved', 'ok');
+  renderThresholdsTab();
+}
+
+// ---- Tab: mandatory requirements ----
+function renderMandatoryTab(){
+  const el = document.getElementById('consoleBody');
+  const bank = getQuestionnaireBank();
+  const mandByStar = {};
+  STARS.forEach(st => { mandByStar[st] = allQuestionsForStar(st).filter(q => q.mandatory); });
+  const totalMand = STARS.reduce((a, st) => a + mandByStar[st].length, 0);
+  el.innerHTML = `
+    <div class="report-section">
+      <h3>Mandatory inspection requirements</h3>
+      <div class="desc">Mandatory requirements must be fulfilled regardless of the overall score. Manage the flags per question (Weights tab), or toggle the enforcement per star classification here.</div>
+      <div class="imp-summary">
+        <div class="imp-sum gold"><div class="n">${totalMand}</div><div class="l">Total mandatory questions</div></div>
+        ${STARS.map(st => `<div class="imp-sum"><div class="n">${mandByStar[st].length}</div><div class="l">${st}-star</div></div>`).join('')}
+      </div>
+      ${STARS.map(st => {
+        if (!mandByStar[st].length) return '';
+        return `<div class="th-star-card">
+          <div class="star-head"><span class="st">${st}-star mandatory requirements</span>
+            <span class="pill pill-mand">${mandByStar[st].length} questions</span>
+            <label style="margin-left:auto; font-size:12.5px; display:flex; gap:6px; align-items:center; font-weight:400"><input type="checkbox" data-mandtoggle="${st}" ${bank.thresholds[String(st)].mandatoryRulesEnabled?'checked':''}> enforce</label>
+          </div>
+          <table class="admin-table"><thead><tr><th>Question</th><th>Category</th><th class="num">Max score</th><th class="num">Weight</th></tr></thead>
+          <tbody>${mandByStar[st].map(q => `<tr><td class="nm">${q.text}</td><td>${q.category}</td><td class="num">${q.maxScore}</td><td class="num">×${q.weight}</td></tr>`).join('')}</tbody></table>
+        </div>`;
+      }).join('')}
+      <div style="display:flex; gap:10px; justify-content:flex-end">
+        <button class="btn btn-primary" onclick="saveMandatoryToggles()">Save enforcement settings</button>
+      </div>
+    </div>`;
+}
+function saveMandatoryToggles(){
+  const bank = getQuestionnaireBank();
+  STARS.forEach(st => {
+    const cb = document.querySelector(`[data-mandtoggle="${st}"]`);
+    if (cb) bank.thresholds[String(st)].mandatoryRulesEnabled = cb.checked;
+  });
+  saveQuestionnaireBank(bank);
+  systemLog('mandatory_rules_changed', `Mandatory enforcement toggled: ${STARS.map(st => st + '★ ' + (bank.thresholds[String(st)].mandatoryRulesEnabled ? 'on' : 'off')).join(' · ')}`);
+  toast('Mandatory enforcement saved', 'ok');
+  renderMandatoryTab();
+}
+
+// ---- Tab: approvals ----
+function renderApprovalsTab(){
+  const el = document.getElementById('consoleBody');
+  const v3 = inspections.filter(i => i.questionnaireSnapshot);
+  const pending = v3.filter(i => i.status === 'submitted_for_review');
+  const decided = v3.filter(i => ['approved','rejected'].includes(i.status));
+  el.innerHTML = `
+    <div class="report-section">
+      <h3>Pending System Admin approval (${pending.length})</h3>
+      <div class="desc">Submitted assessments awaiting review. Only approved results become official inspection records.</div>
+      ${pending.length ? `<div class="table-wrap"><table class="admin-table">
+        <thead><tr><th>Hotel</th><th>Inspector</th><th class="num">Compliance</th><th>Submitted</th><th style="text-align:right">Actions</th></tr></thead>
+        <tbody>${pending.map(i => {
+          const s = i.score || {};
+          return `<tr>
+            <td class="nm">${(i.hotel.name||'—').replace(/</g,'&lt;')} <span class="pill">${i.questionnaireSnapshot.star}★ questionnaire</span></td>
+            <td>${i.inspectorName||'—'}</td>
+            <td class="num">${Math.round(s.score||0)}%</td>
+            <td style="color:var(--ink-mute); font-size:12px">${new Date(i.submittedAt).toLocaleString()}</td>
+            <td><div class="actions"><button class="btn btn-primary btn-sm" onclick="openReviewModal('${i.id}')">Review →</button></div></td>
+          </tr>`;
+        }).join('')}</tbody></table></div>` : '<div class="muted" style="font-size:13px">No assessments pending approval.</div>'}
+    </div>
+    <div class="report-section">
+      <h3>Decision history (approved &amp; rejected)</h3>
+      ${decided.length ? `<div class="table-wrap"><table class="admin-table">
+        <thead><tr><th>Hotel</th><th>Inspector</th><th class="num">Compliance</th><th>Status</th><th>Decided</th><th>By</th><th>Comment / reason</th></tr></thead>
+        <tbody>${decided.map(i => {
+          const s = i.score || {};
+          const last = (i.approvalHistory||[]).find(e => ['approved','rejected'].includes(e.action)) || {};
+          return `<tr>
+            <td class="nm">${(i.hotel.name||'—').replace(/</g,'&lt;')}</td>
+            <td>${i.inspectorName||'—'}</td>
+            <td class="num">${Math.round(s.score||0)}%</td>
+            <td>${renderAssessmentStatusChip(i.status)}</td>
+            <td style="color:var(--ink-mute); font-size:12px">${last.at ? new Date(last.at).toLocaleDateString() : '—'}</td>
+            <td>${i.approvedBy || i.rejectedBy || '—'}</td>
+            <td style="font-size:12px; color:var(--ink-mute)">${last.comment || '—'}</td>
+          </tr>`;
+        }).join('')}</tbody></table></div>` : '<div class="muted" style="font-size:13px">No decisions yet.</div>'}
+    </div>`;
+}
+
+// ---- Tab: compliance & warnings ----
+function renderComplianceTab(){
+  const el = document.getElementById('consoleBody');
+  const openIssuesAll = [];
+  hotels.forEach(h => (h.outstandingIssues || []).filter(i => i.status === 'open').forEach(i => openIssuesAll.push({ hotel: h.hotel.name, ...i })));
+  const warned = hotels.filter(h => h.status === 'under_warning');
+  const reassess = hotels.filter(h => h.status === 'reassessment_required');
+  el.innerHTML = `
+    <div class="report-section">
+      <h3>Hotel compliance &amp; outstanding warnings</h3>
+      <div class="desc">Unresolved failed criteria remain visible and warnings stay in force until corrective actions have been verified and approved.</div>
+      <div class="imp-summary">
+        <div class="imp-sum warn"><div class="n">${warned.length}</div><div class="l">Under warning</div></div>
+        <div class="imp-sum bad"><div class="n">${reassess.length}</div><div class="l">Reassessment required</div></div>
+        <div class="imp-sum gold"><div class="n">${openIssuesAll.length}</div><div class="l">Open corrective actions</div></div>
+        <div class="imp-sum ok"><div class="n">${hotels.filter(h => h.status === 'compliant' || h.status === 'passed').length}</div><div class="l">Compliant / passed</div></div>
+      </div>
+      ${openIssuesAll.length ? `<div class="table-wrap"><table class="admin-table">
+        <thead><tr><th>Hotel</th><th>Failed criterion</th><th>Type</th><th>Reported</th><th>Deadline</th><th>Corrective action</th><th style="text-align:right">Actions</th></tr></thead>
+        <tbody>${openIssuesAll.map((iss, idx) => `
+          <tr>
+            <td class="nm">${iss.hotel}</td>
+            <td>[${iss.section}] ${iss.criterionText}</td>
+            <td>${iss.mandatory ? '<span style="color:var(--bad)">mandatory</span>' : '<span style="color:var(--ink-mute)">standard</span>'}</td>
+            <td style="font-size:12px; color:var(--ink-mute)">${new Date(iss.reportedAt).toLocaleDateString()}</td>
+            <td style="font-size:12px; ${iss.deadline ? 'color:var(--warn)' : ''}">${iss.deadline ? new Date(iss.deadline).toLocaleDateString() : '—'}</td>
+            <td style="font-size:12px; color:var(--ink-mute)">${iss.correctiveAction || '—'}</td>
+            <td><div class="actions"><button class="btn btn-sm" onclick="recordCorrectiveActionByIssue(${idx})">✎ Record CA</button></div></td>
+          </tr>`).join('')}</tbody></table></div>`
+      : '<div class="muted" style="font-size:13px">No open warnings — all previously-failed criteria have been verified as resolved.</div>'}
+    </div>`;
+}
+function recordCorrectiveActionByIssue(idx){
+  const openIssuesAll = [];
+  hotels.forEach(h => (h.outstandingIssues || []).filter(i => i.status === 'open').forEach(i => openIssuesAll.push({ hotelId: h.id, issueId: i.id, ...i })));
+  const iss = openIssuesAll[idx];
+  if (!iss) return;
+  const action = prompt(`Corrective action for:\n[${iss.section}] ${iss.criterionText}`, iss.correctiveAction || '');
+  if (action === null) return;
+  const h = findHotel(iss.hotelId);
+  const issue = (h.outstandingIssues || []).find(i => i.id === iss.issueId);
+  if (!issue) return;
+  issue.correctiveAction = action.trim();
+  logAudit(h, 'corrective_action_recorded', `Corrective action recorded for [${issue.section}]`);
+  saveHotels();
+  toast('Corrective action recorded', 'ok');
+  renderComplianceTab();
+}
+
+// ---- Tab: audit & history ----
+function renderHistoryTab(){
+  const el = document.getElementById('consoleBody');
+  const log = JSON.parse(localStorage.getItem(SYSTEM_LOG_KEY) || '[]');
+  el.innerHTML = `
+    <div class="report-section">
+      <h3>Administrative audit trail</h3>
+      <div class="desc">Complete log of questionnaire imports, weight and threshold changes, mandatory-rule edits, and approval decisions. Newest first.</div>
+      ${log.length ? `<div class="audit-log">${log.map(e => `
+        <div class="audit-entry"><div class="dot"></div><div class="body">
+          <div><span class="a">${e.action.replace(/_/g,' ')}</span> <span style="color:var(--ink-dim); font-size:11.5px">· ${new Date(e.at).toLocaleString()}</span> <span class="pill" style="margin-left:4px">${e.actorRole||''}</span></div>
+          <div class="d">${e.details || ''} — by ${e.actorName||'system'}</div>
+        </div></div>`).join('')}</div>`
+      : '<div class="muted" style="font-size:13px">No administrative changes recorded yet.</div>'}
+    </div>`;
+}
+
+
 let modalCb = null;
 function openModal(title, body, cb){
   document.getElementById('modalTitle').textContent = title;
@@ -2780,6 +4088,7 @@ document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') c
 document.getElementById('userModal').onclick = e => { if (e.target.id === 'userModal') closeUserModal(); };
 document.getElementById('hotelModal').onclick = e => { if (e.target.id === 'hotelModal') closeHotelModal(); };
 document.getElementById('hotelDetailModal').onclick = e => { if (e.target.id === 'hotelDetailModal') closeHotelDetailModal(); };
+document.getElementById('reviewModal').onclick = e => { if (e.target.id === 'reviewModal') closeReviewModal(); };
 
 let toastT = null;
 function toast(msg, kind){

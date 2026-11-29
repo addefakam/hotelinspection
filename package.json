@@ -1,18 +1,18 @@
 {
   "name": "hotel-inspection-system",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Ethiopian Hotel Star-Rating Inspection System — static front-end + Vercel serverless API on Neon Postgres",
+  "description": "Ethiopian Hotel Star-Rating Inspection System — configurable survey management, bulk questionnaire import, weighted scoring, classification thresholds, and System Admin approval; static front-end + Vercel serverless API on Neon Postgres",
   "type": "module",
   "engines": {
     "node": ">=18"
   },
   "scripts": {
     "dev": "vercel dev",
-    "build": "echo \"Static front-end: no build step needed\" && node --check api/health.js && node --check api/criteria.js && node --check api/inspections.js && echo \"All API functions OK\"",
+    "build": "echo \"Static front-end: no build step needed\" && node --check api/health.js && node --check api/criteria.js && node --check api/inspections.js && node --check api/questionnaires.js && echo \"All API functions OK\"",
     "start": "vercel dev",
     "seed": "node scripts/seed-neon.mjs",
-    "lint": "node --check api/health.js && node --check api/criteria.js && node --check api/inspections.js"
+    "lint": "node --check api/health.js && node --check api/criteria.js && node --check api/inspections.js && node --check api/questionnaires.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^0.9.3"
