@@ -82,7 +82,8 @@ window.ESA_DATA = {
     "Building Exterior",
     "Grounds and Gardens",
     "Parking/Access/Signage/Points of Entry",
-    "Safety and Security"
+    "Safety and Security",
+    "Safety and Security — additional points"
    ]
   },
   {
@@ -108,7 +109,7 @@ window.ESA_DATA = {
     "Lighting/Power/Switches",
     "Mirrors",
     "Spaciousness and Overall Impression",
-    "Wardrobe/Hanging Space/Clothes Hanger"
+    "Wardrobe/Hanging Space/ Clothes Hanger"
    ]
   },
   {
@@ -140,7 +141,7 @@ window.ESA_DATA = {
     "Additional Services",
     "Atmosphere and Ambience",
     "Decoration",
-    "Escalators/Lifts (applies to all premises of 3 floors or more)",
+    "Escalators / Lifts (Applies to all premises of 3 floors or more)",
     "Flooring, ceiling and skirting",
     "Furnishings and fittings",
     "Guest Services",
@@ -162,7 +163,7 @@ window.ESA_DATA = {
     "Decoration",
     "Dinner Presentation",
     "Dinner Quality",
-    "Flooring, ceiling, skirting and cornice",
+    "Flooring, ceiling Skirting and cornice",
     "Furnishings",
     "Lighting",
     "Table Appointments"
@@ -233,10 +234,13 @@ window.ESA_DATA = {
    "name": "Kitchen",
    "section": 2,
    "max_points": 100,
-   "mandatory_notes": "Kitchen shall be located next to the restaurant for all stars",
+   "mandatory_notes": "Kitchin shall be located next to the restaurant for all stars",
    "titles": [
     "Design/Layout",
-    "Kitchen facilities and organization"
+    "Design/Layout — numbered row records",
+    "Kitchen facilities and organization — level 1 records",
+    "Kitchen facilities and organization — level 2 records",
+    "Kitchen facilities and organization — level 3 records"
    ]
   },
   {
@@ -256,7 +260,7 @@ window.ESA_DATA = {
    "name": "Staff Facilities and Training",
    "section": 2,
    "max_points": 160,
-   "mandatory_notes": "Qualified professional with a sufficient years experience in general manager is mandatory",
+   "mandatory_notes": "Qualified professional with a sufficient years experience in general manger is mandatory",
    "titles": [
     "Qualifications",
     "Training/Conditions"
@@ -274,7 +278,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "Modern buildings or good preservation of historical structures. High lighting and visible, indicative, clear and attractive signage directing guests around the entire property. Unique and attention-grabbing architectural features",
+   "text": "Modern buildings or good preservation of historical structures. High lighting and Visible, indicative, clear and attractive signage directing guests around the entire property. Unique and attention grabbing architectural features",
    "mandatory": false,
    "mandatory_note": "Lighting, functional draining system, signing are mandatory for all stars"
   },
@@ -288,7 +292,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 16,
    "max_points": 20,
-   "text": "New buildings — absence of weathering, and an overall clean and 'new' look. Older buildings — paintwork shall be consistently harmonized in form and colour. Visible outbuildings or annexes to be of a similar form, quality external lighting. Visible, indicative, clear signage. Attractive architectural features",
+   "text": "New buildings – absence of weathering, and an overall clean and “new” look. Older buildings –paintwork shall be consistently harmonized in form and colour. Visible outbuildings or annexes to be of a similar form. quality external lighting. Visible, indicative, clear signage. Attractive architectural features.",
    "mandatory": false,
    "mandatory_note": "Lighting, functional draining system, signing are mandatory for all stars"
   },
@@ -302,7 +306,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 12,
    "max_points": 20,
-   "text": "Use of high quality of paint, stone or brickwork, a certain natural weathering could be acceptable. Some additional external features to enhance appearance",
+   "text": "Use of high quality of paint, stone or brickwork, a certain natural weathering could be acceptable. Some additional external features to enhance appearance.",
    "mandatory": false,
    "mandatory_note": "Lighting, functional draining system, signing are mandatory for all stars"
   },
@@ -316,7 +320,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 10,
    "max_points": 20,
-   "text": "External features such as windows, drains, etc. are functional. No obvious structural defects or damage. 'Plain' architectural features shall be acceptable",
+   "text": "External features such as windows, drains, etc. are functional. No obvious structural defects or damage. “Plain” architectural features shall be acceptable.",
    "mandatory": false,
    "mandatory_note": "Lighting, functional draining system, signing are mandatory for all stars"
   },
@@ -330,7 +334,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 8,
    "max_points": 20,
-   "text": "Paintwork shall be well applied and clean. Signage still easily readable",
+   "text": "Paintwork shall be well applied and clean. Signage still easily readable.",
    "mandatory": false,
    "mandatory_note": "Lighting, functional draining system, signing are mandatory for all stars"
   },
@@ -358,7 +362,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Evidence of regular garden service throughout the year — well-tended formal gardens or an attractive 'natural' environment. Tidy, even and well-lit pathways, driveway and entrance. No disorder or rubbish and no evidence of litter. Provision of garden furniture or architectural features appropriate to the nature of the establishment. Very impressive and high quality outdoor garden furniture made of weather-resistant material",
+   "text": "Evidence of regular garden service throughout the year – well tended formal gardens or an attractive “natural” environment. Tidy, even and well-lit pathways, driveway and entrance. No disorder or rubbish and no evidence of litter. Provision of garden furniture or architectural features appropriate to the nature to the establishment. Very impressive and high quality outdoor garden furniture made of weather resistant material.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -372,7 +376,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Pleasant and tidy garden and ground appearance throughout the year. No clutter or disorder and no rubbish and evidence of litter around the service areas. External lighting and good driveway, etc. Even, smooth pathways. No gravel or rough brick pathways. Very attractive design features and high quality garden furniture",
+   "text": "Pleasant and tidy garden and ground appearance throughout the year. No clutter or disorder and no rubbish and evidence of litter around the service areas. External lighting and good driveway etc. Even, smooth pathways. No gravel or rough brick pathways. Very attractive design features and high quality garden furniture.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -400,7 +404,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "No overgrown garden areas close to the establishment (uncluttered access to accommodation entrance). Some attempt to produce a pleasing effect with interesting design. Reasonable level of maintenance of external lighting. Good quality garden furniture",
+   "text": "No overgrown garden areas close to the establishment (uncluttered access to accommodation entrance). Some attempt to produce a pleasing effect with interesting design. Reasonable level of maintenance of external lighting. Good quality garden furniture.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -414,7 +418,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "Gardens and enclosed area around the establishment are kept tidy. Basic garden furniture",
+   "text": "Gardens and enclosed area around the establishment are kept tidy. Basic garden furniture. For discussion",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -428,7 +432,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Neglected and overgrown appearance. Badly surfaced driveway with potholes or puddles. Rubbish and clutter visible. Disorderly appearance. Poor lighting",
+   "text": "Neglected and overgrown appearance. Badly surfaced driveway with potholes or puddles. Rubbish and clutter visible. Disorderly appearance. Poor lighting.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -442,7 +446,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "Valet service and sufficient undercover parking bays in a secure environment close to accommodation. Clear illuminated directional signage. Hard surfaced, well maintained demarcated",
+   "text": "Valet service and sufficient undercover parking bays in a secure environment close to accommodation. Clear illuminated directional signage. Hard surfaced, well maintained demarcated.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -456,7 +460,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 16,
    "max_points": 20,
-   "text": "Parking bays. Canopy over entrance. Separate staff/deliveries entrance. Sufficient hard surfaced demarcated parking bays within secured environment. Sufficiently high lighting and visible, indicative and clear signage between parking and accommodation. Entrance canopy. Separate staff/deliveries entrance",
+   "text": "Parking bays. Canopy over entrance. Separate staff/deliveries entrance. Sufficient hard surfaced demarcated parking bays within secured environment. Sufficiently high lighting and visible, indicative and clear signage between parking and accommodation. Entrance Canopy. Separate staff/deliveries entrance.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -470,7 +474,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 12,
    "max_points": 20,
-   "text": "Lighting between parking area and accommodation. Compacted surfaces",
+   "text": "Lighting between parking area and accommodation. Compacted surfaces.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -484,7 +488,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 10,
    "max_points": 20,
-   "text": "Lighting between parking area and accommodation",
+   "text": "Lighting between parking area and accommodation.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -498,7 +502,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 8,
    "max_points": 20,
-   "text": "Property signage and sufficient parking",
+   "text": "Property signage and sufficient parking.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -512,7 +516,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 20,
-   "text": "Uneven surfaces, potholes, unsafe gravel, etc. No or inadequate signage. Inadequate number of parking space for number of guests",
+   "text": "Uneven surfaces, potholes, unsafe gravel, etc. No or inadequate signage. Inadequate number of parking space for number of guests.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -526,7 +530,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 12,
    "max_points": 12,
-   "text": "All external public pathways must be well lit. Person responsible for safety and security available 24 hours a day. Emergency information, procedures for assistance clearly communicated in English, incorporating pictograms. Intercom, lockable security doors and gates must be present. Controlled access",
+   "text": "All external public pathways must be well lit. Person responsible for safety and security available 24 hours a day. Emergency information, procedures for assistance clearly communicated in English, incorporating pictograms. Intercom, lockable security doors and gates must be present. Controlled access.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -540,7 +544,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 10,
    "max_points": 12,
-   "text": "All external public pathways must be well lit. Person responsible for safety and security on call 24 hours a day. Emergency information, procedures and after-hours contacts for assistance clearly communicated in English, incorporating pictograms. Controlled access",
+   "text": "All external public pathways must be well lit. Person responsible for safety and security on call 24 hours a day. Emergency information, procedures and after hours contacts for assistance clearly communicated in English, incorporating pictograms. Controlled access.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -554,7 +558,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 8,
    "max_points": 12,
-   "text": "All external public pathways must be well lit. Person responsible for safety and security must be contactable for emergency situations. Emergency information, procedures and after-hours contacts for assistance clearly communicated in English, and incorporating pictograms where possible. Security measures (for example alarm systems, burglar bars, where applicable on all doors and windows)",
+   "text": "All external public pathways must be well lit. Person responsible for safety and security must be contactable for emergency situations. Emergency information, procedures and after hours contacts for assistance clearly communicated in English, and incorporating pictograms, where possible. Security measures, (for example. Alarm systems, burglar bars, where applicable on all doors and windows).",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -582,7 +586,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 5,
    "max_points": 12,
-   "text": "Safety measures in place, e.g. lockable doors and burglar bars (where applicable) only on main doors",
+   "text": "Safety measures in place, e.g. lockable doors and burglar bars (where applicable) only on main doors.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -596,7 +600,20 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 12,
-   "text": "No security measures in place. Access to establishment uncontrolled and bad lighting in all areas",
+   "text": "No security measures in place. Access to establishment uncontrolled and bad lighting in all areas.",
+   "mandatory": false,
+   "mandatory_note": null
+  },
+  {
+   "form_no": 1,
+   "form_name": "Building Exterior",
+   "section": 1,
+   "title": "Safety and Security — additional points",
+   "kind": "additional",
+   "level": null,
+   "points": 5,
+   "max_points": 5,
+   "text": "Additional points Well positioned video surveillance; monitoring external and internal areas of the establishment can be used at the discretion of the establishment.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -610,7 +627,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "Well harmonized wall covering (paint or wallpaper) in form, colour and material. Attention to detail, thoughtful co-ordination of patterns, colours and textures. If the décor is 'plain' then addition of high quality pictures or objects d'art, etc., although some 'minimalist' styles require less. All work should be well executed",
+   "text": "Well harmonized wall covering (paint or wallpaper) in form colour and material. Attention to detail, thoughtful co-ordination of patterns, colours and textures. If the décor is “plain” then addition of high quality pictures or objects d’art, etc. although some “minimalist” styles require less. All work should be well executed. (1)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -624,7 +641,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 16,
    "max_points": 20,
-   "text": "Harmonized and impressive wall coverings/paintwork. Room décor of excellent quality and well coordinated. Attention to detail, thoughtful co-ordination of patterns, colours and textures",
+   "text": "Harmonized and impressive wall coverings/paintwork. Room décor of excellent quality and well coordinated. Attention to detail, thoughtful co-ordination of patterns, colours and textures. (2)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -638,7 +655,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 12,
    "max_points": 20,
-   "text": "Harmonized wall coverings/paintwork. Room décor can be minimal but attractive and enhance the bedroom atmosphere",
+   "text": "Harmonized wall coverings/paintwork. Room décor can be minimal but attractive and enhance the bedroom atmosphere. (3)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -652,7 +669,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 10,
    "max_points": 20,
-   "text": "Good quality wall coverings/paintwork. Reasonable attempt to co-ordinate patterns and colours. No jarring mismatch of colours and styles. Décor could be up to 5 years old but not damaged, scratched, torn or stained",
+   "text": "Good quality wall coverings/paintwork. Reasonable attempt to co-ordinate patterns and colours. No jarring mismatch of colours and styles. Décor could be up to 5 years old but not damaged, scratched, torn or stained. (4)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -666,7 +683,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 8,
    "max_points": 20,
-   "text": "Acceptable quality décor. Basic application of harmonized paint work or wallpaper. Plain and simple style",
+   "text": "Acceptable quality décor. Basic application of harmonized paint work or wallpaper. Plain and simple style. (5)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -680,7 +697,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 20,
-   "text": "Low-grade materials poorly executed. Uncoordinated styles and colours. Noticeable wear and tear, stains, splashes, scratches, tears, etc. Few pictures, graphics, wall hangings or works of art (if any). Unsightly pipe work. Exposed wiring. Signs of damp",
+   "text": "Low-grade materials poorly executed. Uncoordinated styles and colours. Noticeable wear and tear, stains, splashes, scratches, tears, etc. Few pictures, graphics, wall hangings or works of art (if any). Unsightly pipe work. Exposed wiring. Signs of damp. (6)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -694,7 +711,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 25,
    "max_points": 25,
-   "text": "Well-constructed and professional finishes and detail on all furniture. Comfortable seating with pristine upholstery. All furniture should be of a high intrinsic value. Minimum of dressing table with mirror and chair, coffee table, luggage rack, armchair and mini bar",
+   "text": "Well-constructed and professional finishes and detail on all furniture. Comfortable seating with pristine upholstery. All furniture should be of a high intrinsic value. Minimum of dressing table with mirror and chair, coffee table, luggage rack, armchair and mini bar (1)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -708,7 +725,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 20,
    "max_points": 25,
-   "text": "Well-constructed and professional finishes and detail on all furniture. Comfortable seating with pristine upholstery. All furniture should be of a good intrinsic value. Minimum of dressing table with mirror and chair, coffee table, luggage rack, armchair and mini bar",
+   "text": "Well-constructed and professional finishes and detail on all furniture. Comfortable seating with pristine upholstery. All furniture should be of a good intrinsic value. Minimum of dressing table with mirror and chair, coffee table, luggage rack, armchair and mini bar (2)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -722,7 +739,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 16,
    "max_points": 25,
-   "text": "Good quality of materials may show some signs of use. There should be no damage, stains or fraying on furniture. No jarringly uncoordinated styles — all furniture to be of a similar standard. Dressing table with mirror and chair, coffee table, luggage rack, armchair and mini-bar",
+   "text": "Good quality of materials may show some signs of use. There should be no damage, stains or fraying on furniture. No jarringly uncoordinated styles – all furniture to be of a similar standard. Dressing table with mirror and chair, coffee table, luggage rack, armchair and mini-bar (3)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -736,7 +753,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 12,
    "max_points": 25,
-   "text": "Good quality range of materials and construction in sound and usable nature. Basic furniture styles and surfaces well maintained. Dressing table with mirror and chair, coffee table, luggage rack, armchair",
+   "text": "Good quality range of materials and construction in sound and usable nature. Basic furniture styles and surfaces well maintained. Dressing table with mirror and chair, coffee table, luggage rack, armchair (4)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -750,7 +767,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 10,
    "max_points": 25,
-   "text": "Acceptable quality furniture may be well-used but functional. Acceptable co-ordination of styles, all items useable. Dressing table with mirror and chair, coffee table, luggage rack",
+   "text": "Acceptable quality furniture may be well-used but functional. Acceptable co-ordination of styles, all items useable. Dressing table with mirror and chair, coffee table, luggage rack, Furniture of a low quality material, poor construction, damaged, marked or scratched. (5)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -764,7 +781,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 25,
-   "text": "Furniture of a low quality material, poor construction, damaged, marked or scratched. Uncoordinated styles. Stained or worn upholstery",
+   "text": "Uncoordinated styles. Stained or worn upholstery. (6)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -777,7 +794,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 4,
    "max_points": 4,
-   "text": "Bedside table (per sleeping position) — bedside table or shelf provided > 350 x 350mm",
+   "text": "Bedside Table (per sleeping position) Bedside table or shelf provided > 350 x 350mm",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -790,7 +807,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Bedside table or shelf provided > 200 x 300mm",
+   "text": "Bedside table or shelf provided > 200 x 300mm s",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -803,7 +820,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 1,
    "max_points": 1,
-   "text": "Additional chairs: easy chair provided per guest",
+   "text": "Additional Chairs: Easy chair provided per guest",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -881,7 +898,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Radio/clock/alarm in working order and provided to all bedrooms (the emphasis is on the clock and the alarm — a radio does not have to be incorporated)",
+   "text": "Radio/clock/alarm in working order and provided to all bedrooms (the emphasis is on the clock and the alarm - a radio does not have to be incorporated)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -907,7 +924,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Hair dryer in working order and provided in all bedrooms",
+   "text": "Hair Dryer Hair Dryer in working order and provided in all bedrooms",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -954,7 +971,7 @@ window.ESA_DATA = {
    "form_no": 2,
    "form_name": "Bedrooms",
    "section": 1,
-   "title": "Wardrobe/Hanging Space/Clothes Hanger",
+   "title": "Wardrobe/Hanging Space/ Clothes Hanger",
    "kind": "additional",
    "level": null,
    "points": 3,
@@ -967,7 +984,7 @@ window.ESA_DATA = {
    "form_no": 2,
    "form_name": "Bedrooms",
    "section": 1,
-   "title": "Wardrobe/Hanging Space/Clothes Hanger",
+   "title": "Wardrobe/Hanging Space/ Clothes Hanger",
    "kind": "additional",
    "level": null,
    "points": 3,
@@ -980,12 +997,12 @@ window.ESA_DATA = {
    "form_no": 2,
    "form_name": "Bedrooms",
    "section": 1,
-   "title": "Wardrobe/Hanging Space/Clothes Hanger",
+   "title": "Wardrobe/Hanging Space/ Clothes Hanger",
    "kind": "additional",
    "level": null,
    "points": 3,
    "max_points": 3,
-   "text": "Sufficient number of hangers provided per guest appropriate to the level of star grading being applied for",
+   "text": "Sufficient number of hangers provided per guest appropriate to the level of star grading being applied for.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -993,7 +1010,7 @@ window.ESA_DATA = {
    "form_no": 2,
    "form_name": "Bedrooms",
    "section": 1,
-   "title": "Wardrobe/Hanging Space/Clothes Hanger",
+   "title": "Wardrobe/Hanging Space/ Clothes Hanger",
    "kind": "additional",
    "level": null,
    "points": 2,
@@ -1006,7 +1023,7 @@ window.ESA_DATA = {
    "form_no": 2,
    "form_name": "Bedrooms",
    "section": 1,
-   "title": "Wardrobe/Hanging Space/Clothes Hanger",
+   "title": "Wardrobe/Hanging Space/ Clothes Hanger",
    "kind": "additional",
    "level": null,
    "points": 2,
@@ -1025,7 +1042,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Highest quality full well-lined curtains in working order, or blinds or shutters of the highest quality and in working order. Outstanding quality curtain accessories. Well lined curtains to provide block-out",
+   "text": "Highest quality full well-lined curtains in working order. Or blinds or shutters of the highest quality and in working order. Outstanding quality curtain accessories. Well lined curtains to provide block-out.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1039,7 +1056,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Good quality of materials. Full curtains or blinds effective in keeping out light/provide block-out. Good quality curtain accessories",
+   "text": "Good quality of materials. Full curtains or blinds effective in keeping out light/provide block-out, Good quality curtain accessories.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1053,7 +1070,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 10,
    "max_points": 15,
-   "text": "Good curtains or blinds of good quality materials and allow for total privacy. Good quality curtain accessories. Block-out provided",
+   "text": "Good Curtains or blinds of good quality materials and allow for total privacy. good quality curtain accessories. Block out provided.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1067,7 +1084,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "Curtains or blinds more basic and in good working order",
+   "text": "Curtains or blinds more basic and in good working order.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1081,7 +1098,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 5,
    "max_points": 15,
-   "text": "Acceptable quality blinds or curtains but still in good working order",
+   "text": "Acceptable quality blinds or curtains but still in good working order.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1109,7 +1126,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Quality flooring and ceilings using outstanding materials — natural or manmade. Skirting and cornices of outstanding quality. Minimum ceiling height — 2.86m",
+   "text": "quality flooring and ceilings using outstanding materials – natural or manmade. Skirting and cornices of outstanding quality. Minimum Ceiling height – 2.86m",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1123,7 +1140,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Excellent quality flooring and ceilings using excellent materials — natural or manmade. Skirting and cornices of excellent quality. Minimum ceiling height — 2.86m",
+   "text": "Excellent quality flooring and ceilings using excellent materials – natural or manmade. Skirting and cornices of excellent quality. Minimum Ceiling height – 2.86m",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1137,7 +1154,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "Very good quality flooring and ceilings using very good materials — natural or manmade. Skirting and cornices of very good quality. Minimum ceiling height — 2.86m",
+   "text": "Very good quality flooring and ceilings using very good materials – natural or manmade. Skirting and cornices of very good quality. Minimum Ceiling height – 2.86m",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1151,7 +1168,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "Good quality flooring and ceilings using good materials — natural or manmade. Skirting and cornices of good quality. Minimum ceiling height — 2.86m",
+   "text": "Good quality flooring and ceilings using good materials – natural or manmade. Skirting and cornices of good quality. Minimum Ceiling height – 2.86m",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1165,7 +1182,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 3,
    "max_points": 15,
-   "text": "Acceptable quality materials used. Plain and simple design. Basic appearance, clean and neat. Minimum ceiling height — 2.86m",
+   "text": "Acceptable quality materials used. Plain and simple design. Basic appearance, clean and neat. Minimum Ceiling height – 2.86m",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1179,7 +1196,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Carpets with distinct signs of wearing, visible canvas or backing fabric, patches, stains, discolorations, obvious seams. DIY fitting with gaping joints, gaps between carpet and wall. Several unmatched styles or newer carpets laid on top of damaged or worn-through older ones. Wooden floors that have aged — now in need of a new coat of varnish, with worn and stained rugs. Missing tiles and obvious chips. Poor quality sagging ceilings and evidence of water seepage. Stained paintwork, old and amateurishly done",
+   "text": "Carpets with distinct signs of wearing, visible canvas or backing fabric, patches, stains, discolorations, obvious seams. DIY fitting with gaping joints, gaps between carpet and wall. Several unmatched styles or newer carpets laid on top of damaged or worn-through older ones. Wooden floors that have aged – now in need of a new coat of varnish, with worn and stained rugs. Missing tiles and obvious chips. Poor quality sagging ceilings and evidence of water seepage. Stained paintwork, old and amateurishly done.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1193,7 +1210,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "Luxurious and exclusive quality linen that is co-ordinate with bedroom décor and other soft furnishings. Outstanding supply and variety of pillows and cushions. Spare blankets provided",
+   "text": "Luxurious and exclusive quality linen that is co-ordinate with bedroom décor and other soft furnishings. Outstanding supply and variety of pillows and cushions. Spare blankets provided.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1207,7 +1224,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 16,
    "max_points": 20,
-   "text": "Excellent quality linen that is coordinated with bedroom décor and other soft furnishings. Excellent supply and variety of pillows and cushions. Spare blankets provided",
+   "text": "Excellent quality linen that is coordinated with bedroom décor and other soft furnishings. Excellent supply and variety of pillows and cushions. Spare blankets provided.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1221,7 +1238,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 12,
    "max_points": 20,
-   "text": "Very good quality linen that is coordinated with bedroom décor and other soft furnishings. Very good supply and variety of pillows and cushions. Spare blankets provided",
+   "text": "Very good quality linen that is coordinated with bedroom décor and other soft furnishings Very good supply and variety of pillows and cushions. Spare blankets provided.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1235,7 +1252,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 10,
    "max_points": 20,
-   "text": "Good quality linen that is coordinated with bedroom décor and other soft furnishings. Spare blankets and pillows available",
+   "text": "Good quality linen that is coordinated with bedroom décor and other soft furnishings. Spare blankets and pillows available.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1249,7 +1266,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 8,
    "max_points": 20,
-   "text": "Linen of an acceptable quality but no signs of wear e.g. fraying edges or holes. Spare blankets available",
+   "text": "Linen of an acceptable quality but no signs of wear e.g. fraying edges or holes. Spare blankets and blankets available.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1263,7 +1280,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 20,
-   "text": "Cheap sheets with major stains, damage and wear such as fraying edges, holes and faded",
+   "text": "Cheap sheets with major stains, damage and wear such as fraying edges, holes and faded.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1278,7 +1295,7 @@ window.ESA_DATA = {
    "max_points": 5,
    "text": "All bedding well fitted",
    "mandatory": false,
-   "mandatory_note": "Single bed size minimum 0.90m x 1.90m, double bed size minimum 1.80m x 1.90m are mandatory requirement from one to three star. For four and five star, 0.90m x 1.90m for single bed and 1.80m x 2.00m are mandatory"
+   "mandatory_note": "Single bed size minimum 0.90mx1.90m, Double bed size minimum 1.80x1.90m are mandatory requirement from one to three star. For four and five star 10.90x1.90 for single bed and 1.80x2.00 are mandatory"
   },
   {
    "form_no": 2,
@@ -1290,7 +1307,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 10,
    "max_points": 10,
-   "text": "Bed sizes frequently larger than standard sizes i.e. King, extra length. Matching ensemble. Clean and well-kept mattresses and pillow, blanket and bed bases. Quality headboards offering comfort. Extra blankets and pillow in the room",
+   "text": "Beds sizes frequently larger than standard sizes i.e. King, extra length,. Matching ensemble. Cleen and well kept mattresses and pillow, blanket and bed bases. Quality headboards offering comfort Extra blankets and pillow in the room.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1304,7 +1321,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 8,
    "max_points": 10,
-   "text": "Queen sized beds. Excellent quality mattresses and bed bases. Matching excellent quality ensemble. Quality headboards offering comfort. Extra blankets and pillow in the room",
+   "text": "Queen sized beds. Excellent quality mattresses and bed bases. Matching excellent quality ensemble. Quality headboards offering comfort Extra blankets and pillow in the room.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1318,7 +1335,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 6,
    "max_points": 10,
-   "text": "Standard double bed or two full size singles. Standard domestic quality bed frames. Bed frames and mattresses of older style are acceptable, but of good quality. Headboards offering comfort",
+   "text": "Standard double bed or two full size singles. Standard domestic quality bed frames. Bed frames and mattresses of older style is acceptable, but of good quality. Headboards offering comfort.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1332,7 +1349,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 5,
    "max_points": 10,
-   "text": "Good quality bed frames and clean and well-kept mattress and pillow",
+   "text": "Good quality bed frames and cleans and well kept mattresses pillow.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1346,7 +1363,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 4,
    "max_points": 10,
-   "text": "Mattresses and bed-frames of acceptable quality. Headboards may be a simple wooden board",
+   "text": "Mattresses and bed-frames of acceptable quality. Headboards may be a simple wooden board.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1360,7 +1377,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 10,
-   "text": "Creaking and sloping frames with sagging supports. Legs loose and uneven, casters missing, stains, marks, and holes. Broken struts and wobbly headboards or sloping frames. Damage or wear",
+   "text": "Creaking and sloping frames with sagging supports. Legs loose and uneven, casters missing, stains, marks, and holes. Broken struts and wobbly headboards or sloping frames. Damage or wear.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1374,7 +1391,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Thermostatically and individually controlled heating and/or cooling system capable of maintaining a comfortable temperature of room. Electronic heating and cooling system in outstanding working condition, has a silent operation and is remote controlled. Ambient noise less than 40db",
+   "text": "Thermostatically and individually controlled heating and or cooling system capable of maintaining a comfortable temperature of room. Electronic heating and cooling system in outstanding working condition, has a silent operation and is remote controlled. Ambient noise less than 40db.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1388,7 +1405,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Individual heating or cooling control by guests at all times. Appliance/system in excellent condition or natural ventilation available through windows and balcony doors. Windows open and close easily and balcony doors are easily accessible. Ambient noise less than 40db",
+   "text": "Individual heating or cooling control by guests at all times. Appliance / system in excellent condition or natural ventilation available through windows and balcony doors. Windows open and close easily and balcony doors are easily accessible. Ambient noise less than 40db.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1402,7 +1419,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "Effective heating and/or cooling provided in rooms (with individual control) with good natural ventilation. Ambient noise less than 40db. Free-standing appliance capable of maintaining a reasonably comfortable temperature in the room. Good natural ventilation",
+   "text": "Effective heating and or cooling provided in rooms (with individual control) with good natural ventilation. Ambient noise less than 40db. Free standing appliance capable of maintaining a reasonably comfortable temperature in the room. Good natural ventilation.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1416,7 +1433,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 8,
    "max_points": 15,
-   "text": "Free-standing appliance able to maintain a reasonably comfortable temperature in the room. Doors and windows are properly sealed when closed to minimise draughts and increase energy efficiency from heating appliances",
+   "text": "Free standing appliance able to maintain a reasonably comfortable temperature in the room. Doors and windows are properly sealed when closed to minimise draughts and increase energy efficiency from heating appliances.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1430,7 +1447,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 7,
    "max_points": 15,
-   "text": "Bedrooms — Environmental Control: Free-standing appliance able to maintain a reasonably comfortable temperature in the room. Doors and windows are properly sealed when closed to minimise draughts and increase energy efficiency from heating appliances",
+   "text": "Free standing appliance able to maintain a reasonably comfortable temperature in the room. Doors and windows are properly sealed when closed to minimise draughts and increase energy efficiency from heating appliances. — (record 2.Environmental Control)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1444,7 +1461,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Broken appliances, heating and cooling systems not in working order",
+   "text": "Broken appliances, heating and cooling systems not in working order.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1458,7 +1475,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "Controllable dimmer lighting of highest quality. Bedroom lights can be switched off at the bedside. Recessed spot lamps. All lights and shades of outstanding quality manufacture and in excellent order. Power points are conveniently located and adhere to international requirements",
+   "text": "Controllable dimmer lighting of highest quality. Bedroom lights can be switched off at the bedside. Recessed spot lamps. All lights and shades of outstanding quality manufacture and in excellent order. Power points are conveniently located and adhere to international requirements.",
    "mandatory": false,
    "mandatory_note": "Appropriate room lighting in all the rooms, well fitted and safe switches are mandatory requirement for all stars"
   },
@@ -1472,7 +1489,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 16,
    "max_points": 20,
-   "text": "Excellent quality fittings, lamps, bases, etc., more than just centre and bedside lamps. Power points are well positioned and adhere to international requirements",
+   "text": "Excellent quality fittings, lamps bases, etc. more than just centre and bedside lamps. Power points are well positioned and adhere to international requirements.",
    "mandatory": false,
    "mandatory_note": "Appropriate room lighting in all the rooms, well fitted and safe switches are mandatory requirement for all stars"
   },
@@ -1486,7 +1503,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 12,
    "max_points": 20,
-   "text": "More than adequate room light. Very good quality bedside and/or bed head lamps with separate control for each guest. Very good blend of natural or electric light during day. Power points are fairly distributed throughout",
+   "text": "More than adequate room light. Very good quality bedside and/ or bed head lamps with separate control for each guest. Very good blend of natural or electric light during day. Power points are fairly distributed through-out.",
    "mandatory": false,
    "mandatory_note": "Appropriate room lighting in all the rooms, well fitted and safe switches are mandatory requirement for all stars"
   },
@@ -1500,7 +1517,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 10,
    "max_points": 20,
-   "text": "Room lighting meets minimum requirement (centre light and bedside lamps). Good supply of natural light during the day. Power points are available",
+   "text": "Room lighting meets minimum requirement (centre light and bedside lamps). Good supply of natural light during the day. Power points are available.",
    "mandatory": false,
    "mandatory_note": "Appropriate room lighting in all the rooms, well fitted and safe switches are mandatory requirement for all stars"
   },
@@ -1528,7 +1545,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 20,
-   "text": "Dim, gloomy lighting. Low quality fittings and appliances. Light in inappropriate places. Poor natural light. Hidden controls. Shades burnt, scruffy, stained, etc. Bare globes, cracked/damaged fittings or lights that are not working. Wobbly connections, flimsy bases that could fall over",
+   "text": "Dim, gloomy lighting. Low quality fittings and appliances. Light in inappropriate places. Poor natural light. Hidden controls. Shades burnt, scruffy, stained, etc. Bare globes, cracked/damaged fittings or lights that are not working. Wobbly connections, flimsy bases that could fall over.",
    "mandatory": false,
    "mandatory_note": "Appropriate room lighting in all the rooms, well fitted and safe switches are mandatory requirement for all stars"
   },
@@ -1541,7 +1558,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 1,
    "max_points": 1,
-   "text": "Additional reading lights, convenient light switch locations",
+   "text": "Additional reading lights. Convenient light switch locations",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1580,7 +1597,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 1,
    "max_points": 1,
-   "text": "Additional specialized lighting (mood, picture, desks lighting)",
+   "text": "Additional specilized lighting (mood,picture,desks lighting)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1593,7 +1610,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 1,
    "max_points": 1,
-   "text": "Bed lamps provided in close proximity to each sleeping position and convenient for reading",
+   "text": "Bed lamps provided in close proximity to each sleeping position and convenient for reading.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1619,7 +1636,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 9,
    "max_points": 9,
-   "text": "Mirror (H 600mm x W 450mm) — measurement taken from within the frame",
+   "text": "Mirror (H 600mm x W 450mm) - measurement taken from within the frame",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1659,7 +1676,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "A wide range of high quality extras for guest use such as fruit bowl, flowers, DVDs, books, magazines, suit stand, newspaper, suit press, mending kit, shoe polishing cloth or pad, mineral water, sweets, mints or chocolates, tea tray with variety of teas and coffees, biscuits, UHT milk/fresh milk, emergency lighting, umbrella, slippers, torch, DND sign, room make-up sign and wake-up call",
+   "text": "A wide range of high quality extras for guest use such as Fruit bowl Flowers DVDs, books, magazines Suit stand Newspaper Suit press Mending kit Shoe polishing cloth or pad Mineral water Sweets, mints or chocolates Tea tray, variety of teas and coffees, Biscuits UHT milk/ Fresh milk Emergency lighting Umbrella Slippers Torch DND sign Room make up sign and walk up call",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1673,7 +1690,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 16,
    "max_points": 20,
-   "text": "A reasonable (eight items) proportion of the above",
+   "text": "A reasonable (eight items) proportion of the above.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1687,7 +1704,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 12,
    "max_points": 20,
-   "text": "A small selection (six items) of the above",
+   "text": "A small selection (six items) of the above.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1715,7 +1732,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 20,
-   "text": "One or two items only of good quality",
+   "text": "One or two items only of good quality.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1757,7 +1774,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Minimum room size 25m². A well-planned room with furniture conveniently placed. Ease of access to all furniture, cupboards, wardrobes, drawers, etc. A sitting area with sufficient space to relax. Space to put luggage. Easy access to all facilities",
+   "text": "Minimum room size 25m². A well-planned room with furniture conveniently placed. Ease of access to all furniture, cupboards, wardrobes, drawers, etc. A sitting area with sufficient space to relax. Space to put luggage. Easy access to all facilities.",
    "mandatory": false,
    "mandatory_note": "Room size of minimum 15m² is mandatory for all stars"
   },
@@ -1771,7 +1788,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "Minimum room size 20m². Good access to all furniture and facilities. No areas of restricted access or obstruction. Room must be large enough to put luggage so that it does not clutter the room or obstruct access",
+   "text": "Minimum room size 20m². Good access to all furniture and facilities. No areas of restricted access or obstruction. Room must be large enough to put luggage so that it does not clutter the room or obstruct access.",
    "mandatory": false,
    "mandatory_note": "Room size of minimum 15m² is mandatory for all stars"
   },
@@ -1799,7 +1816,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "Limited floor space. There may be some slightly restricted areas e.g. narrow access along sides of a double bed. Limited room for luggage. Some audible level of noise and sounds from adjoining rooms, corridor or lifts but not overly disturbing",
+   "text": "Limited floor space. There may be some slightly restricted areas e.g. narrow access along sides of a double bed. Limited room for luggage. Some audible level of noise and sounds from adjoining rooms, corridor or lifts but not overly disturbing.",
    "mandatory": false,
    "mandatory_note": "Room size of minimum 15m² is mandatory for all stars"
   },
@@ -1813,7 +1830,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Furniture too large or plentiful for room. Restricted access. Noises from other rooms or public areas clearly audible",
+   "text": "Furniture too large or plentiful for room. Restricted access. Noises from other rooms or public areas clearly audible.",
    "mandatory": false,
    "mandatory_note": "Room size of minimum 15m² is mandatory for all stars"
   },
@@ -1826,7 +1843,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Peephole in door",
+   "text": "Peephole in Door",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1852,7 +1869,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Safety chain on door",
+   "text": "Safety Chain on Door",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1866,7 +1883,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "Two-person en-suite bathroom (double vanity) provided. Separate bath and shower, toilet separately enclosed. Hot water on demand",
+   "text": "Two person en suite bathroom (double vanity) provided .Separate bath and shower, toilet separately enclosed. Hot water on demand.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1880,7 +1897,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 15,
    "max_points": 20,
-   "text": "Two-person en-suite bathrooms (double vanity) provided to more than 50% of the bedrooms. Hot water on demand",
+   "text": "2 person en suite bathrooms (double vanity) provided to more than 50% of the bedrooms. Hot water on demand.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1894,7 +1911,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 10,
    "max_points": 20,
-   "text": "Separate bath and shower, basin and toilet. Hot water on demand",
+   "text": "Separate bath and shower, basin and toilet. Hot water on demand.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1908,7 +1925,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 6,
    "max_points": 20,
-   "text": "Shower over bath, basin and toilet. Hot water on demand",
+   "text": "Shower over bath, basin and toilet. Hot water on demand.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -1922,7 +1939,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 5,
    "max_points": 20,
-   "text": "Bath or shower, basin, toilet. Hot water from 7.00–10.00 and 18.00–23.00",
+   "text": "Bath or shower, basin, toilet. Hot water from 7.00 – 10.00 and 18.00 – 23.00",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2032,7 +2049,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Very tired and old style. Damp or condensation marks. Cheap very low quality finish, unprofessionally applied. Sealant or grouting mouldy, carpet rotting, smelly. Paintwork chipped, flaking. Area around toilet discolored or damp",
+   "text": "Very tire and old style. Damp or condensation marks. Cheap very low quality finish, unprofessionally applied. Sealant or grouting mouldy, carpet rotting, smelly. Paintwork chipped, flaking. Area around toilet discolored or damp.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2046,7 +2063,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 25,
    "max_points": 25,
-   "text": "Extra large spacious shower, fixtures and fittings in perfect state, solid coordinated fittings of innovative design. Extra large/deep bath and washbasin. Attention to fixtures aesthetics",
+   "text": "Extra large spacious shower, fixtures and fittings in perfect state, solid coordinated fittings of innovative design. Extra large/ deep bath and washbasin. Attention to fixtures aesthetics.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2060,7 +2077,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 20,
    "max_points": 25,
-   "text": "Large shower, solid well-made fittings in excellent order and matching style. Perfect finish, sturdy bath, attractive shower screen, high-sized washbasin, easy to use with responsive control",
+   "text": "Large shower solid well-made fittings in excellent order and matching style. perfect finish, sturdy bath, attractive shower screen, high-sized washbasin, easy to use with responsive control",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2074,7 +2091,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 16,
    "max_points": 25,
-   "text": "High quality fittings throughout. Standard-sized washbasin, relatively high quality shower screen or curtain. All fixtures and fittings in very good condition, matching and coordinated styles. Hot water at all times",
+   "text": "High quality fittings throughout. Standard-sized washbasin, relatively high quality shower screen or curtain. All fixtures and fittings in very good condition, matching and coordinated styles. Hot water at all times.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2102,7 +2119,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 7,
    "max_points": 25,
-   "text": "Fixtures and fittings in an acceptable condition",
+   "text": "Fixtures and fittings in an acceptable condition.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2116,7 +2133,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 25,
-   "text": "Bath enamel chipped, stained or dull. Cheap plastic bath that moves and creaks. Stained or mouldy grouting or sealant and cheap, thin shower curtain. Cracked washbasin or toilet. Badly fitted cheap plastic toilet and cover. Discolored plastic cistern. Plastic taps, loose or broken towel rail, evidence of cigarette burns, damage, etc., signs of damage or leaks",
+   "text": "Bath enamel chipped, stained or dull. Cheap plastic bath that moves and creaks. Stained or mouldy grouting or sealant and cheap, thin shower curtain. Cracked washbasin or toilet. Badly fitted cheap plastic toilet and cover. Discolored plastic cistern. Plastic taps, loose or broken towel rail , evidence of cigarette burns, damage etc. signs of damage or leaks",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2129,7 +2146,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 4,
    "max_points": 4,
-   "text": "Spa bath provided",
+   "text": "Spa bath provided,",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2142,7 +2159,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 2,
    "max_points": 2,
-   "text": "No unsightly plumbing fixtures",
+   "text": "no unsightly plumbing fixtures,",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2155,7 +2172,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 4,
    "max_points": 4,
-   "text": "Heated towel rails provided",
+   "text": "heated towel rails provided,",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2168,7 +2185,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 4,
    "max_points": 4,
-   "text": "Bathroom heating",
+   "text": "bathroom heating,",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2181,7 +2198,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 2,
    "max_points": 2,
-   "text": "Adequate clothes hooks (minimum 2)",
+   "text": "adequate clothes hooks(minimum 2),",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2194,7 +2211,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 2,
    "max_points": 2,
-   "text": "Facilities within bathroom conveniently positioned",
+   "text": "facilities within bathroom conveniently positioned",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2207,7 +2224,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 2,
    "max_points": 2,
-   "text": "Retractable magnifying mirror",
+   "text": "retractable magnifying mirror,",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2220,7 +2237,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 2,
    "max_points": 2,
-   "text": "Soap dishes",
+   "text": "soap dishes,",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2233,7 +2250,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 4,
    "max_points": 4,
-   "text": "Room with Jacuzzi",
+   "text": "room with Jacuzzi",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2246,7 +2263,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 4,
    "max_points": 4,
-   "text": "Bathroom — Fixtures and fittings — additional items: Telephone",
+   "text": "Telephone — (record 3.Fixtures and fittings — additional items)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2259,7 +2276,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 2,
    "max_points": 2,
-   "text": "Hand basin/bench/shelf space — hand basin sufficient size minimum 300mm x 200mm",
+   "text": "Hand basin/bench/shelf space Hand basin sufficient size minimum 300mm x 200mm",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2272,7 +2289,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Bench/shelf space provided adjacent to hand basin — minimum 300mm x 200mm clear space",
+   "text": "Bench/shelf space provided adjacent to hand basin - minimum 300mm x 200mm clear space",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2298,7 +2315,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 2,
    "max_points": 2,
-   "text": "Toilet brush provided with covered holder",
+   "text": "Toilet area Toilet brush provided with covered holder",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2351,7 +2368,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "Full range of towel sizes — bath sheets, hand towel, facecloth for each guest. Provision of toweling robes and slippers. Thick, heavy, fluffy quality with plenty of pile. Replaced daily or after each use (unless guest requests otherwise with particular reference to environmental issues). Two bath mats provided for bath and shower area. Towel rail",
+   "text": "Full range of towel sizes-bath sheets, hand towel, facecloth for each guest. Provision of toweling robes and slippers. Thick, heavy, fluffy quality with plenty of pile. Replaced daily or after each use (unless guest requests otherwise with particular reference to environmental issues). Two bath mats provided for bath and shower area. Towel rail",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2365,7 +2382,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 15,
    "max_points": 20,
-   "text": "Wide range of towels including bath sheet, hand towel and face cloth per guest as well as a bath mat of excellent quality. Towels are changed daily or at guest's request. Towel rail",
+   "text": "Wide range of towels including bath sheet, hand towel and face cloth per guest as well as a bath mat of excellent quality. Towels are changed daily or at guest’s request. towel rail",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2379,7 +2396,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 12,
    "max_points": 20,
-   "text": "A range of bath and hand towels of relatively high quality provided per guest. Towel rail",
+   "text": "A range of bath and hand towels of relatively high quality provide per guest. towel rail",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2421,7 +2438,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 20,
-   "text": "Very thin, small, scratchy, old, fraying, some holes, stained, faded. Low absorbency",
+   "text": "Very thin, small, scratchy, old, fraying some holes, stained, faded. Low absorbency",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2448,7 +2465,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "Exquisitely designed and appointed lighting providing first-class illumination and coverage across all areas. Either windows that open or effectively working extractors. Lighting effective for all purposes — shaving, make-up, and contact lenses particularly at washbasin and shaving point",
+   "text": "Exquisitely designed and appointed lighting providing first- class illumination and coverage across all areas. Either windows that open or effectively working extractors. Lighting effective for all purposes- shaving, make-up, and contact lenses particularly at washbasin and shaving point",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2476,7 +2493,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 12,
    "max_points": 20,
-   "text": "High standard of light fittings — centre, main light plus adequate shaving light, possibly supplementary lights. Either windows that open or effectively working extractors",
+   "text": "High standard of light fittings center, main light plus adequate shaving light, possibly supplementary lights. Either windows that open or effectively working extractors",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2504,7 +2521,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 20,
-   "text": "Acceptable quality lighting fixtures. Either windows that open or effectively working extractors",
+   "text": "Acceptable quality lighting fixtures. Either windows that open or effectively working extractors.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2518,7 +2535,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 20,
-   "text": "Gloomy poor lighting, badly placed, ageing, damaged light fittings",
+   "text": "Gloomy poor lighting, badly placed, ageing, damaged light fittings.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2532,7 +2549,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Luxury double ply toilet paper. A wide range of excellent quality accessories provided in the bathroom e.g. wrapped soap, shower gel, shampoo, conditioner, shower cap, body lotion, tissues, cotton buds, toothbrush, shower curtain or shower box and bath mat",
+   "text": "Luxury double ply toilet paper. A wide range of excellent quality accessories provided in the bathroom e.g Wrapped soap Shower gel Shampoo Conditioner Shower cap Body lotion Tissues Cotton buds Toothbrush shower curtain or shower box and bath math",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2546,7 +2563,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "A reasonable proportion of excellent quality items from the above list. Excellent quality double ply toilet paper",
+   "text": "A reasonable proportion of excellent quality items from the above list. Excellent quality double ply toilet paper.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2560,7 +2577,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "A small range from the above, all in good condition and of good quality. Very good quality double ply toilet paper",
+   "text": "A small range from the above, all in good condition and of good quality. Very good quality double ply toilet paper.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2574,7 +2591,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "One or two items from the above list of good quality. Good quality double ply toilet paper",
+   "text": "One or two items from the above list of good quality. Good quality double ply toilet paper.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2588,7 +2605,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "One or two items from the above list of acceptable quality. Acceptable quality double ply toilet paper",
+   "text": "One or two items from the above list of acceptable quality. Acceptable quality double ply toilet paper.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2616,7 +2633,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Quality of wall coverings in faultless condition, perfect caliber design and architectural features. Interesting architectural features, artwork, objects d'art",
+   "text": "Quality of wall coverings in faultless condition, perfect caliber design and architectural features. Interesting architectural features, artwork, objects d’art,",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2658,7 +2675,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "Interesting style and quality décor. Use of wall hangings, pictures, etc. Competent workmanship",
+   "text": "Interesting style and quality décor. Use of wall hangings, pictures etc. competent workmanship.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2686,7 +2703,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Very old, faded, damaged wall covering. Evidence of damp or water penetration. Grubby marks. Unsightly paintwork or exposed wiring. General neglect",
+   "text": "Very old, faded, damaged wall covering. Evidence of damp or water penetration. Grubby marks. Unsightly paintwork or exposed wiring. General neglect.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2700,7 +2717,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Luxurious quality of highest intrinsic quality. Extra design elements and features throughout. The optical general impression is constantly harmonized in colour and form",
+   "text": "Luxurious quality of highest intrinsic quality. Extra design elements and features throughout. Optical general impression The optical general impression is constantly harmonized in color and form",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2714,7 +2731,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "High degree of comfort and luxury. Attractive, coordinated extras. Decorative occasional pieces in main room or rooms and corridors. The optical general impression is constantly harmonized in colour and form",
+   "text": "High degree of comfort and luxury. Attractive, coordinated extras. Decorative occasional pieces in main room or rooms and corridors. The optical general impression is constantly harmonized in color and form",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2728,7 +2745,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "High quality furniture with comfortable easy seating. Furniture and equipment is constantly harmonized in colour and form. The general impression is shaped by elevated comfort",
+   "text": "High quality furniture with comfortable easy seating. Furniture and equipment is constantly harmonized in color and form. The general impression is shaped by elevated comfort",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2756,7 +2773,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "Furniture and equipment are appropriate and maintained, may be well-used but functional. Acceptable coordination of styles, all items usable (all areas other than the areas previously mentioned, which are inside a building and are accessible to guests and the public should be evaluated under this section; dining area if separate should not be)",
+   "text": "Furniture and equipment are appropriate and maintained, may be well-used but functional. Acceptable coordination of styles, all items usable (all areas other than the areas previously mentioned, which are inside a building and are accessible to guests and the public should be evaluated under this section. Dining area if separate should not be)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2770,7 +2787,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Low quality, uncomfortable, aging furniture. May show some damage — scratched, loose arms or legs. Stained or grubby upholstery. Dated, jaded and unattractive",
+   "text": "Low quality, uncomfortable, aging furniture. May show some damage-scratched, loose arms or legs. Stained or grubby upholstery. Dated, jaded and unattractive",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2784,7 +2801,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Floors and ceiling in perfect condition and using materials of highest quality — natural or manmade. Skirting and cornices of highest quality with additional architectural features",
+   "text": "Floors and ceiling in perfect condition and using materials of highest quality- natural or manmade. Skirting and cornices of highest quality with additional architectural features",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2798,7 +2815,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "High quality flooring and ceilings using high quality materials — natural or manmade. Skirting and cornices of perfect quality with additional appropriate detail",
+   "text": "High quality flooring and ceilings using high quality materials-natural or manmade. Skirting and cornices of perfect quality with additional appropriate detail",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2812,7 +2829,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "Flooring and ceilings using high quality materials and providing highest comfort — manmade. Skirting and cornices of high quality with additional architectural features",
+   "text": "Flooring and ceilings using high quality materials and providing highest comfort- manmade. Skirts and cornices of high quality with additional architectural features",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2826,7 +2843,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "Flooring and ceilings using good quality materials — natural or manmade. Skirting and cornices of good quality with architectural features",
+   "text": "Flooring and ceilings using good quality materials- natural or manmade. Skirting and cornices of good quality with architectural features",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2854,7 +2871,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Carpets with distinct signs of wearing, visible canvas or backing fabric, patches, stains, discoloration, obvious seams. DIY fitting with gaping joints, gaps between carpet and wall. Several unmatched styles or newer carpets laid on top of damaged or worn-through older ones. Wooden floors that have aged — now in need of a new coat of varnish, with worn and stained rugs. Missing tiles and obvious chips. Poor quality sagging ceilings and evidence of water seepage. Stained paintwork, old and amateurishly done",
+   "text": "Carpets with distinct signs of wearing, visible canvas or backing fabric, patches, stains, discoloration, obvious seams. DIY fitting with gaping joints, gaps between carpet and wall. Several unmatched styles or newer carpets laid on top of damaged or worn-through older ones. Wooden floors that have aged – now in need of a new coat of varnish, with worn and stained rugs. Missing tiles and obvious chips. Poor quality sagging ceilings and evidence of water seepage. Stained paintwork, old and amateurishly done",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2868,7 +2885,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "Exquisitely designed and appointed lighting providing sufficient illumination and coverage across all areas",
+   "text": "Exquisitely designed and appointed lighting providing sufficient illumination and coverage across all areas.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2882,7 +2899,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 16,
    "max_points": 20,
-   "text": "Adequate illumination providing sufficient light for all purposes but also designed for good effect — showing off features in rooms or corridors. All lights and shades of excellent quality manufacture and in excellent working order",
+   "text": "Adequate illumination providing sufficient light for all purposes but also designed for good effect – showing off features in rooms or corridors. All lights and shades of excellent quality manufacture and in excellent working order.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2896,7 +2913,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 12,
    "max_points": 20,
-   "text": "High quality fittings with more than adequate spread of illumination for practical use. Occasional lamps, reading lights, perhaps picture lights",
+   "text": "High quality fittings with more than adequate spread of illumination for practical use. Occasional lamps, reading lights, perhaps picture lights.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2910,7 +2927,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 10,
    "max_points": 20,
-   "text": "Good lighting with good fittings. Main light plus one or two small occasional lamps",
+   "text": "Good lighting with good fittings. Main light plus one or two small occasional lamps.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2938,7 +2955,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 20,
-   "text": "Low quality fittings in poor condition. Exposed, fraying wires, wobbly fittings, loose plugs. Dim, gloomy effect creating dark areas. Glaring, irritating, harsh lights with no diffuser. Bare globes, cracked/damaged fittings or lights that are not working",
+   "text": "Low quality fittings in poor condition. Exposed, fraying wires, wobbly fittings, loose plugs. Dim, gloomy effect creating dark areas. Glaring, irritating, harsh lights with no diffuser. Bare globes, cracked/damaged fittings or lights that are not working.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2980,7 +2997,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "Comfortable, relaxed feel. Some busy music in background but not intrusive. Co-ordinated décor, finishing, etc. A/C. Minimum corridor width and ceiling height is 1.118m and 2.86m",
+   "text": "Comfortable, relaxed feel. Some busy music in background but not intrusive. Co-ordinated décor, finishing, etc A/C. Minimum corridor width and ceiling height is 1.118m and 2.86m",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -2994,7 +3011,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "Comfortable, relaxed feel",
+   "text": "Comfortable, relaxed feel.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3008,7 +3025,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "Acceptable levels of comfort",
+   "text": "Acceptable levels of comfort.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3022,7 +3039,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Uncomfortable, awkward seating in an area clearly used for other purposes. Loud noises from TVs, radios, etc. Smoky, old, persistent cooking smells. Draughty. No personal touches. Nothing to look at or read",
+   "text": "Uncomfortable, awkward seating in an area clearly used for other purposes. Loud noises from TVs, radios, etc. Smoky, old, persistent cooking smells. Draughty. No personal touches. Nothing to look at or read.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3035,7 +3052,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Smoking and non-smoking places clearly identified",
+   "text": "Smoking and non smoking places clearly identified.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3074,7 +3091,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Shoe shine machine on each floor",
+   "text": "Shoe shine machine on each floor.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3108,13 +3125,13 @@ window.ESA_DATA = {
    "form_no": 4,
    "form_name": "Public Areas",
    "section": 2,
-   "title": "Escalators/Lifts (applies to all premises of 3 floors or more)",
+   "title": "Escalators / Lifts (Applies to all premises of 3 floors or more)",
    "kind": "level",
    "level": 1,
    "level_label": "Outstanding",
    "points": 50,
    "max_points": 50,
-   "text": "One guest lift of 6 adult capacities for up to 30 bedrooms. Additional lift for each 70 additional bedrooms. Braille floor numbers, speaker, bell, emergency call. Separate service lift",
+   "text": "One guest lift of 6 adult capacities for up to 30 bedrooms. Additional lift for each 70 additional bedrooms. Brail floor numbers, speaker, bell, emergency call. Separate service lift. One guest lift of 4 adult capacity/one wheelchair plus 2 adults for up to 30 bedrooms.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3122,13 +3139,13 @@ window.ESA_DATA = {
    "form_no": 4,
    "form_name": "Public Areas",
    "section": 2,
-   "title": "Escalators/Lifts (applies to all premises of 3 floors or more)",
+   "title": "Escalators / Lifts (Applies to all premises of 3 floors or more)",
    "kind": "level",
    "level": 2,
    "level_label": "Excellent",
    "points": 30,
    "max_points": 50,
-   "text": "One guest lift of 4 adult capacity/one wheelchair plus 2 adults for up to 30 bedrooms. Additional lift for each 100 additional bedrooms. Braille floor numbers, speaker, bell, emergency call. Separate service lift",
+   "text": "Additional lift for each 100 additional bedrooms. Brail floor numbers, speaker, bell, emergency call. Separate service lift",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3136,13 +3153,27 @@ window.ESA_DATA = {
    "form_no": 4,
    "form_name": "Public Areas",
    "section": 2,
-   "title": "Escalators/Lifts (applies to all premises of 3 floors or more)",
+   "title": "Escalators / Lifts (Applies to all premises of 3 floors or more)",
    "kind": "level",
    "level": 3,
    "level_label": "Very good",
    "points": 15,
    "max_points": 50,
-   "text": "Lift/escalator access to all floors capable of accommodating wheelchair with one adult or 3 adults guests with luggage",
+   "text": "Lift/escalator access to all floors capable of accommodating wheelchair with one adult or 3 adults guests with luggage.",
+   "mandatory": false,
+   "mandatory_note": null
+  },
+  {
+   "form_no": 4,
+   "form_name": "Public Areas",
+   "section": 2,
+   "title": "Escalators / Lifts (Applies to all premises of 3 floors or more)",
+   "kind": "level",
+   "level": 6,
+   "level_label": "Fail",
+   "points": 0,
+   "max_points": 50,
+   "text": "No lift/escalator",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3155,7 +3186,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 10,
    "max_points": 10,
-   "text": "Availability of taxi or taxi on call",
+   "text": "Availability of taxi or taxi on call.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3168,7 +3199,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 10,
    "max_points": 10,
-   "text": "Free airport shuttle",
+   "text": "Free Airport Shuttle",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3182,7 +3213,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Eye-catching and high value materials of wall coverings, high caliber design and architectural features, interesting architectural features, artwork, objects d'art",
+   "text": "Eye catching and high value materials of wall coverings, high caliber design and architectural features, interesting architectural features, art work, objects d’art",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3196,7 +3227,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "High value materials of wall coverings. Evidence of co-ordinate design. Different and advanced professional finish",
+   "text": "high value materials of wall coverings, Evidence of co-ordinate design. Different and advanced professional finish",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3238,7 +3269,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 0,
    "max_points": 15,
-   "text": "Acceptable material but not necessarily new, tired style. Basic application of décor, little design input or co-ordination. Very old, faded, damaged wall covering. Evidence of damp or water penetration. Grubby marks. Unsightly paintwork or exposed wiring. General neglect",
+   "text": "Acceptable material but not necessarily new tired style. Basic application of décor, little design input or co-ordination. Very old, faded, damaged wall covering. Evidence of damp or water penetration. Grubby marks. Unsightly paintwork or exposed wiring. General neglect.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3252,9 +3283,9 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "Extremely comfortable dining chairs and spacious tables. High value upholstery and workmanship in the furniture and superbly co-ordinate. Free and easy access between furnishings. Child/booster seats available",
+   "text": "Extremely comfortable dining chairs and spacious tables. High value upholstery and workmanship in the furniture and superbly co-ordinate. Free and easy access between furnishings. Child /booster seats available",
    "mandatory": false,
-   "mandatory_note": "Presence of kept and well maintained chairs and tables in the bar and dining rooms are mandatory requirements for all stars"
+   "mandatory_note": "Presence ol k ept and well maintained chairs and tables in the bar and dinning rooms are Mandatory requirements for all star"
   },
   {
    "form_no": 5,
@@ -3266,9 +3297,9 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 16,
    "max_points": 20,
-   "text": "Well-spaced and comfortable chairs of appropriate height for tables. Coordinated themed design. Free and easy access between furnishings. Child/booster seats available",
+   "text": "Well-spaced and comfortable chairs of appropriate height for tables. Coordinate themed design. Free and easy access between furnishings. Child /booster seats available",
    "mandatory": false,
-   "mandatory_note": "Presence of kept and well maintained chairs and tables in the bar and dining rooms are mandatory requirements for all stars"
+   "mandatory_note": "Presence ol k ept and well maintained chairs and tables in the bar and dinning rooms are Mandatory requirements for all star"
   },
   {
    "form_no": 5,
@@ -3280,9 +3311,9 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 12,
    "max_points": 20,
-   "text": "All of chairs and tables are comfortable and well co-ordinate. Free and easy access between furnishings. Child/booster seats available",
+   "text": "All of chairs and tables are comfortable and well co-ordinate. Free and easy access between furnishings. Child/booster seats available.",
    "mandatory": false,
-   "mandatory_note": "Presence of kept and well maintained chairs and tables in the bar and dining rooms are mandatory requirements for all stars"
+   "mandatory_note": "Presence ol k ept and well maintained chairs and tables in the bar and dinning rooms are Mandatory requirements for all star"
   },
   {
    "form_no": 5,
@@ -3294,9 +3325,9 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 10,
    "max_points": 20,
-   "text": "Tables large enough for uncluttered use. Maybe a mix of styles, but all in good order. Good dining furniture design",
+   "text": "Tables large enough for uncluttered use. Maybe a mix of styles, but all in good order. Good dining furniture design.",
    "mandatory": false,
-   "mandatory_note": "Presence of kept and well maintained chairs and tables in the bar and dining rooms are mandatory requirements for all stars"
+   "mandatory_note": "Presence ol k ept and well maintained chairs and tables in the bar and dinning rooms are Mandatory requirements for all star"
   },
   {
    "form_no": 5,
@@ -3308,9 +3339,9 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 8,
    "max_points": 20,
-   "text": "Fully functional dining furnishings of lower quality. Tables big enough for uncluttered use",
+   "text": "Fully functional dining furnishings of lower quality. Tables big enough for uncluttered use.",
    "mandatory": false,
-   "mandatory_note": "Presence of kept and well maintained chairs and tables in the bar and dining rooms are mandatory requirements for all stars"
+   "mandatory_note": "Presence ol k ept and well maintained chairs and tables in the bar and dinning rooms are Mandatory requirements for all star"
   },
   {
    "form_no": 5,
@@ -3322,21 +3353,21 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 20,
-   "text": "Inadequate table size. Cluttered and inconvenient. Cramped and uncomfortable layout",
+   "text": "Inadequate table size. Cluttered and inconvenient. Cramped and uncomfortable layout.",
    "mandatory": false,
-   "mandatory_note": "Presence of kept and well maintained chairs and tables in the bar and dining rooms are mandatory requirements for all stars"
+   "mandatory_note": "Presence ol k ept and well maintained chairs and tables in the bar and dinning rooms are Mandatory requirements for all star"
   },
   {
    "form_no": 5,
    "form_name": "Bar and Dining Facilities",
    "section": 2,
-   "title": "Flooring, ceiling, skirting and cornice",
+   "title": "Flooring, ceiling Skirting and cornice",
    "kind": "level",
    "level": 1,
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Flooring and ceilings using high value materials — natural or manmade. Skirting and cornices of high quality with additional architectural features",
+   "text": "Flooring and ceilings using high value materials- natural or manmade. Skirting and cornices of high quality with additional architectural features",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3344,13 +3375,13 @@ window.ESA_DATA = {
    "form_no": 5,
    "form_name": "Bar and Dining Facilities",
    "section": 2,
-   "title": "Flooring, ceiling, skirting and cornice",
+   "title": "Flooring, ceiling Skirting and cornice",
    "kind": "level",
    "level": 2,
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Flooring and ceiling using high value materials — natural or manmade. Skirting and cornices of high quality with additional appropriate detail",
+   "text": "Flooring and ceiling using high value materials- natural or manmade. Skirting and cornices of high quality with additional appropriate detail.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3358,13 +3389,13 @@ window.ESA_DATA = {
    "form_no": 5,
    "form_name": "Bar and Dining Facilities",
    "section": 2,
-   "title": "Flooring, ceiling, skirting and cornice",
+   "title": "Flooring, ceiling Skirting and cornice",
    "kind": "level",
    "level": 3,
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "Flooring and ceiling using durable and attractive materials — natural or manmade. Skirting and cornices of highest quality with additional architectural features",
+   "text": "Flooring and ceiling using durable and attractive materials–natural or manmade. Skirting and cornices of highest quality with additional architectural features.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3372,13 +3403,13 @@ window.ESA_DATA = {
    "form_no": 5,
    "form_name": "Bar and Dining Facilities",
    "section": 2,
-   "title": "Flooring, ceiling, skirting and cornice",
+   "title": "Flooring, ceiling Skirting and cornice",
    "kind": "level",
    "level": 4,
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "Flooring and ceilings using good material — natural or manmade. Skirting and cornices of good quality with additional architectural features",
+   "text": "Flooring and ceilings using good material –natural or manmade. Skirting and cornices of good quality with additional architectural features.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3386,13 +3417,13 @@ window.ESA_DATA = {
    "form_no": 5,
    "form_name": "Bar and Dining Facilities",
    "section": 2,
-   "title": "Flooring, ceiling, skirting and cornice",
+   "title": "Flooring, ceiling Skirting and cornice",
    "kind": "level",
    "level": 5,
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "Acceptable materials used. Plain and simple design. Basic appearance, clean and neat",
+   "text": "Acceptable materials used. Plain and simple design. Basic appearance clean and neat.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3400,13 +3431,13 @@ window.ESA_DATA = {
    "form_no": 5,
    "form_name": "Bar and Dining Facilities",
    "section": 2,
-   "title": "Flooring, ceiling, skirting and cornice",
+   "title": "Flooring, ceiling Skirting and cornice",
    "kind": "level",
    "level": 6,
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Carpets with distinct signs of wearing, visible canvas or backing fabric, patches, stains, discoloration, obvious seams. DIY fitting with gaping joints, gaps between carpet and wall. Several unmatched styles or newer carpets laid on top of damaged or worn-through older ones. Wooden floors that have aged, now in need of a new coat of varnish, with worn and stained rugs. Missing tiles and obvious chips. Poor quality sagging ceilings and evidence of water seepage. Stained paintwork, old and amateurishly done",
+   "text": "Carpets with distinct signs of wearing, visible canvas or backing fabric, patches, stains, discoloration, obvious seams. DIY fitting with gaping joints, gaps between carpet and wall. Several unmatched styles or newer carpets laid on top of damaged or worn-through older ones. Wooden floors that have aged – now in need of a new coat of varnish, with worn and stained rugs. Missing tiles and obvious chips. Poor quality’s sagging ceilings and evidence of water seepage. Stained paintwork, old and amateurishly done.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3420,7 +3451,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Exquisitely designed and appointed lighting providing high quality illumination and coverage across all areas",
+   "text": "Exquisitely designed and appointed lighting providing high quality illumination and coverage across all areas.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3434,7 +3465,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Overall high and attractive illumination providing sufficient light for all purposes but also designed for good effect — showing off features in rooms or corridors. All lights and shades of quality manufacture in design, good look, and in proper working order",
+   "text": "Overall high and attractive illumination providing sufficient light for all purposes but also designed for good effect-showing off features in rooms or corridors. All lights and shades of quality manufacture in design, good look, and in proper working order.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3448,7 +3479,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "Fittings with more than adequate spread of illumination for practical use, though no or limited use of sophisticated lighting 'effects'. Occasional lamps, reading lights, perhaps picture lights",
+   "text": "Feltings with more than adequate spread of illumination for practical use, though no or limited use of sophisticated lighting ‘effects’, Occasional lamps, reading lights, perhaps picture lights.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3462,7 +3493,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "Lighting with good fittings. Main light plus one or two small occasional lamps",
+   "text": "Lighting with good fitting. Main light plus one or two small occasional lamps,",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3476,7 +3507,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "Acceptable light for practical use",
+   "text": "Acceptable light for practical use.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3490,7 +3521,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Low quality fittings in poor condition, exposed, fraying wires, wobbly fittings, loose plugs. Dim gloomy effect creating dark areas. Glaring, irritating, harsh fluorescent lights with no diffuser. Bare globes, cracked/damaged fittings or lights that are not working",
+   "text": "Low quality feltings in poor condition, exposed, fraying wires, wobbly fittings, loose plugs. Dim gloomy effect creating dark areas. Glaring, irritating, harsh fluorescent lights with no diffuser. Bare globes, cracked/ damaged fittings or lights that are not working.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3504,7 +3535,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Highly co-ordinate and matching cutlery and crockery, including additional accessories. Luxurious linen — large range of cutlery and glassware to complement a range of uses. Provision of appropriate styles of cutlery, glasses or crystal for different uses. An emphasis on style and high quality, matching and co-ordinate. Additional features, such as raisins, candlesticks, coasters, etc.",
+   "text": "Highly co-ordinate and matching cutlery and crockery, including additional accessories. Luxurious linen-Large range of cutlery and glass-ware to complement a range of uses Provision of appropriate styles of cutlery, glasses or crystal for different uses. A n emphasis on style and high quality, matching and co-ordinate. Additional features, such as raises, candlesticks, coasters, etc",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3518,7 +3549,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Linen and large napkins, ice buckets, sauce boats and jam pots, etc., of high quality material. Provision of appropriate styles of cutlery, glasses or crystal for different uses",
+   "text": "Linen and large napkins, ice buckets, sauce boats and jam pots, etc of high quality material provision of appropriate styles of cutlery, glasses or crystal for different uses.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3532,7 +3563,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "Quality crockery, fine glass and stainless steel. Cutlery and crockery with main service matching. Accessories may be of different style but good quality. Thick (multi-ply) paper napkins",
+   "text": "Quality crockery, fine glass and Stainless steel. Cutlery and Crockery with main service matching. Accessories may be of different style but good quality. Thick (multi-ply) paper napkins",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3546,7 +3577,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 6,
    "max_points": 15,
-   "text": "Variety of styles and acceptable quality. Napkins of acceptable material and made — sauces in bottles and/or packets",
+   "text": "Variety of styles and acceptable quality. Napkins of acceptable material and made-sauces in bottles and or packets.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3560,7 +3591,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 0,
    "max_points": 15,
-   "text": "Mismatched patterns. Cracks, chips, well used appearance. Pyrex or low quality functional crockery. Small, thin (one-ply) napkins. Sticky sauce bottles on table",
+   "text": "Mismatched patterns. Cracks, chips, well used appearance. Pyrex or low quality functional crockery. Small, thin (one-ply) napkins. Sticky sauces bottles on table.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3574,7 +3605,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Superb, relaxing and calming atmosphere, with beautifully designed décor and luxurious furniture with additional design features and objects. Soundproofing throughout the property. A/C. Sufficient covers for 80% of maximum occupancy",
+   "text": "Superb, relaxing and calming atmosphere, with beautifully designed décor and luxurious furniture with additional design features and objects. Soundproofing throughout the property. A/c. sufficient covers for 80% of maximum occupancy",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3588,7 +3619,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Harmonious combination of décor, lighting and comfortable furniture. Soothing co-ordinated effect. No jarring elements. Attractive architectural features. Spacious rooms. A/C. Sufficient covers for 60% of maximum occupancy",
+   "text": "Harmonious combination of décor, lighting and comfortable furniture. Soothing co-ordinated effect. No jarring elements. Attractive architectural features. Spacious rooms. A/C sufficient covers for 60% of maximum occupancy",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3602,7 +3633,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "Comfortable, relaxed feel. Some busy music in background but not intrusive, co-ordinated décor, finishing, etc. A/C. Sufficient covers for 60% of maximum occupancy",
+   "text": "Comfortable, relaxed feel. Some busy music in background but not intrusive, co-ordinate décor, finishing, etc. A/c sufficient covers for 60% of maximum occupancy.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3616,7 +3647,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "Comfortable, relaxed feel. Sufficient cover for 50% of maximum occupancy",
+   "text": "Comfortable, relaxed feel. Sufficient cover for 50% of maximum occupancy.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3630,7 +3661,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "Acceptable level of comfort. Sufficient cover for 50% of maximum occupancy",
+   "text": "Acceptable level of comfort. Sufficient cover for 50% of maximum occupancy.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3644,7 +3675,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Uncomfortable, awkward seating in an area clearly used for other purposes. Loud noises from TVs, radios, etc. Smoky, old persistent cooking smells. Draughty. No personal touches. Nothing to look at or read",
+   "text": "Uncomfortable, awkward seating in an area clearly used for other purposes. Loud noises from TVs, radios, etc. Smoky, old persistent cooking smells, Draughty, No personal touches. Nothing to look at or read",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3658,7 +3689,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 30,
    "max_points": 30,
-   "text": "Exemplary presentation on high quality plates with exquisite garnishes. Gastronomic combination of flavours, colours, and textures, served at just the right temperature",
+   "text": "Exemplary presentation on high quality plates with exquisite garnishes Gastronomic combination of flavours, coloures, and textures, served at just the right temperature",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3672,7 +3703,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 25,
    "max_points": 30,
-   "text": "Well-presented food on appropriate plates with attractive garnishes. Combination of colours, textures and shapes. Care in execution with attention to visual appeal. Carvery to be attended and refreshed. Buffet replenished and refreshed",
+   "text": "Well presented food on appropriate plates with attractive garnishes. Combination of colors, textures and shapes. Care in execution with attention to visual appeal. carvery to be attended and refreshed. Buffet replenished and refreshed",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3686,7 +3717,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 15,
    "max_points": 30,
-   "text": "Food presentation with obvious care and attention to detail with visual effect",
+   "text": "Food presentation with obvious care and attention to detail with visual effect.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3700,7 +3731,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 10,
    "max_points": 30,
-   "text": "Attractive arrangement and garnishes. Tendency to follow standard garnishing",
+   "text": "Attractive arrangement and garnishes. Tendency to follow standard garnishing.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3714,7 +3745,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 5,
    "max_points": 30,
-   "text": "Food presented in acceptable manner with an acceptable variety of colours and textures, minimal garnishing",
+   "text": "Food presented in acceptable manner with an acceptable variety of coloures and textures minimal garnishing",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3728,7 +3759,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 30,
-   "text": "Badly presented. No variety of colours and textures. Dull combination. No garnish. No careful arrangements. Some drying out of food, wrinkled skin on sauce. Lukewarm",
+   "text": "Badly presented. No variety of coloures and textures. Dull combination. No garnish. No careful arrangements. Some drying out of food, wrinkled skin on sauce. Luke warm.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3742,7 +3773,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 50,
    "max_points": 50,
-   "text": "Unique dishes using the best available ingredients. Variety on the menu, superb attention to detail and combinations of flavours. Minimum three-course meal of entrée, main (choice of three) and dessert. Child menu",
+   "text": "Unique dishes using the best available ingredients. Variety on the menu superb attention to detail and combinations of flavors. Minimum three course meal of entrée, main (choice of three) and dessert child menu.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3770,7 +3801,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 20,
    "max_points": 50,
-   "text": "Evidence of aiming for better choice. Fresh and balanced ingredients. Child menu",
+   "text": "Evidence of aiming for better choice. Fresh and balanced ingredients, child menu",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3784,7 +3815,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 10,
    "max_points": 50,
-   "text": "A mixture of fresh ingredients and well-prepared meals. Obvious care and attention paid to preparation but simpler in style. Child menu",
+   "text": "A mixture of fresh ingredients and well prepared meals. Obvious care and attention paid to preparation but simpler in style. Child menu.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3798,7 +3829,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 5,
    "max_points": 50,
-   "text": "Acceptable food prepared in a basic way with minimal options and variety which is sufficiently warm and appetizing. Child portions",
+   "text": "Acceptable food prepared in a basic way with minimal options and variety which is sufficiently warm and appetizing child portions",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3812,7 +3843,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 50,
-   "text": "Lowest variety and types of ingredients, poorly prepared. Burnt, dried out, over salted. Unappetizing, inedible",
+   "text": "Lowest variety and types of ingredients, poorly prepared. Burnt, dried out, over salted. Un appetizing, Inedible",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3826,7 +3857,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Range of hot and cold food. Plated main course and eggs cooked to guest's order. Fresh ingredients and wide choice. Specialty foods and unusual dishes. Table service essential. Sufficient covers for full occupancy",
+   "text": "Range of hot and cold food. Plated main course and eggs cooked to guests order. Fresh ingredients and wide choice. Specialty foods and unusual dishes. Table service essential. Sufficient covers for full occupancy.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3840,7 +3871,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Cold buffet neatly set out, attractive containers. May opt for plated cold courses. Preferably plated main course. Variety of fresh ingredients. Selection of breads and pastries, service must be offered. Sufficient covers for full occupancy",
+   "text": "Cold buffet nearly set out, attractive containers. May opt for plated cold courses. Preferably plated main course. Variety of fresh ingredients. Selection of breads and pastries service must be offered. Sufficient covers for full occupancy",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3854,7 +3885,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "Range of items on buffet or fewer cold courses. Smaller range of cooked items. Fresh ingredients. Perhaps lower skill in preparation, but noticeable attempt to provide variety and some unusual items. Sufficient covers for full occupancy",
+   "text": "Range of items on buffet or fewer cold courses. Smaller range of cooked items. Fresh ingredients. Perhaps lower skill in preparation, but noticeable attempt to provide variety of and some unusual items. Sufficient covers for full occupancy.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3868,7 +3899,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "Range of cold and hot courses. All ingredients of fresh varieties",
+   "text": "Range of cold and hot courses. All ingredients of fresh varieties.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3882,7 +3913,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "Sufficient breakfast served with acceptable choice of cooked items",
+   "text": "Sufficient breakfast served with acceptable choice of cooked items.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3896,7 +3927,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "No choice of food. No variety and low quality of ingredients. Badly cooked",
+   "text": "No choice of food. No variety and low quality of ingredients. Badly cooked.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3910,7 +3941,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 25,
    "max_points": 25,
-   "text": "Bar area separate from dining areas. Bar and table service. Extensive range of international alcoholic and soft drinks including premium brands. International wine list. Draft and bottled beers and wines by the glass. Nibblies provided with drinks. Local wines, beers and spirits available. Extensive cocktail menu with house special",
+   "text": "Bar area separate from dining areas. Bar and table service. Extensive range of international alcoholic and soft drinks including premium brands. International wine list. Draft and bottled beers and wines by the glass. Nibblies provided with drinks. Local wines, beers and spirits available. Extensive cocktail menu with house special.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3924,7 +3955,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 20,
    "max_points": 25,
-   "text": "Bar area separate from dining areas. Bar and table service. Extensive range of alcoholic and soft drinks including premium brands for common spirits. Draft and bottled beers and wines by the glass. Nibbles provided with drinks. Local wines, beers and spirits available. Cocktail menu",
+   "text": "Bar area separate from dining areas. Bar and table service. Extensive range of alcoholic and soft drinks including premium brands for common spirits. Draft and bottled beers and wines by the glass Nibbles provided with drinks. Local wines beers and spirits available. Cocktail menu.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3938,7 +3969,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 15,
    "max_points": 25,
-   "text": "Bar area separate from dining areas. Bar and table service. Extensive range of alcoholic and soft drinks including premium brands. Wines by the glass. Nibbles available as extras. Local beers available",
+   "text": "Bar area separate form dining areas. Bar and table service. Extensive range of alcoholic and soft drinks including premium brands. Wines by the glass. Nibbles available as extras. Local beers available.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3952,7 +3983,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 10,
    "max_points": 25,
-   "text": "Bar area separate from dining areas. Bar service. Limited range of common alcoholic and soft drinks. Nibbles available",
+   "text": "Bar area separate from dining areas. Bar service Limited range of common alcoholic and soft drinks. Nibbles available",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3966,7 +3997,21 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 5,
    "max_points": 25,
-   "text": "Bar service available in at least one seated public area. Limited range of common wines and beers with soft drink options",
+   "text": "Bar Service available in at least one seated public area. Limited range of common wines, and beers with soft drink options",
+   "mandatory": false,
+   "mandatory_note": null
+  },
+  {
+   "form_no": 5,
+   "form_name": "Bar and Dining Facilities",
+   "section": 2,
+   "title": "Bar",
+   "kind": "level",
+   "level": 6,
+   "level_label": "Fail",
+   "points": 0,
+   "max_points": 25,
+   "text": "No bar",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -3979,7 +4024,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 15,
    "max_points": 15,
-   "text": "Two restaurants offering breakfast and informal dining with separate more formal restaurant for lunch and dinner",
+   "text": "Two restaurant of offering breakfast, informal dining with separate more formal restaurant for lunch and dinner.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4018,7 +4063,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 10,
    "max_points": 10,
-   "text": "Public rest rooms adjacent to the restaurant",
+   "text": "public rest rooms adjacent to the restaurant",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4058,7 +4103,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "Staff in all positions displaying friendly and helpful demeanour and willingness to assist in any situation. Extra attention paid at check-in, during meals and at check-out as to whether anything else can be done to make the stay more enjoyable. Proactive provision of tourist information, luggage assistance, car wash, etc. shown on an ongoing basis",
+   "text": "Staff in all positions displaying friendly and helpful demeanour and willingness to assist in any situation. Extra attention paid at check in, during meals and at check out as to whether anything else can be done to make the stay more enjoyable. Proactive provision of tourist information, luggage assistance car wash etc. shown on an ongoing basis.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4072,7 +4117,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 16,
    "max_points": 20,
-   "text": "Warm friendly smile. Helpful attitude. Help with luggage and provision of information about the establishment. Everyone at the establishment has an excellent rapport with guests and is willing to please",
+   "text": "Warm friendly smile. Helpful attitude Help with luggage and provision of information about the establishment.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4086,7 +4131,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 12,
    "max_points": 20,
-   "text": "Cheerful demeanour and attitude. Guests shown to room and given necessary information. Asked if anything else is required",
+   "text": "Cheerful demeanour and attitude. Guests shown to room and given necessary information Asked if anything else required.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4100,7 +4145,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 10,
    "max_points": 20,
-   "text": "Pleasant appearance. Willingness to help when asked",
+   "text": "Pleasant appearance. Willingness to help when asked.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4114,7 +4159,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 8,
    "max_points": 20,
-   "text": "Acceptable behaviour in carrying out required duties",
+   "text": "Acceptable behavior in carrying out required duties",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4128,7 +4173,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 20,
-   "text": "Surly or rude behaviour, clear indifference to guests. Irritation at being asked for anything",
+   "text": "Surly or rude behaviour, Clear indifference to guests. Irritation at being asked for anything Clean neat and tidy appearance.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4142,7 +4187,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Immaculate presentation. High quality and professional uniforms. Pristine grooming including very neat hair and polished shoes",
+   "text": "Immaculate presenttion. High quality and professional uniforms. Pristine grooming including very neat hair and polished shoes",
    "mandatory": false,
    "mandatory_note": "Clean, neat and appropriately uniform dress for the staff with proper identification are mandatory requirements for all stars"
   },
@@ -4156,7 +4201,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Clean, neat, appropriate dress. A general smart, well-groomed appearance",
+   "text": "Clean, neat, appropriate drees. A general smart, well- groomed appearance.",
    "mandatory": false,
    "mandatory_note": "Clean, neat and appropriately uniform dress for the staff with proper identification are mandatory requirements for all stars"
   },
@@ -4170,7 +4215,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "All clothing clean and smart appearance",
+   "text": "All clothing clear and smart appearance",
    "mandatory": false,
    "mandatory_note": "Clean, neat and appropriately uniform dress for the staff with proper identification are mandatory requirements for all stars"
   },
@@ -4184,7 +4229,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "A noticeable attempt to be smart. No stains, tears, etc.",
+   "text": "A noticeable attempt to be smart. No stains, tears, etc",
    "mandatory": false,
    "mandatory_note": "Clean, neat and appropriately uniform dress for the staff with proper identification are mandatory requirements for all stars"
   },
@@ -4198,7 +4243,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "Basic uniform that is clean and tidy. Neat and hygienic appearance",
+   "text": "Basic uniform that is clean and tidy Neat and hygienic appearance.",
    "mandatory": false,
    "mandatory_note": "Clean, neat and appropriately uniform dress for the staff with proper identification are mandatory requirements for all stars"
   },
@@ -4212,7 +4257,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Clothing dirty, stained, frayed, holed. Dirty shoes. Hands and fingernails grubby. Hair unwashed and out of control. Unshaven. Personal hygiene lacking",
+   "text": "Clothing dirty, stained, frayed, holed, Dirty shoes. Hands and fingernails grubby. Hair unwashed and out of control. Unshaven Personal hygiene lacking.",
    "mandatory": false,
    "mandatory_note": "Clean, neat and appropriately uniform dress for the staff with proper identification are mandatory requirements for all stars"
   },
@@ -4226,7 +4271,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "Efficient and helpful telephone reservation. Ability to make a prompt and effective reservation, for a minimum of 18 hours to 24 hours a day. All details taken down and checked. Every booking confirmed by letter, fax, e-mail or text message. Prompt thorough check-in. All essential information given to guests: layout of property, available facilities, meal times, etc. Any messages forwarded promptly. Efficient communication with other departments, porters, booking of restaurant tables, etc. Evidence of an on-line guest history programme",
+   "text": "Efficient and helpful telephone reservation Ability to make a prompt and effective reservation, for a minimum of 18 hours to 24 hours a day. All details taken down and checked. Every booking confirmed by letter, fax, e-mail or text message. Prompt thorough check-in. all essential information given to guests. Layout of property, available facilities, meal times, etc. Any messages forwarded promptly. Efficient communication with other departments, porters, booking of restaurant tables, etc. Evidence of an on-line guest history program",
    "mandatory": false,
    "mandatory_note": "Reservation system that has proper documentation is mandatory requirement for stars greater than two stars"
   },
@@ -4240,7 +4285,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 16,
    "max_points": 20,
-   "text": "Reservations dealt with very effectively. Ability to make a prompt and effective reservation during the day and up to 11:00 pm. Confirmation of booking provided on request. Check-in conducted very effectively and information on range of key facilities provided",
+   "text": "Reservations dealt with very effectively, Ability to make a prompt and effective reservation during the day and up to 11:00 pm. Confirmation of booking providing on request. Check-in conducted very effectively and information on range of key facilities provided.",
    "mandatory": false,
    "mandatory_note": "Reservation system that has proper documentation is mandatory requirement for stars greater than two stars"
   },
@@ -4254,7 +4299,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 12,
    "max_points": 20,
-   "text": "Reservations dealt with promptly. Ability to make a prompt and effective reservation during the day and up to 9 pm. All necessary information taken and provided. Efficient check-in. Always given full information about facilities",
+   "text": "Reservations dealt with promptly. Ability to make a prompt and effective reservation during day and up to 9 p m. All necessary information take and provided. Efficient Chick-in. Always given full information about facilities.",
    "mandatory": false,
    "mandatory_note": "Reservation system that has proper documentation is mandatory requirement for stars greater than two stars"
   },
@@ -4282,7 +4327,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 8,
    "max_points": 20,
-   "text": "Full guest details taken. Guests directed to their room and given a brief explanation of location of main hotel/lodge facilities in a straightforward manner",
+   "text": "Full guest details taken. Gussets directed to their room and given a brief explanation of location of main hotel lodge facilities in a straight forward manner.",
    "mandatory": false,
    "mandatory_note": "Reservation system that has proper documentation is mandatory requirement for stars greater than two stars"
   },
@@ -4296,7 +4341,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 20,
-   "text": "Name only taken. Key given without direction to room. Administrative errors not proficiently rectified, surly manner. Marked reluctance to give any help",
+   "text": "Name only taken. Key given without direction to room. Administrative errors not proficiently rectified surly manner. Marked reluctance to give any help",
    "mandatory": false,
    "mandatory_note": "Reservation system that has proper documentation is mandatory requirement for stars greater than two stars"
   },
@@ -4310,9 +4355,9 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Dedicated porterage staff dressed in identifiable porter uniform. Professional presence and always on hand to attend to guest needs. Porters take control of luggage from guest's arrival to prompt delivery in bedroom. Same quality of service repeated on departure. Full knowledge of accommodation, tourist attractions and visitor services throughout the city/area",
+   "text": "Dedicated porterage staff dressed in identifiable porter uniform. Professional presence and always on hand to attend to guest needs. Porters take control of luggage from guest’s arrival to prompt delivery in bedroom. Same quality of service repeated on departure. Full knowledge of accommodation, tourist attractions and visitor services throughout the city/area.",
    "mandatory": false,
-   "mandatory_note": "Regular porterage service is mandatory requirement for 3, 4 & 5 star hotels"
+   "mandatory_note": "Regular porterrage service is Mandatory requirement for 3,4 & 5 Star hotels"
   },
   {
    "form_no": 6,
@@ -4324,9 +4369,9 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Smart, helpful manner of staff readily available. Porters offer to assist guests with bags when they see guests who are carrying their own bags. Full knowledge of accommodation facilities and local area",
+   "text": "Smart, helpful manner of staff readily available. Porters offer to assist guests with bags when they see guests who are carrying there. Ownbags. Full knowledge of accommodation facilities and local area.",
    "mandatory": false,
-   "mandatory_note": "Regular porterage service is mandatory requirement for 3, 4 & 5 star hotels"
+   "mandatory_note": "Regular porterrage service is Mandatory requirement for 3,4 & 5 Star hotels"
   },
   {
    "form_no": 6,
@@ -4338,9 +4383,9 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "Willing and friendly. Knowledgeable of accommodation facilities and local area, willing to find out more. May have other duties but endeavours to be prompt",
+   "text": "Willing and friendly. Knowledgeable of accommodation facilities and local area, willing to find out more. May have other duties but endeavorus to be prompt.",
    "mandatory": false,
-   "mandatory_note": "Regular porterage service is mandatory requirement for 3, 4 & 5 star hotels"
+   "mandatory_note": "Regular porterrage service is Mandatory requirement for 3,4 & 5 Star hotels"
   },
   {
    "form_no": 6,
@@ -4352,9 +4397,9 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "Member of staff available to carry bags although they may have other duties. Cheerful, but not necessarily skilled in dealing with matters outside hotel/lodge environs. Happy to help where he or she can",
+   "text": "Member of staff available to carry bags although they may have other duties, Cheerful, but not necessarily skilled in dealing with matters outside hotel/ lodge environs. Happy to help where he or she can.",
    "mandatory": false,
-   "mandatory_note": "Regular porterage service is mandatory requirement for 3, 4 & 5 star hotels"
+   "mandatory_note": "Regular porterrage service is Mandatory requirement for 3,4 & 5 Star hotels"
   },
   {
    "form_no": 6,
@@ -4366,9 +4411,9 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "Assistance with luggage available on request throughout the day and evening",
+   "text": "Assistance with luggage available on request throughout the day and evening.",
    "mandatory": false,
-   "mandatory_note": "Regular porterage service is mandatory requirement for 3, 4 & 5 star hotels"
+   "mandatory_note": "Regular porterrage service is Mandatory requirement for 3,4 & 5 Star hotels"
   },
   {
    "form_no": 6,
@@ -4380,9 +4425,9 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Bags ignored or taken to wrong room with error not proficiently rectified. Great difficulty in finding a porter when one is required. Unforthcoming, unhelpful and clearly resents having to carry other people's bags. Not interested in helping guests",
+   "text": "Bags ignored or taken to wrong room with error not proficiently rectified. Great difficulty in finding a porter when one is required. Unforthcoming unhelpful and clearly resents having to carry other people’s bags. Not interested in helping guests.",
    "mandatory": false,
-   "mandatory_note": "Regular porterage service is mandatory requirement for 3, 4 & 5 star hotels"
+   "mandatory_note": "Regular porterrage service is Mandatory requirement for 3,4 & 5 Star hotels"
   },
   {
    "form_no": 6,
@@ -4394,9 +4439,9 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Prompt and efficient arrangement. Telephone answered promptly. Order delivered with minimal delay, within maximum of 30 minutes. Attentive manner. Orders correct, no items wrong or missing. Selection of condiments and high level presentation. Quality cutlery in maid and napkin provided. Dirty dishes removed at earliest convenience. 24 hours room service available",
+   "text": "Prompt and efficient arrangement. Telephone answered promptly. Order delivered with minimal delay with in maximum of 30 minutes. Attentive manner. Orders correct no items wrong or missing. Selection of condiments and high level presentation Quality cutlery in made and napkin provided. Dirty dishes removed at earliest convenience. 24 hours room service available.",
    "mandatory": false,
-   "mandatory_note": "The availability of room service facilities is mandatory requirement for three, four and five star"
+   "mandatory_note": "The availability of room service facilities are mandatory requirement for three four and five Star"
   },
   {
    "form_no": 6,
@@ -4408,9 +4453,9 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Order taken in pleasant manner. Delivered promptly within 30 minutes. Positive attitude. Order correct. Asks if anything else required. Tray collected from outside room. If outsourced, a tray (or table) with quality plate and cutlery is provided by the accommodation establishment on which the guest can place their food. 18 hours room service available",
+   "text": "Order taken in pleasant manner Delivered promptly within 30 minutes. Positive attitude Order correct. Asks if anything else required. Tray collected from out side room. If outsourced a tray(or table) with quality plate and cutlery is provided by the accommodation establishment. on which the guest can place their food. 18 hours room service available",
    "mandatory": false,
-   "mandatory_note": "The availability of room service facilities is mandatory requirement for three, four and five star"
+   "mandatory_note": "The availability of room service facilities are mandatory requirement for three four and five Star"
   },
   {
    "form_no": 6,
@@ -4422,9 +4467,9 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "Order taken in a polite and pleasant manner. Delivered in time within 40 minutes. 18 hours room service available",
+   "text": "Order taken in a polite and pleasant manner. Delivered in time within 40 minutes. 18 hours room service available.",
    "mandatory": false,
-   "mandatory_note": "The availability of room service facilities is mandatory requirement for three, four and five star"
+   "mandatory_note": "The availability of room service facilities are mandatory requirement for three four and five Star"
   },
   {
    "form_no": 6,
@@ -4436,9 +4481,9 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "Order taken efficiently. Order is correct and required condiments are provided",
+   "text": "Order taken efficiently. Order is correct and required condiments are provided.",
    "mandatory": false,
-   "mandatory_note": "The availability of room service facilities is mandatory requirement for three, four and five star"
+   "mandatory_note": "The availability of room service facilities are mandatory requirement for three four and five Star"
   },
   {
    "form_no": 6,
@@ -4450,9 +4495,9 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "Most items on the room service menu are available. Acceptable level of service and delivery. Tray may be left outside room",
+   "text": "Most items on the room service menu are available. Acceptable level of service and delivery. Tray may be left outside room.",
    "mandatory": false,
-   "mandatory_note": "The availability of room service facilities is mandatory requirement for three, four and five star"
+   "mandatory_note": "The availability of room service facilities are mandatory requirement for three four and five Star"
   },
   {
    "form_no": 6,
@@ -4464,9 +4509,9 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Long delay in answering phone. No knowledge of what is available. Room service not available until chefs come in for shift. Order wrong. No tray. Dirty dishes never taken or left for a long time to clear away",
+   "text": "Long delay in answering phone. No knowledge of what is available. Room service not available until chefs come in for shift. Order wrong. No tray. Dirty dishes never taken or left for a long time to clear away.",
    "mandatory": false,
-   "mandatory_note": "The availability of room service facilities is mandatory requirement for three, four and five star"
+   "mandatory_note": "The availability of room service facilities are mandatory requirement for three four and five Star"
   },
   {
    "form_no": 6,
@@ -4478,9 +4523,9 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 7,
    "max_points": 7,
-   "text": "Full laundry/dry cleaning service (6 days a week)",
+   "text": "Full laundry/dry cleaning service ( 6 days a week)",
    "mandatory": false,
-   "mandatory_note": "Dry cleaning service is mandatory requirement for four and five stars"
+   "mandatory_note": "dry cleaning service is mandatory requirement for four and five stars"
   },
   {
    "form_no": 6,
@@ -4492,9 +4537,9 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 4,
    "max_points": 7,
-   "text": "Limited laundry/dry cleaning service (minimum 3 days)",
+   "text": "limited laundry / dry cleaning service (minimum 3 days)",
    "mandatory": false,
-   "mandatory_note": "Dry cleaning service is mandatory requirement for four and five stars"
+   "mandatory_note": "dry cleaning service is mandatory requirement for four and five stars"
   },
   {
    "form_no": 6,
@@ -4506,9 +4551,9 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 2,
    "max_points": 7,
-   "text": "Communal laundry provided",
+   "text": "communal laundry provided",
    "mandatory": false,
-   "mandatory_note": "Dry cleaning service is mandatory requirement for four and five stars"
+   "mandatory_note": "dry cleaning service is mandatory requirement for four and five stars"
   },
   {
    "form_no": 6,
@@ -4520,9 +4565,9 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 3,
    "max_points": 7,
-   "text": "Express service available (2 hours or less)",
+   "text": "Express service available ( 2 hours or less)",
    "mandatory": false,
-   "mandatory_note": "Dry cleaning service is mandatory requirement for four and five stars"
+   "mandatory_note": "dry cleaning service is mandatory requirement for four and five stars"
   },
   {
    "form_no": 6,
@@ -4534,7 +4579,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "Exceptionally friendly, polite and professional staff. High level of knowledge about food and wine and recommendations provided to guests on best match of food and wine. Timing of courses is impeccable. Napkin replaced, folded up every time guest leaves the table. Drinks topped up at regular intervals without being intrusive",
+   "text": "Exceptionally friendly, polite and professional staff. High level of knowledge about food and wine and recommendations provided to guests on best match of food and wine. Timing of courses is impeccable. Napkin replaced folded up every time guest leaves the table. Drinks topped up at regular intervals without being intrusive.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4548,7 +4593,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 16,
    "max_points": 20,
-   "text": "Cheerful, friendly, polite and well-trained staff. Well-informed about food and wine. Prompt and efficient service. Correct cutlery and glasses supplied for each meal. Good judgement on timing of courses and drinks. Any further needs are responded to. Prompt service, dirty dishes cleaned promptly and top-ups noted",
+   "text": "Cheerful friendly, polite and well-trained staff. Well-informed about food and wine. Prompt and efficient service. Correct cutlery and glasses supplied for each meal. Good judgement on timing of courses and drinks. Any further needs are responded to. prompt service, dirty dishes cleaned promptly and top-ups noted.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4562,7 +4607,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 12,
    "max_points": 20,
-   "text": "Well-motivated staff. Very good knowledge of food and wine",
+   "text": "Well-motivated staff. Very good knowledge of food and wine.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4576,7 +4621,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 10,
    "max_points": 20,
-   "text": "Friendly staff, efficient service. Good knowledge of food and wine. Requests dealt with pleasantly",
+   "text": "Friendly staff, efficient service. Good knowledge of food and wine. Requests dealt with pleasantly.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4590,7 +4635,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 8,
    "max_points": 20,
-   "text": "Acceptable service levels. Neutral attitude by staff who are able to assist to a degree",
+   "text": "Acceptable service levels. Neutral attitude by staff who are able to assist to a degree.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4604,7 +4649,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 20,
-   "text": "Inefficient slow service. Dirty dishes not cleared. Inappropriate cutlery and glasses supplied for each meal. Lack of knowledge of food and wine. Unfriendly and unhelpful demeanour",
+   "text": "Inefficient slow service. Dirty dishes not cleared. Inappropriate cutlery and glasses supplied for each meal. Lack of knowledge of food and wine. Unfriendly and unhelpful demeanour.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4618,7 +4663,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Bill pre-prepared and every item explained by receptionist. Staff efficient with all methods of payment. Guests asked if they enjoyed their stay and if there was anything that didn't meet their expectations. Guests also asked if they would like to be kept up to date with any future specials or special events. Positive last impression",
+   "text": "Bill pre-prepared and every item explained by receptionist. Staff efficient with all methods of payment. Guests asked if they enjoyed their stay and if there was anything that didn't meet their expectations. Guests also asked if they would like to be kept up to date with any future specials or special events. Positive last impression.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4632,7 +4677,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Prompt attention. Bill correct in all details. Every item explained by receptionist. Guests asked if they enjoyed their stay. Positive last impression. Staff well versed in all methods of payment. Prompt attention and bill correct. Attempt at excellence. Cheerful demeanour",
+   "text": "Prompt attention. Bill correct in all details. Every item explained by receptionist. Guests asked if they enjoyed their stay. Positive last impression. Staff well versed in all methods of payment. Prompt attention and bill correct. Attempt at excellence. Cheerful demeanour.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4660,7 +4705,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "Bill correct. Staff is efficient",
+   "text": "Bill correct. Staff is efficient.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4674,7 +4719,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "Bill wrong and unexplained. Staff has no idea and is unwilling to assist the guests. Surly manner",
+   "text": "Bill wrong and unexplained. Staff has no idea and is unwilling to assist the guests. Surly manner.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4688,7 +4733,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Long wait. Staff unable to manage some forms of payment",
+   "text": "Long wait. Staff unable to manage some forms of payment.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4702,7 +4747,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Information pack in bedrooms, reception or lounge. Information covers immediate and surrounding area as well as specific accommodation information. Books, pamphlets on matters of local interest, leisure facilities, etc. Staff well versed on relevant tourist information and willing to inform tourists on the local area. Outstanding attention to personalized itineraries and interest in guest's information requirements is shown. Tour booking service available. Information TV or touch screens in reception area. A concierge service is also available",
+   "text": "Information pack in bedrooms, reception or lounge. Information covers immediate and surrounding area as well as specific accommodation information. Books, pamphlets on matters of local interest, leisure facilities, etc. Staff well versed on relevant tourist information and willing to inform tourists on the local area. Outstanding attention to personalized itineraries and interest in guest’s information requirements is shown. Tour booking service available. Information TV or touch screens in reception area. A concierge service is also available.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4716,7 +4761,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Tourist information provided at reception or in rooms. Staff have excellent knowledge of local attractions and can provide it if asked. Staff are willing to assist with bookings of activities if requested. A concierge service is also available",
+   "text": "Tourist information provided at reception or in rooms. Staff have excellent knowledge of local attractions and can provide it if asked. Staffs are willing to assist with bookings of activities if requested. A concierge service is also available.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4744,7 +4789,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "Good variety of pamphlets available on surrounding area. Staff able to assist to a degree",
+   "text": "Good variety of pamphlets available on surrounding area. Staff able to assist to a degree.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4758,7 +4803,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "Acceptable amount of information at reception only. Staff may have some gaps in required knowledge but can point customer in direction where they can get additional information",
+   "text": "Acceptable amount of information at reception only. Staff may have some gaps in required knowledge but can point customer in direction where they can get additional information.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4772,7 +4817,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "No information or out-of-date information. Staff unable to assist",
+   "text": "No information or out-of-date information. Staff unable to assist.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4787,7 +4832,7 @@ window.ESA_DATA = {
    "max_points": 10,
    "text": "Automatic direct dial/operator assisted phones",
    "mandatory": false,
-   "mandatory_note": "Availability of business centre is mandatory requirement for three, four and five stars"
+   "mandatory_note": "Availability of business center is mandatory requirement for three four and five stars"
   },
   {
    "form_no": 6,
@@ -4798,9 +4843,9 @@ window.ESA_DATA = {
    "level": null,
    "points": 10,
    "max_points": 10,
-   "text": "24/7 operator assisted",
+   "text": "24/7 Operator assisted",
    "mandatory": false,
-   "mandatory_note": "Availability of business centre is mandatory requirement for three, four and five stars"
+   "mandatory_note": "Availability of business center is mandatory requirement for three four and five stars"
   },
   {
    "form_no": 6,
@@ -4811,9 +4856,9 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Limited access",
+   "text": "limited access",
    "mandatory": false,
-   "mandatory_note": "Availability of business centre is mandatory requirement for three, four and five stars"
+   "mandatory_note": "Availability of business center is mandatory requirement for three four and five stars"
   },
   {
    "form_no": 6,
@@ -4824,9 +4869,9 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Pay telephone/office phone only (24 hr access)",
+   "text": "pay telephone/office phone only (24 hr access)",
    "mandatory": false,
-   "mandatory_note": "Availability of business centre is mandatory requirement for three, four and five stars"
+   "mandatory_note": "Availability of business center is mandatory requirement for three four and five stars"
   },
   {
    "form_no": 6,
@@ -4839,7 +4884,7 @@ window.ESA_DATA = {
    "max_points": 10,
    "text": "Current local phone book provided in all rooms",
    "mandatory": false,
-   "mandatory_note": "Availability of business centre is mandatory requirement for three, four and five stars"
+   "mandatory_note": "Availability of business center is mandatory requirement for three four and five stars"
   },
   {
    "form_no": 6,
@@ -4852,7 +4897,7 @@ window.ESA_DATA = {
    "max_points": 10,
    "text": "Additional handset provided in each room",
    "mandatory": false,
-   "mandatory_note": "Availability of business centre is mandatory requirement for three, four and five stars"
+   "mandatory_note": "Availability of business center is mandatory requirement for three four and five stars"
   },
   {
    "form_no": 6,
@@ -4865,7 +4910,7 @@ window.ESA_DATA = {
    "max_points": 10,
    "text": "Service directory and operating instructions provided",
    "mandatory": false,
-   "mandatory_note": "Availability of business centre is mandatory requirement for three, four and five stars"
+   "mandatory_note": "Availability of business center is mandatory requirement for three four and five stars"
   },
   {
    "form_no": 6,
@@ -4878,7 +4923,7 @@ window.ESA_DATA = {
    "max_points": 10,
    "text": "Dedicated data line provided in room",
    "mandatory": false,
-   "mandatory_note": "Availability of business centre is mandatory requirement for three, four and five stars"
+   "mandatory_note": "Availability of business center is mandatory requirement for three four and five stars"
   },
   {
    "form_no": 6,
@@ -4889,9 +4934,9 @@ window.ESA_DATA = {
    "level": null,
    "points": 10,
    "max_points": 10,
-   "text": "Wireless internet access in all rooms, business desk provided (in addition to table/bench, internet kiosk on property)",
+   "text": "Wireless internet access in all rooms Business desk provided (in addition to table/bench Internet kiosk on property)",
    "mandatory": false,
-   "mandatory_note": "Availability of business centre is mandatory requirement for three, four and five stars"
+   "mandatory_note": "Availability of business center is mandatory requirement for three four and five stars"
   },
   {
    "form_no": 6,
@@ -4904,7 +4949,7 @@ window.ESA_DATA = {
    "max_points": 10,
    "text": "Photocopying facilities",
    "mandatory": false,
-   "mandatory_note": "Availability of business centre is mandatory requirement for three, four and five stars"
+   "mandatory_note": "Availability of business center is mandatory requirement for three four and five stars"
   },
   {
    "form_no": 6,
@@ -4917,7 +4962,7 @@ window.ESA_DATA = {
    "max_points": 10,
    "text": "Facsimile facilities",
    "mandatory": false,
-   "mandatory_note": "Availability of business centre is mandatory requirement for three, four and five stars"
+   "mandatory_note": "Availability of business center is mandatory requirement for three four and five stars"
   },
   {
    "form_no": 6,
@@ -4930,7 +4975,7 @@ window.ESA_DATA = {
    "max_points": 40,
    "text": "WiFi in public areas",
    "mandatory": false,
-   "mandatory_note": "Availability of business centre is mandatory requirement for three, four and five stars"
+   "mandatory_note": "Availability of business center is mandatory requirement for three four and five stars"
   },
   {
    "form_no": 7,
@@ -4954,7 +4999,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 20,
    "max_points": 20,
-   "text": "Adequate safe storage of cleaning materials and equipment, invisible to guests",
+   "text": "Adequate safe storage of cleaning materials and equipment invisible to guests",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4968,7 +5013,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Very high standard of thorough cleanliness and attention to detail. Well-made beds. Turn-down service. Room tidied, any trays taken away. Lights on and curtains drawn in the evening",
+   "text": "Very high standard of thorough cleanliness and attention detail. Well-made beds. Turn-down service. Room tidied, any trays taken away. Lights on and curtains drawn in the evening",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -4996,7 +5041,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "High standard of cleanliness. Room tidied, any trays taken away",
+   "text": "High standard of cleanliness. Room tidied, any trays taken away.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5010,7 +5055,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "All surfaces free from dirt and polished",
+   "text": "All surfaces free from dirt and polished.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5038,7 +5083,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Very heavy dust on all surfaces. Debris in wardrobes, drawers. Bits of paper, threads and other items, grit, etc. on carpet. Long-term neglect. A number of major maintenance issues. Blown bulbs or broken equipment",
+   "text": "Very heavy dust on all surfaces. Debris in wardrobes, drawers. Bits of paper, threads and other items, grit, etc. on carpet. Long-term neglect. A number of major maintenance issues. Blown bulbs or broken equipment.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5052,7 +5097,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "Fastidious attention to hygiene. All surfaces gleaming. Clean, fresh smell",
+   "text": "Fastidious attention to hygiene. All surfaces gleaming. Clean, fresh smell.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5066,7 +5111,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Generally excellent standard, surfaces gleaming. Clean, fresh smell",
+   "text": "Generally excellent standard, surfaces gleaming. Clean, fresh smell.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5080,7 +5125,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "Very good level of cleanliness. Surfaces and floors clean",
+   "text": "Very good level of cleanliness. Surfaces and floors clean.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5094,7 +5139,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "Good level of cleanliness. Surfaces and floors clean",
+   "text": "Good level of cleanliness. Surfaces and floors clean.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5108,7 +5153,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "Acceptable level of cleanliness. Surfaces and floors clean",
+   "text": "Acceptable level of cleanliness. Surfaces and floors clean.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5122,7 +5167,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 15,
-   "text": "Low standard of housekeeping. Dirt and dust on all surfaces. Long-term encrusted grime. Dirt, dust and hairs on floor, in corners. Flooring around toilet stained, smelly",
+   "text": "Low standard of housekeeping. Dirt and dust on all surfaces. Long-term encrusted grime. Dirt, dust and hairs on floor, in corners. Flooring around toilet stained, smelly.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5136,7 +5181,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 15,
    "max_points": 15,
-   "text": "All carpets well vacuumed and cleaned. Table surfaces well polished. Ashtrays clean. No fingerprints left on doorplates or light switches, etc. Flowers fresh and well arranged. Newspapers, books, etc. up to date and tidy",
+   "text": "All carpets well vacuumed and cleaned. Table surfaces well-polished. Ashtrays clean. No fingerprints left on doorplates or light switches, etc. Flowers fresh and well arranged. Newspapers, books, etc. up to date and tidy.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5150,7 +5195,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 12,
    "max_points": 15,
-   "text": "Excellent level of cleanliness. Generally a very good level of vacuum cleaning and dusting. Everything tidy and well arranged",
+   "text": "Excellent level of cleanliness. Generally a very good level vacuum cleaning and dusting. Everything tidy and well arranged.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5164,7 +5209,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 9,
    "max_points": 15,
-   "text": "Very good level of cleanliness. Easy seating area may have 'lived-in' feel with some books, magazines, etc. on tables",
+   "text": "Very good level of cleanliness. Easy seating area may have “lived-in” feel with some books, magazines, etc. on tables",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5178,7 +5223,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 7,
    "max_points": 15,
-   "text": "Clean and tidy with no smears or areas where dust has collected. Generally neat and well arranged",
+   "text": "Clean and tidy with no smears or areas where dust has collected. Generally neat and well arranged.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5192,7 +5237,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 6,
    "max_points": 15,
-   "text": "Clean and tidy with no smears on high and low surfaces. No clutter. Books and magazines may be out of date but are kept in tidy piles",
+   "text": "Clean and tidy with no smears on high and low surfaces. clutter. Books and magazines may be out of date but are kept in tidy piles.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5220,7 +5265,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 10,
    "max_points": 10,
-   "text": "Fastidious attention to hygiene. All surfaces gleaming. Clean and fresh smell. High level of efficiency",
+   "text": "Fastidious attention to hygiene. All surfaces gleaming. Clean and fresh smell. High level of efficiency.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5234,7 +5279,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 8,
    "max_points": 10,
-   "text": "Excellent standard of cleanliness",
+   "text": "Excellent standard of cleanliness.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5248,7 +5293,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 6,
    "max_points": 10,
-   "text": "Very good standard of cleanliness. Surfaces all clean. Floor cleaned and free from dirt and dust",
+   "text": "Very good standard of cleanliness. Surfaces all clean. Floor cleaned and free from dirt and dust.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5262,7 +5307,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 5,
    "max_points": 10,
-   "text": "Good standard of cleanliness. Surfaces all clean and well maintained",
+   "text": "Good standard of cleanliness. Surfaces all clean and well maintained.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5276,7 +5321,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 4,
    "max_points": 10,
-   "text": "Acceptable standard of cleanliness. Clean and well maintained",
+   "text": "Acceptable standard of cleanliness. Clean and well maintained.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5290,7 +5335,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 10,
-   "text": "Low standard of housekeeping. Dirt and dust on all surfaces. Long-term encrusted grime. Dirt and hairs on floor, in corners. Flooring around toilet stained and smelly",
+   "text": "Low standard of housekeeping. Dirt and dust on all surfaces. Long-term encrusted grime. Dirt and hairs on floor, in corners. Flooring around toilet stained and smelly.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5304,7 +5349,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "All areas immaculately clean. Tables always set to pristine standard",
+   "text": "All areas immaculately clean. Tables always set to pristine standard.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5332,7 +5377,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 10,
    "max_points": 20,
-   "text": "Very good standard of cleanliness — no dirt, dust, etc. Very good standards of cleaning and tidiness",
+   "text": "Very good standard of cleanliness – no dirt, dust, etc. Very good standards of cleaning and tidiness",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5374,7 +5419,7 @@ window.ESA_DATA = {
    "level_label": "Fail",
    "points": 0,
    "max_points": 20,
-   "text": "Smeared, ring-marked. Dead or dying flowers. Untidy piles of menus etc. scattered around. Marks, stains on tablecloths. Dirty, unclean ashtrays",
+   "text": "Smeared, ring marked. Dead or dying flowers. Untidy piles of menus etc. scattered around. Marks, stains on tablecloths. Dirty, unclean ashtrays.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5388,7 +5433,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 50,
    "max_points": 50,
-   "text": "Maintenance technician on call 24/7. Full range of replacement consumables and spare parts in stock. Replacement electrical fixtures e.g. TVs, minibars, telephones, hairdryers in stock",
+   "text": "Maintenance technician on call 24/7. Full range of replacement consumables and spare parts in stock. Replacement electrical fixtures e.g. TVs, minibars, telephones, hairdryers in stock.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5402,7 +5447,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 40,
    "max_points": 50,
-   "text": "Maintenance technician on call 8.00–20.00. Full range of replacement consumables and spare parts in stock. Replacement electrical fixtures e.g. TVs, minibars, telephones, hairdryers in stock",
+   "text": "Maintenance technician on call 8.00 – 20.00. Full range replacement consumables and spare parts in stock. Replacement electrical fixtures e.g. TVs, minibars, telephones, hairdryers in stock.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5416,7 +5461,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 30,
    "max_points": 50,
-   "text": "Maintenance technician on call 8.00–20.00. Full range of replacement consumables and spare parts in stock. Replacement electrical fixtures e.g. TVs, minibars, telephones, hairdryers available at 24 hrs notice",
+   "text": "Maintenance technician on call 8.00 – 20.00. Full range replacement consumables and spare parts in stock. Replacement electrical fixtures e.g. TVs, minibars, telephones, hairdryers available at 24 hrs notice.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5430,7 +5475,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 20,
    "max_points": 50,
-   "text": "Maintenance technician available at four hours notice 8.00–20.00. Full range of replacement consumables in stock",
+   "text": "Maintenance technician available at four hours notice 8.00 – 20.00. Full range of replacement consumables in stock.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5444,7 +5489,7 @@ window.ESA_DATA = {
    "level_label": "Satisfactory",
    "points": 10,
    "max_points": 50,
-   "text": "At least one member of staff trained to undertake basic maintenance e.g. changing light bulbs at all times. Basic consumables in stock",
+   "text": "At least one member of staff trained to undertake basic maintenance e g changing light bulbs at all times. Basic consumables in stock.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5523,7 +5568,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 15,
    "max_points": 15,
-   "text": "Communication equipment e.g. digital projector, screen, flipcharts, translation equipment",
+   "text": "Communication equipment eg digital projector, screen, flipcharts translation equipments",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5549,7 +5594,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 15,
    "max_points": 15,
-   "text": "VIP bedroom suite",
+   "text": "VIP Bedroom Suite",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5601,7 +5646,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 15,
    "max_points": 15,
-   "text": "Medium in-ground pool (more than 12m x 4m)",
+   "text": "Medium in ground pool (more than 12m x 4 m)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5614,7 +5659,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Small in-ground pool (less than 12m x 4m)",
+   "text": "Small in ground pool (less than 12m x 4 m)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5640,7 +5685,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "M & F saunas",
+   "text": "M & F Saunas",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5666,7 +5711,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "M & F steam rooms",
+   "text": "M & F Steam rooms",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5679,7 +5724,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "M & F massage provided in-house (professional)",
+   "text": "M & F Massage provided in-house (professional)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5692,7 +5737,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Resident lounge X 2",
+   "text": "Resident Lounge X 2",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5718,7 +5763,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Sporting facilities/gym",
+   "text": "Sporting Facilities/ Gym",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5757,7 +5802,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 10,
    "max_points": 10,
-   "text": "BBQ area",
+   "text": "BBQ Area",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5809,7 +5854,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 15,
    "max_points": 15,
-   "text": "Lost and found",
+   "text": "Lost and Found",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5822,7 +5867,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 4,
    "max_points": 4,
-   "text": "Water-efficient dishwashers installed",
+   "text": "Water efficient dishwashers installed",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5835,7 +5880,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 2,
    "max_points": 2,
-   "text": "Water-saving fittings in place (shower heads and taps fitted with aerators or specific water-saving fittings)",
+   "text": "Water-saving fittings in place. (Shower heads and taps which are fitted with aerators or specific water-saving fittings).",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5848,7 +5893,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 2,
    "max_points": 2,
-   "text": "'No towel change' option for guests — guests informed how to opt for this service, i.e. to hang towels up if no change is required or leave on the floor if a change is required",
+   "text": "“No towel change” option for guests. Guests need to be informed on how to opt for this service i.e. to hang towels up if no change is required or leave on the floor if a change is required.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5861,7 +5906,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 2,
    "max_points": 2,
-   "text": "'No linen change' option for guests — guests informed how to opt for this service",
+   "text": "“No linen change” option for guests. Guests need to be informed on how to opt for this service.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5874,7 +5919,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 2,
    "max_points": 2,
-   "text": "Re-use of grey water for garden watering — grey water from laundry, showers and hand basins can be treated and re-used",
+   "text": "Re-use of grey water for garden watering. Grey water from laundry, showers and hand basins can be treated and re-used.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5887,7 +5932,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 4,
    "max_points": 4,
-   "text": "Garden watering to be done either early morning or late afternoon to minimize evaporation",
+   "text": "Garden watering to be done either early morning or late afternoon to minimize evaporation.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5900,7 +5945,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 4,
    "max_points": 4,
-   "text": "In dry regions, garden landscaping designed to reduce water requirements",
+   "text": "In dry regions, garden landscaping should be designed to reduce water requirements.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5913,7 +5958,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 3,
    "max_points": 3,
-   "text": "Reduced flush or twin flush cisterns in all or most toilets",
+   "text": "Reduced flush or twin flush cisterns in all or most toilets.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5926,7 +5971,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Dish washing and laundry detergent is biodegradable",
+   "text": "Dish washing and laundry detergent is biodegradable.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5952,7 +5997,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 2,
    "max_points": 2,
-   "text": "All paper products (forms, menus, tablecloths/serviettes, letterheads, photo-copy paper) are made from recycled paper",
+   "text": "All paper products (forms, menu’s, table clothes/ serviettes, letterheads, photo-copy paper) are made from recycled paper.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5965,7 +6010,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 2,
    "max_points": 2,
-   "text": "Property has a recycling programme e.g. plastic, paper, glass, cans, printer cartridges etc.",
+   "text": "Property has a recycling programmed e.g. plastic, paper, glass, cans, printer cartridges etc.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -5978,7 +6023,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 2,
    "max_points": 2,
-   "text": "TVs, stereo, DVD players and other electrical appliances switched off (not left on stand-by mode) between guest visits",
+   "text": "TV’s, Stereo, DVD Players and other electrical appliances switched off (not left on Stand-by mode) between guest visits.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6004,7 +6049,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Energy-saving light sensors (automatically turn off lights in public areas such as hotel/lodge corridors, gym, games room, etc.)",
+   "text": "Energy-saving light sensors (automatically turn off lights in public areas such as hotel/lodge corridors, gym, games room etc.)",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6017,7 +6062,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Light saving sources in all appropriate places — especially for shaving, make-up, contact lenses, reading",
+   "text": "Light saving sources in all appropriate places – especially for shaving, make-up, contact lenses, reading,",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6030,7 +6075,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Energy-saving light bulbs are used for lighting fixtures",
+   "text": "Energy saving light bulbs are used for lighting fixtures.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6043,7 +6088,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Solar power/heating initiatives",
+   "text": "Solar power/ heating initiatives.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6056,7 +6101,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 5,
    "max_points": 5,
-   "text": "Property supports local community initiative(s)",
+   "text": "Property supports local community initiative/s",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6069,7 +6114,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 10,
    "max_points": 10,
-   "text": "Property supports local producers and buys in bulk where possible",
+   "text": "Property supports local producers and buys in bulk where possible.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6081,9 +6126,9 @@ window.ESA_DATA = {
    "kind": "level",
    "level": 1,
    "level_label": "Outstanding",
-   "points": 10,
-   "max_points": 10,
-   "text": "Kitchen should be well designed, with gas and electric stoves, different refrigerators and walk-in fridge/cold rooms, sink, utensils and serving silver, bowls. Departmentalized kitchen",
+   "points": 100,
+   "max_points": 100,
+   "text": "Kitchen should be well designed, with gas and electric stoves, different refrigerators and walk in fridge/cold rooms/ sink, utensils and serving silver, bowls . Departmentalized kitchen",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6095,9 +6140,9 @@ window.ESA_DATA = {
    "kind": "level",
    "level": 2,
    "level_label": "Excellent",
-   "points": 9,
-   "max_points": 10,
-   "text": "Kitchen should be well designed, with gas and electric stoves, different refrigerators and walk-in fridge/cold rooms, sink, utensils and serving silver, bowls, etc.",
+   "points": 70,
+   "max_points": 100,
+   "text": "Kitchen should be well designed, with gas and electric stoves, different refrigerators and walk in fridge/cold rooms/ sink, utensils and serving silver, bowls etc.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6109,9 +6154,9 @@ window.ESA_DATA = {
    "kind": "level",
    "level": 3,
    "level_label": "Very good",
-   "points": 5,
-   "max_points": 10,
-   "text": "Clean, uncluttered kitchen with adequate gas or electric stoves, food storage, utensils, serving dishes",
+   "points": 39,
+   "max_points": 100,
+   "text": "Clean, uncluttered kitchen with adequate gas or electric stoves, food storage, utensils serving dishes",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6119,183 +6164,541 @@ window.ESA_DATA = {
    "form_no": 10,
    "form_name": "Kitchen",
    "section": 2,
-   "title": "Kitchen facilities and organization",
-   "kind": "additional",
-   "level": null,
+   "title": "Design/Layout — numbered row records",
+   "kind": "record",
+   "level": 0,
+   "level_label": "",
    "points": 10,
-   "max_points": 10,
-   "text": "Distinct food preparation stations and departmentalized kitchen",
+   "max_points": null,
+   "text": "Kitchen should be well designed, with gas and electric stoves, different refrigerators and walk in fridge/cold rooms/ sink, utensils and serving silver, bowls . Departmentalized kitchen — (record 10.Design/Layout — numbered row records)",
    "mandatory": false,
-   "mandatory_note": null
+   "mandatory_note": null,
+   "display_only": true
   },
   {
    "form_no": 10,
    "form_name": "Kitchen",
    "section": 2,
-   "title": "Kitchen facilities and organization",
-   "kind": "additional",
-   "level": null,
+   "title": "Design/Layout — numbered row records",
+   "kind": "record",
+   "level": 0,
+   "level_label": "",
    "points": 9,
-   "max_points": 9,
-   "text": "Well-equipped utensil, dish and cutlery washing",
+   "max_points": null,
+   "text": "Kitchen should be well designed, with gas and electric stoves, different refrigerators and walk in fridge/cold rooms/ sink, utensils and serving silver, bowls etc. — (record 10.Design/Layout — numbered row records)",
    "mandatory": false,
-   "mandatory_note": null
+   "mandatory_note": null,
+   "display_only": true
   },
   {
    "form_no": 10,
    "form_name": "Kitchen",
    "section": 2,
-   "title": "Kitchen facilities and organization",
-   "kind": "additional",
-   "level": null,
+   "title": "Design/Layout — numbered row records",
+   "kind": "record",
+   "level": 0,
+   "level_label": "",
+   "points": 5,
+   "max_points": null,
+   "text": "Clean, uncluttered kitchen with adequate gas or electric stoves, food storage, utensils serving dishes — (record 10.Design/Layout — numbered row records)",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 1 records",
+   "kind": "record",
+   "level": 1,
+   "level_label": "Outstanding",
+   "points": 10,
+   "max_points": null,
+   "text": "Distinct food preparations stations and Departmentalized kitchen",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 1 records",
+   "kind": "record",
+   "level": 1,
+   "level_label": "Outstanding",
+   "points": 9,
+   "max_points": null,
+   "text": "Well equip utensil, dish and cutlery washing",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 1 records",
+   "kind": "record",
+   "level": 1,
+   "level_label": "Outstanding",
    "points": 8,
-   "max_points": 8,
+   "max_points": null,
    "text": "Adequate separate storage areas for cooking equipment and utensils",
    "mandatory": false,
-   "mandatory_note": null
+   "mandatory_note": null,
+   "display_only": true
   },
   {
    "form_no": 10,
    "form_name": "Kitchen",
    "section": 2,
-   "title": "Kitchen facilities and organization",
-   "kind": "additional",
-   "level": null,
+   "title": "Kitchen facilities and organization — level 1 records",
+   "kind": "record",
+   "level": 1,
+   "level_label": "Outstanding",
    "points": 7,
-   "max_points": 7,
-   "text": "Clear separation of storage and food preparation for meats, vegetables, raw food, etc.",
+   "max_points": null,
+   "text": "Clear separation of storage and food preparation for meats, vegetables, raw food etc",
    "mandatory": false,
-   "mandatory_note": null
+   "mandatory_note": null,
+   "display_only": true
   },
   {
    "form_no": 10,
    "form_name": "Kitchen",
    "section": 2,
-   "title": "Kitchen facilities and organization",
-   "kind": "additional",
-   "level": null,
+   "title": "Kitchen facilities and organization — level 1 records",
+   "kind": "record",
+   "level": 1,
+   "level_label": "Outstanding",
    "points": 7,
-   "max_points": 7,
+   "max_points": null,
    "text": "Separate produce reception and storage area and external access",
    "mandatory": false,
-   "mandatory_note": null
+   "mandatory_note": null,
+   "display_only": true
   },
   {
    "form_no": 10,
    "form_name": "Kitchen",
    "section": 2,
-   "title": "Kitchen facilities and organization",
-   "kind": "additional",
-   "level": null,
+   "title": "Kitchen facilities and organization — level 1 records",
+   "kind": "record",
+   "level": 1,
+   "level_label": "Outstanding",
    "points": 6,
-   "max_points": 6,
+   "max_points": null,
    "text": "Separate staff access",
    "mandatory": false,
-   "mandatory_note": null
+   "mandatory_note": null,
+   "display_only": true
   },
   {
    "form_no": 10,
    "form_name": "Kitchen",
    "section": 2,
-   "title": "Kitchen facilities and organization",
-   "kind": "additional",
-   "level": null,
+   "title": "Kitchen facilities and organization — level 1 records",
+   "kind": "record",
+   "level": 1,
+   "level_label": "Outstanding",
    "points": 6,
-   "max_points": 6,
+   "max_points": null,
    "text": "Easy staff circulation",
    "mandatory": false,
-   "mandatory_note": null
+   "mandatory_note": null,
+   "display_only": true
   },
   {
    "form_no": 10,
    "form_name": "Kitchen",
    "section": 2,
-   "title": "Kitchen facilities and organization",
-   "kind": "additional",
-   "level": null,
+   "title": "Kitchen facilities and organization — level 1 records",
+   "kind": "record",
+   "level": 1,
+   "level_label": "Outstanding",
    "points": 6,
-   "max_points": 6,
-   "text": "Service hatches for waiting staff pick-up and used dish returns",
+   "max_points": null,
+   "text": "Service hatcheries for waiting staff pick up and used dish returns",
    "mandatory": false,
-   "mandatory_note": null
+   "mandatory_note": null,
+   "display_only": true
   },
   {
    "form_no": 10,
    "form_name": "Kitchen",
    "section": 2,
-   "title": "Kitchen facilities and organization",
-   "kind": "additional",
-   "level": null,
+   "title": "Kitchen facilities and organization — level 1 records",
+   "kind": "record",
+   "level": 1,
+   "level_label": "Outstanding",
    "points": 6,
-   "max_points": 6,
+   "max_points": null,
    "text": "Double entry doors to dining rooms",
    "mandatory": false,
-   "mandatory_note": null
+   "mandatory_note": null,
+   "display_only": true
   },
   {
    "form_no": 10,
    "form_name": "Kitchen",
    "section": 2,
-   "title": "Kitchen facilities and organization",
-   "kind": "additional",
-   "level": null,
+   "title": "Kitchen facilities and organization — level 1 records",
+   "kind": "record",
+   "level": 1,
+   "level_label": "Outstanding",
    "points": 5,
-   "max_points": 5,
-   "text": "Kitchen adjacent to restaurants or with access separate from public areas",
+   "max_points": null,
+   "text": "Kitchens adjacent to restaurants or with access separate from public areas",
    "mandatory": false,
-   "mandatory_note": null
+   "mandatory_note": null,
+   "display_only": true
   },
   {
    "form_no": 10,
    "form_name": "Kitchen",
    "section": 2,
-   "title": "Kitchen facilities and organization",
-   "kind": "additional",
-   "level": null,
+   "title": "Kitchen facilities and organization — level 1 records",
+   "kind": "record",
+   "level": 1,
+   "level_label": "Outstanding",
    "points": 5,
-   "max_points": 5,
+   "max_points": null,
    "text": "Good or functional cooling and ventilation systems",
    "mandatory": false,
-   "mandatory_note": null
+   "mandatory_note": null,
+   "display_only": true
   },
   {
    "form_no": 10,
    "form_name": "Kitchen",
    "section": 2,
-   "title": "Kitchen facilities and organization",
-   "kind": "additional",
-   "level": null,
+   "title": "Kitchen facilities and organization — level 1 records",
+   "kind": "record",
+   "level": 1,
+   "level_label": "Outstanding",
    "points": 5,
-   "max_points": 5,
+   "max_points": null,
    "text": "Organic, recyclable and general collection separate from food preparation, storage and distribution areas",
    "mandatory": false,
-   "mandatory_note": null
+   "mandatory_note": null,
+   "display_only": true
   },
   {
    "form_no": 10,
    "form_name": "Kitchen",
    "section": 2,
-   "title": "Kitchen facilities and organization",
-   "kind": "additional",
-   "level": null,
+   "title": "Kitchen facilities and organization — level 1 records",
+   "kind": "record",
+   "level": 1,
+   "level_label": "Outstanding",
    "points": 5,
-   "max_points": 5,
+   "max_points": null,
    "text": "Washable wall surfaces",
    "mandatory": false,
-   "mandatory_note": null
+   "mandatory_note": null,
+   "display_only": true
   },
   {
    "form_no": 10,
    "form_name": "Kitchen",
    "section": 2,
-   "title": "Kitchen facilities and organization",
-   "kind": "additional",
-   "level": null,
+   "title": "Kitchen facilities and organization — level 1 records",
+   "kind": "record",
+   "level": 1,
+   "level_label": "Outstanding",
    "points": 5,
-   "max_points": 5,
-   "text": "Hands-free hand washing",
+   "max_points": null,
+   "text": "Hands free hand washing",
    "mandatory": false,
-   "mandatory_note": null
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 2 records",
+   "kind": "record",
+   "level": 2,
+   "level_label": "Excellent",
+   "points": 9,
+   "max_points": null,
+   "text": "Well equipped utensil, dish and cutlery washing",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 2 records",
+   "kind": "record",
+   "level": 2,
+   "level_label": "Excellent",
+   "points": 8,
+   "max_points": null,
+   "text": "Adequate separate storage areas for cooking equipment and utensils — (record 10.Kitchen facilities and organization — level 2 records)",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 2 records",
+   "kind": "record",
+   "level": 2,
+   "level_label": "Excellent",
+   "points": 8,
+   "max_points": null,
+   "text": "Clear separation of storage and food preparation for meats, vegetables, raw food etc — (record 10.Kitchen facilities and organization — level 2 records)",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 2 records",
+   "kind": "record",
+   "level": 2,
+   "level_label": "Excellent",
+   "points": 7,
+   "max_points": null,
+   "text": "Separate produce reception and storage area and external access — (record 10.Kitchen facilities and organization — level 2 records)",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 2 records",
+   "kind": "record",
+   "level": 2,
+   "level_label": "Excellent",
+   "points": 7,
+   "max_points": null,
+   "text": "Separate staff access — (record 10.Kitchen facilities and organization — level 2 records)",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 2 records",
+   "kind": "record",
+   "level": 2,
+   "level_label": "Excellent",
+   "points": 6,
+   "max_points": null,
+   "text": "Easy staff circulation — (record 10.Kitchen facilities and organization — level 2 records)",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 2 records",
+   "kind": "record",
+   "level": 2,
+   "level_label": "Excellent",
+   "points": 6,
+   "max_points": null,
+   "text": "Service delivery area for waiting staff pick up and used dish returns",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 2 records",
+   "kind": "record",
+   "level": 2,
+   "level_label": "Excellent",
+   "points": 5,
+   "max_points": null,
+   "text": "Washable wall surfaces — (record 10.Kitchen facilities and organization — level 2 records)",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 2 records",
+   "kind": "record",
+   "level": 2,
+   "level_label": "Excellent",
+   "points": 5,
+   "max_points": null,
+   "text": "Hands free hand washing (2",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 3 records",
+   "kind": "record",
+   "level": 3,
+   "level_label": "Very good",
+   "points": 4,
+   "max_points": null,
+   "text": "Well equipped utensil, dish and cutlery washing — (record 10.Kitchen facilities and organization — level 3 records)",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 3 records",
+   "kind": "record",
+   "level": 3,
+   "level_label": "Very good",
+   "points": 5,
+   "max_points": null,
+   "text": "Double entry doors to dining rooms — (record 10.Kitchen facilities and organization — level 3 records)",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 3 records",
+   "kind": "record",
+   "level": 3,
+   "level_label": "Very good",
+   "points": 4,
+   "max_points": null,
+   "text": "Kitchens adjacent to restaurants or with access separate from public areas — (record 10.Kitchen facilities and organization — level 3 records)",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 3 records",
+   "kind": "record",
+   "level": 3,
+   "level_label": "Very good",
+   "points": 3,
+   "max_points": null,
+   "text": "Adequate separate storage areas for cooking equipment and utensils — (record 10.Kitchen facilities and organization — level 3 records)",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 3 records",
+   "kind": "record",
+   "level": 3,
+   "level_label": "Very good",
+   "points": 3,
+   "max_points": null,
+   "text": "Clear separation of storage and food preparation for meats, vegetables, raw food etc — (record 10.Kitchen facilities and organization — level 3 records)",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 3 records",
+   "kind": "record",
+   "level": 3,
+   "level_label": "Very good",
+   "points": 3,
+   "max_points": null,
+   "text": "Produce reception and storage area with external access",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 3 records",
+   "kind": "record",
+   "level": 3,
+   "level_label": "Very good",
+   "points": 3,
+   "max_points": null,
+   "text": "Direct access to dining areas",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 3 records",
+   "kind": "record",
+   "level": 3,
+   "level_label": "Very good",
+   "points": 3,
+   "max_points": null,
+   "text": "Good, functional cooling and ventilation systems",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 3 records",
+   "kind": "record",
+   "level": 3,
+   "level_label": "Very good",
+   "points": 3,
+   "max_points": null,
+   "text": "Waste disposal separate from food preparation, storage and distribution areas",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
+  },
+  {
+   "form_no": 10,
+   "form_name": "Kitchen",
+   "section": 2,
+   "title": "Kitchen facilities and organization — level 3 records",
+   "kind": "record",
+   "level": 3,
+   "level_label": "Very good",
+   "points": 3,
+   "max_points": null,
+   "text": "Organic, recyclable and general collection separate from food preparation, storage and distribution areas — (record 10.Kitchen facilities and organization — level 3 records)",
+   "mandatory": false,
+   "mandatory_note": null,
+   "display_only": true
   },
   {
    "form_no": 11,
@@ -6307,7 +6710,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 30,
    "max_points": 30,
-   "text": "Computerized luggage scanner machine. Walk-through scanner. 24-hour professional security guards. Monitored security cameras in public areas",
+   "text": "Computerized luggage scanner machine. Walk through scanner. 24 hour professional security guards. Monitored security cameras in public areas",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6321,7 +6724,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 20,
    "max_points": 30,
-   "text": "Walk-through scanner. 6am to 12pm security guard. Monitored security cameras in public areas",
+   "text": "Walk through scanner. 6am to 12pm security guard. Monitored security cameras in public areas",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6349,7 +6752,7 @@ window.ESA_DATA = {
    "level_label": "Good",
    "points": 10,
    "max_points": 30,
-   "text": "Porters/doormen trained in security measures. CCTV in public areas",
+   "text": "Porters/Doormen trained in security measures. CCTV in public areas",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6373,11 +6776,11 @@ window.ESA_DATA = {
    "section": 2,
    "title": "Fire Safety",
    "kind": "level",
-   "level": 1,
-   "level_label": "Outstanding",
+   "level": 6,
+   "level_label": "Fail",
    "points": 30,
    "max_points": 30,
-   "text": "Fire extinguishers in working order in all public, sales and kitchen areas. Hose reel on every floor. Fire alarm in all public and work areas and on every floor. Smoke detector and sprinkler system in guest bedrooms and every floor. Doors, carpets and soft furnishings fire retardant in guest bedrooms and public areas. Hotel staff trained in fire drill exercises, first aid service and accident prevention. Emergency evacuation instructions in all rooms in English and Amharic",
+   "text": "Fire extinguishers in working order in all public, sales and kitchen areas. Hose reel on every floor. Fire alarm in all public and work areas and on every floor, smoke detector and sprinkler system in guest bedrooms and every floor. Doors, carpets and soft furnishings fire retardant in guest bed rooms and public areas. Hotel staff trained in fire drill exercises, first aid service and accident prevention. Emergency evacuation instructions in all rooms in English and Amharic",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6387,11 +6790,11 @@ window.ESA_DATA = {
    "section": 2,
    "title": "Fire Safety",
    "kind": "level",
-   "level": 2,
-   "level_label": "Excellent",
+   "level": 7,
+   "level_label": "Fail",
    "points": 20,
    "max_points": 30,
-   "text": "Fire extinguishers in working order in all public, sales and kitchen areas. Hose reel on every floor. Fire alarm in all public and work areas and on every floor. Smoke detector and sprinkler system on every floor. Doors, carpets and soft furnishings fire retardant in public areas. Hotel staff trained in fire drill exercises, first aid service and accident prevention. Emergency evacuation instructions in all rooms in English and Amharic",
+   "text": "Fire extinguishers in working order in all public, sales and kitchen areas. Hose reel on every floor. Fire alarm in all public and work areas and on every floor, smoke detector and sprinkler system on every floor. Doors, carpets and soft furnishings fire retardant in public areas. Hotel staffs trained in fire drill exercises, first aid service and accident prevention. Emergency evacuation instructions in all rooms in English and Amharic",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6401,11 +6804,11 @@ window.ESA_DATA = {
    "section": 2,
    "title": "Fire Safety",
    "kind": "level",
-   "level": 3,
-   "level_label": "Very good",
+   "level": 8,
+   "level_label": "Fail",
    "points": 10,
    "max_points": 30,
-   "text": "Fire extinguishers in working order in all public, sales and kitchen areas. Fire alarm in all public and work areas and on every floor. Smoke detector on every floor. Hotel staff trained in fire drill exercises, first aid service and accident prevention. Emergency evacuation instructions in all rooms in English and Amharic",
+   "text": "Fire extinguishers in working order in all public, sales and kitchen areas. Fire alarm in all public and work areas and on every floor, smoke detector n every floor. Hotel staffs trained in fire drill exercises, first aid service and accident prevention. Emergency evacuation instructions in all rooms in English and Amharic",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6431,7 +6834,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 15,
    "max_points": 15,
-   "text": "First aid boxes available on demand",
+   "text": "First Aid boxes available on demand",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6458,7 +6861,7 @@ window.ESA_DATA = {
    "level_label": "Outstanding",
    "points": 20,
    "max_points": 20,
-   "text": "General manager possesses a minimum of ten years' experience of hotel industry and at least five in middle management position with a hotel management degree-level education. 95% of full-time staff of more than one year's service have undergone formal training course externally or professionally delivered in-house and passed COC exam",
+   "text": "General manager possesses a minimum of ten years experience of hotel industry and at least five in middle management position with a hotel management degree level education. 95% of full time staff of more than one year’s service have undergone formal training course externally or professionally delivered in-house and passed COC exam",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6472,7 +6875,7 @@ window.ESA_DATA = {
    "level_label": "Excellent",
    "points": 15,
    "max_points": 20,
-   "text": "General manager possesses a minimum of five years' experience of hotel industry and at least two in middle management position with a hotel management degree-level education. 75% of full-time staff of more than one year's service have undergone formal training course externally or professionally delivered in-house and passed COC exam",
+   "text": "General manager possesses a minimum of five years experience of hotel industry and at least two in middle management position with a hote management degree level education. 75% of full time staff of more than one year’s service have undergone formal training course externally or professionally delivered in-house and passed COC exam.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6486,7 +6889,7 @@ window.ESA_DATA = {
    "level_label": "Very good",
    "points": 10,
    "max_points": 20,
-   "text": "General manager possesses a minimum of five years' experience of hotel industry and at least two in middle management position with hotel management degree. 50% of full-time staff of more than one year's service have undergone formal training course externally or professionally delivered in-house and passed COC exam",
+   "text": "General manager possesses a minimum of five years experience of hotel industry and at least two in middle management position with hotel management degree. 50% of full time staff of more than one year’s service have undergone formal training course externally or professionally delivered in-house and passed COC exam.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6499,7 +6902,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 20,
    "max_points": 20,
-   "text": "Documented human resource management policy specifying employee reward, transfer, in-house and external training programme and availability of training department",
+   "text": "Documented human resource management policy specifying employee reward, transfer in house and external training program and availability of training department.",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6512,7 +6915,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 20,
    "max_points": 20,
-   "text": "Hotel employees' rights and duties, ethics and management guidelines information/employee handbook",
+   "text": "Hotel employees’ right and duties, ethics and management guide lines information/employee hand book",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6525,7 +6928,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 20,
    "max_points": 20,
-   "text": "Well-designed and equipped staff cafeteria/dining room with seating for all staff on shift",
+   "text": "Well designed and equipped staff cafeteria/ dining room with seating for all staff on shift",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6538,7 +6941,7 @@ window.ESA_DATA = {
    "level": null,
    "points": 20,
    "max_points": 20,
-   "text": "Gender-separated and private changing room",
+   "text": "Gender separated and private changing room",
    "mandatory": false,
    "mandatory_note": null
   },
@@ -6594,8 +6997,8 @@ window.ESA_DATA = {
   "deluxe_threshold": 90,
   "deluxe_label": "5 Star Deluxe",
   "rules": [
-   "Percentage must be scored in both Sections (Section 1: Forms 1-3 Exterior/Bedrooms/Bathroom; Section 2: Forms 4-12).",
-   "Hotels scoring over 90% qualify for a 5 Star Deluxe grading.",
+   "Percentage must be scored in both Sections.",
+   "Hotels scoring over 90% qualify for a 5 Star Deluxe grading",
    "Facilities failing to reach acceptable standard in any criterion should be given three months to remedy the fault to the inspectors' satisfaction with grading suspended until then. Failure to comply within three months should result in the grading application being rejected."
   ],
   "grade_labels": {
@@ -6608,15 +7011,15 @@ window.ESA_DATA = {
   }
  },
  "computed": {
-  "section_1_points": 543,
+  "section_1_points": 548,
   "section_2_points": 1725,
-  "grand_total_points": 2268,
+  "grand_total_points": 2273,
   "level_questions": 55,
-  "additional_questions": 151,
-  "total_questions": 206
+  "additional_questions": 138,
+  "total_questions": 487
  },
  "source_discrepancies": [
-  "Form 1 (Building Exterior): printed max 70 vs computed 67",
+  "Form 1 (Building Exterior): printed max 70 vs computed 72",
   "Form 2 (Bedrooms): printed max 317 vs computed 303",
   "Form 3 (Bathroom): printed max 168 vs computed 173",
   "Form 6 (General Services & Service): printed max 305 vs computed 282",

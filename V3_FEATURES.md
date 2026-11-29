@@ -124,11 +124,20 @@ Requirements and Classification"**, implemented strictly per the document.
 
 ## Bank contents (transcribed from the standard)
 
-- 462 scored rows (55 level groups + 150+ additional items) + 10 entry requirements.
+- **487 records** — every row printed in the standard: 55 numbered level groups
+  (each record 1..6 with its full criterion text), 138 additional-point rows,
+  the Kitchen form's numbered design rows and every facility/organization record,
+  + 10 entry requirements (clause 4.1.1).
+- **Full criterion texts, never shortened** — each record renders as its own
+  row with its N.o / level number, the complete criterion wording from the
+  document, and the exact printed indicative score.
 - Every printed indicative score is transcribed exactly. Where the standard's
   printed subtotals do not match the sum of its own rows (5 forms), the
   discrepancy is recorded in `esa.computed` / `scoring.notes` and the computed
   row sums are used as denominators.
+- Kitchen form: the three printed design blocks sum to 100 / 70 / 39, so the
+  form is one level group with those block totals; every facility row is kept
+  as a display record with its exact printed score.
 
 ## Files
 

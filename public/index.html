@@ -185,6 +185,11 @@
   .rbtn[data-r="yes"].sel{background:var(--ok); color:#fff; border-color:var(--ok)}
   .rbtn[data-r="no"].sel{background:var(--bad); color:#fff; border-color:var(--bad)}
   .rbtn[data-r="na"].sel{background:var(--ink-mute); color:#fff; border-color:var(--ink-mute)}
+  .rbtn[data-r="yes"][data-lvlq]{width:auto; padding:0 12px; font-size:12.5px}
+  .crit-row.lvl-dimmed .crit-text{opacity:.55}
+  .crit-row.answered-yes{border-left:3px solid var(--ok)}
+  .crit-row.answered-no{border-left:3px solid var(--bad)}
+
   .crit-note{grid-column:2 / 4; margin-top:8px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-xs); padding:8px 12px; color:var(--ink); font-size:13px; width:100%; font-family:var(--sans); resize:vertical}
   .crit-note:focus{outline:none; border-color:var(--accent-deep); box-shadow:0 0 0 3px rgba(128,190,255,.15)}
 
@@ -3056,6 +3061,7 @@ function computeSurveyScore(questions, answers){
     });
     // one level per group: a 'yes' answer selects that level
     questions.forEach(q => {
+      if (q.displayOnly || q.kind === 'record') return;  // display records (e.g. kitchen facility rows) — score carried by their group
       const a = answers[q.id];
       if (a && a.value){ answeredCount++; }
       if (q.kind === 'level'){
@@ -3088,6 +3094,7 @@ function computeSurveyScore(questions, answers){
     questions.forEach(q => {
       const s = q.section;
       if (s !== 1 && s !== 2) return;
+      if (q.displayOnly || q.kind === 'record' || q.kind === 'entry') return;
       if (q.kind !== 'level'){
         sec[s].possible += q.maxScore || 0;
         const a = answers[q.id];
@@ -3300,7 +3307,7 @@ function renderEsaSurveyForm(insp, snap, disabled){
   let html = `<div class="form-head">
     <div class="form-head-eyebrow">ES 3808-1:2014 evaluation forms · ${snap.version}</div>
     <h2>${(insp.hotel.name||'Untitled').replace(/</g,'&lt;')}</h2>
-    <div class="meta">${qs.length} scored rows across 13 sections (entry gate + Forms 1–12) · levels carry the indicative score · Section 1 = Forms 1–3, Section 2 = Forms 4–12</div>
+    <div class="meta">${qs.length} records · every record transcribed from the standard with its indicative score · Section 1 = Forms 1–3, Section 2 = Forms 4–12</div>
   </div>`;
 
   const byCat = {};
@@ -3310,60 +3317,54 @@ function renderEsaSurveyForm(insp, snap, disabled){
     return n(a) - n(b);
   });
 
+  const esc = t => (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
   catNames.forEach(cat => {
     const items = byCat[cat];
     const sec = items[0].section;
-    const sub = sec === 0 ? 'entry gate — all items mandatory' : `Section ${sec}`;
+    const sub = sec === 0 ? 'entry requirements — all mandatory' : `Section ${sec}`;
     html += `<div class="crit-section">
       <div class="crit-section-h">
-        <span class="name">${cat}<small>${items.length} rows · ${sub}</small></span>
+        <span class="name">${esc(cat)}<small>${items.length} records · ${sub}</small></span>
       </div>`;
-    // group items: level rows collapse by title
-    const groups = {}; const singles = [];
-    items.forEach(q => {
-      if (q.kind === 'level'){ const k = esaGroupKey(q); (groups[k] = groups[k] || []).push(q); }
-      else singles.push(q);
-    });
-    const groupList = Object.values(groups);
+
+    // Every record renders as its own full row: N.o + full criterion text +
+    // printed indicative score, exactly as the standard prints its tables.
     let rowNo = 0;
     const nextNo = () => ++rowNo;
+    const groupOf = {};
+    items.forEach(q => { if (q.kind === 'level') (groupOf[esaGroupKey(q)] = groupOf[esaGroupKey(q)] || []).push(q); });
 
-    groupList.forEach(grp => {
-      const g0 = grp[0];
-      const maxPts = Math.max(...grp.map(x => x.maxScore));
-      const picked = grp.find(x => (insp.answers[x.id]||{}).value === 'yes') || null;
-      const gid = 'grp-' + g0.formNo + '-' + (g0.title||'').replace(/\W+/g,'');
-      html += `<div class="crit-row ${picked ? 'answered-yes' : ''}" data-esagroup="${gid}">
-        <div class="crit-num">${nextNo()}</div>
-        <div class="crit-text">
-          <span class="or">${g0.title}${g0.requirements ? ` <span class="badge badge-mand">mandatory</span>` : ''}</span>
-          ${g0.requirements ? `<span class="en" style="font-style:normal; color:var(--ink-mute)">${g0.requirements}</span>` : ''}
-          <span class="en" style="font-style:normal; font-size:11px; color:var(--ink-dim)">level group · max ${maxPts} pts — select the one level that applies</span>
-          ${picked ? `<span class="en" style="font-style:normal; color:var(--ok); font-size:12px">✓ ${picked.levelLabel} — ${picked.maxScore} pts · ${picked.text.length > 160 ? picked.text.slice(0,160)+'…' : picked.text}</span>` : ''}
-        </div>
-        <div class="crit-actions">
-          ${grp.slice().sort((a,b)=>a.level-b.level).map(x => {
-            const sel = picked && picked.id === x.id;
-            return `<button class="rbtn ${sel?'sel':''}" data-r="yes" data-lvlq="${x.id}" title="${x.levelLabel} — ${x.maxScore} pts"${disabled?' disabled':''} style="${sel?'outline:2px solid var(--gold);':''}">${x.level}</button>`;
-          }).join('')}
-        </div>
-      </div>`;
-    });
-
-    singles.forEach(q => {
+    items.forEach(q => {
       const a = insp.answers[q.id] || {};
-      const cls = a.value ? `answered-${a.value}` : '';
-      const badge = q.mandatory || q.kind === 'entry' ? `<span class="badge badge-mand">mandatory</span>` : '';
-      html += `<div class="crit-row ${cls}" data-qid="${q.id}">
-        <div class="crit-num">${nextNo()}</div>
+      const isLevel = q.kind === 'level';
+      const isEntry = q.kind === 'entry';
+      const grp = isLevel ? groupOf[esaGroupKey(q)] : null;
+      const picked = grp ? grp.find(x => (insp.answers[x.id]||{}).value === 'yes') : null;
+      const isPicked = isLevel && picked && picked.id === q.id;
+      const mandBadge = (isEntry || q.mandatory || (q.requirements && isLevel)) ? ` <span class="badge badge-mand">mandatory</span>` : '';
+      const cls = isEntry ? (a.value === 'yes' ? 'answered-yes' : 'answered-no') :
+                  isLevel ? (isPicked ? 'answered-yes' : (picked ? 'lvl-dimmed' : '')) :
+                  (a.value ? `answered-${a.value}` : '');
+      const scoreChip = isLevel
+        ? `<span class="pill" style="white-space:nowrap">level ${q.level} · ${q.points} pts${isPicked ? ' ✓' : ''}</span>`
+        : q.kind === 'record'
+          ? `<span class="pill" style="white-space:nowrap">record · ${q.points} pts</span>`
+          : `<span class="pill" style="white-space:nowrap">${q.points} pts</span>${isEntry ? '<span class="badge badge-mand">entry requirement</span>' : ''}`;
+      html += `<div class="crit-row ${cls}" data-qid="${q.id}" ${isLevel ? `data-esagroup="${esaGroupKey(q)}"` : ''}>
+        <div class="crit-num">${isLevel ? (q.level || '') : nextNo()}</div>
         <div class="crit-text">
-          <span class="or">${q.text}${badge}</span>
-          <span class="en" style="font-style:normal; font-size:11px; color:var(--ink-dim)">${q.points} pts${q.maxScore !== q.points ? ` · max ${q.maxScore}` : ''}${q.kind === 'entry' ? ' · entry requirement' : ''}</span>
+          <span class="or" style="${isLevel ? 'font-size:12.5px' : ''}">${esc(q.text)}${mandBadge}${isLevel && q.requirements ? ` <span class="badge badge-mand">mandatory</span>` : ''}</span>
+          ${isLevel && q.requirements ? `<span class="en" style="font-style:normal; color:var(--ink-mute); font-size:12px">${esc(q.requirements)}</span>` : ''}
+          ${isLevel ? `<span class="en" style="font-style:normal; font-size:11px; color:var(--ink-dim)">${q.title} · level ${q.level} (${q.levelLabel}) · group max ${q.maxScore} pts — select the one level that applies</span>` : ''}
         </div>
         <div class="crit-actions">
-          <button class="rbtn ${a.value==='yes'?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="Yes"${disabled?' disabled':''}>✓</button>
-          <button class="rbtn ${a.value==='no'?'sel':''}" data-r="no" data-lvlq="${q.id}" title="No"${disabled?' disabled':''}>✕</button>
-          <button class="rbtn ${a.value==='na'?'sel':''}" data-r="na" data-lvlq="${q.id}" title="N/A"${disabled?' disabled':''}>—</button>
+          ${scoreChip}
+          ${isLevel
+            ? `<button class="rbtn ${isPicked?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="${q.levelLabel} — ${q.points} pts"${disabled?' disabled':''}>select</button>`
+            : `<button class="rbtn ${a.value==='yes'?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="Yes"${disabled?' disabled':''}>✓</button>
+               <button class="rbtn ${a.value==='no'?'sel':''}" data-r="no" data-lvlq="${q.id}" title="No"${disabled?' disabled':''}>✕</button>
+               <button class="rbtn ${a.value==='na'?'sel':''}" data-r="na" data-lvlq="${q.id}" title="N/A"${disabled?' disabled':''}>—</button>`}
         </div>
       </div>`;
     });
@@ -3373,7 +3374,7 @@ function renderEsaSurveyForm(insp, snap, disabled){
   document.getElementById('criteriaForm').innerHTML = html;
 
   // wire interactions
-  document.querySelectorAll('[data-esagroup]').forEach(row => {
+  document.querySelectorAll('.crit-row[data-qid]').forEach(row => {
     row.querySelectorAll('.rbtn[data-lvlq]').forEach(btn => {
       btn.onclick = () => {
         if (insp.status !== 'draft'){ toast('Locked: assessment submitted', 'bad'); return; }
@@ -3381,7 +3382,7 @@ function renderEsaSurveyForm(insp, snap, disabled){
         const q = snap.questions.find(x => x.id === qid);
         if (!q) return;
         if (q.kind === 'level'){
-          // selecting a level clears the other levels of its group
+          // selecting a record's level selects that level for its whole group
           const grp = snap.questions.filter(x => x.kind === 'level' && esaGroupKey(x) === esaGroupKey(q));
           grp.forEach(x => { delete insp.answers[x.id]; });
           insp.answers[qid] = { value: 'yes', note: (insp.answers[qid]||{}).note || '' };
@@ -3674,17 +3675,20 @@ function renderReviewBody(insp){
         '<div style="margin-top:10px; padding:10px 12px; background:rgba(22,163,74,.06); border:1px solid rgba(22,163,74,.2); border-radius:6px; font-size:12.5px; color:var(--ok)">All configured thresholds satisfied.</div>'}
     </div>`}
     <div class="report-section" style="margin-bottom:14px">
-      <h3>Answers (${snap.questions.length} questions · ${snap.star}-star questionnaire ${snap.version})</h3>
+      <h3>Answers (${snap.questions.length} records · ${ev.ESA ? 'ES 3808-1:2014 ' + snap.version : snap.star + '-star questionnaire ' + snap.version})</h3>
       ${Object.entries(byCat).map(([cat, qs]) => `
         <div style="margin-bottom:14px">
           <div class="card-meta" style="margin-bottom:6px">${cat}</div>
           ${qs.map(q => {
             const a = insp.answers[q.id] || {};
-            const chip = a.value === 'yes' ? '<span class="ans-chip ans-yes">YES</span>' : a.value === 'no' ? '<span class="ans-chip ans-no">NO</span>' : a.value === 'na' ? '<span class="ans-chip ans-na">N/A</span>' : '<span class="ans-chip ans-un">—</span>';
-            return `<div style="display:grid; grid-template-columns:minmax(200px,1fr) 60px 70px; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); font-size:13px; align-items:start">
-              <div><div>${q.text}${q.mandatory?' <span class="badge badge-mand">mandatory</span>':''}</div>${a.note ? `<div style="font-size:11.5px; color:var(--ink-mute); margin-top:2px">Note: ${a.note}</div>` : ''}</div>
+            const isLevel = q.kind === 'level';
+            const chip = a.value === 'yes' ? (isLevel ? `<span class="ans-chip ans-yes">LEVEL ${q.level} · ${q.levelLabel}</span>` : '<span class="ans-chip ans-yes">YES</span>') : a.value === 'no' ? '<span class="ans-chip ans-no">NO</span>' : a.value === 'na' ? '<span class="ans-chip ans-na">N/A</span>' : '<span class="ans-chip ans-un">—</span>';
+            const ptsShown = q.kind === 'record' ? q.points + ' pts (record)' : a.value === 'yes' ? q.points + ' pts' : a.value === 'no' ? '0 pts' : '—';
+            return `<div style="display:grid; grid-template-columns:44px minmax(200px,1fr) auto 100px; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); font-size:13px; align-items:start">
+              <div style="font-family:var(--mono); font-size:11px; color:var(--ink-dim)">${isLevel ? 'lvl ' + (q.level||'') : q.kind === 'entry' ? 'E' : q.kind === 'record' ? 'R' : 'A'}</div>
+              <div><div>${q.text}${q.mandatory || q.kind === 'entry' ? ' <span class="badge badge-mand">mandatory</span>' : ''}</div>${a.note ? `<div style="font-size:11.5px; color:var(--ink-mute); margin-top:2px">Note: ${a.note}</div>` : ''}</div>
               <div>${chip}</div>
-              <div style="font-family:var(--mono); font-size:11px; color:var(--ink-mute); text-align:right">${a.value==='yes' ? (q.maxScore*q.weight)+' pts' : a.value==='no' ? '0 pts' : '—'}</div>
+              <div style="font-family:var(--mono); font-size:11px; color:var(--ink-mute); text-align:right">${ptsShown}</div>
             </div>`;
           }).join('')}
         </div>`).join('')}
@@ -5175,16 +5179,23 @@ if (currentUser()){
       thresholds[st] = { minPercent: pct, categoryMinimums: {}, mandatoryRulesEnabled: true };
     });
     const questions = ESA.questions.map((q, i) => ({
-      id: 'esa-' + (q.form_no) + '-' + (q.kind === 'level' ? q.title.replace(/\W+/g,'') + q.level : i),
+      id: 'esa-' + q.form_no + '-' + (q.kind === 'level'
+            ? q.title.replace(/\W+/g, '') + '-lvl' + q.level
+            : q.kind === 'record'
+              ? 'rec' + q.level + '-' + i
+              : 'add-' + i),
       text: q.text,
       description: q.kind === 'level'
         ? `${q.form_name} · ${q.title} — level ${q.level} (${q.level_label})`
-        : `${q.form_name} · ${q.title} — additional points`,
+        : q.kind === 'record'
+          ? `${q.form_name} · ${q.title} — record ${q.level || ''}`
+          : `${q.form_name} · ${q.title} — additional points`,
       category: `Form ${q.form_no}: ${q.form_name}`,
       formNo: q.form_no, section: q.section, title: q.title,
       kind: q.kind, level: q.level, levelLabel: q.level_label,
       star: 0, answerType: 'yes_no', maxScore: q.points, weight: 1,
-      mandatory: false, requirements: q.mandatory_note || ''
+      mandatory: false, requirements: q.mandatory_note || '',
+      displayOnly: !!q.display_only, points: q.points
     }));
     const entry = ESA.entry_requirements.map((e, i) => ({
       id: 'esa-entry-' + i, text: e.text,
