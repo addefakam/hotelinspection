@@ -353,6 +353,92 @@
   /* ==================== REPORTS ==================== */
   .report-cat-label{font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-dim); padding:18px 0 8px; font-weight:600}
   .report-cat-label:first-child{padding-top:0}
+
+  /* ==================== HOTELS REGISTRY ==================== */
+  .hotels-filter{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:18px}
+  .hotels-filter .chip{padding:6px 12px; border-radius:var(--radius-xs); border:1px solid var(--line-strong); background:var(--bg); color:var(--ink-mute); font-size:12.5px; font-weight:500; cursor:pointer; transition:all .12s; font-family:var(--sans)}
+  .hotels-filter .chip:hover{border-color:var(--ink-dim); color:var(--ink)}
+  .hotels-filter .chip.active{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .hotels-filter .chip .n{font-family:var(--mono); font-size:11px; opacity:.7; margin-left:4px}
+
+  .hotels-list{display:grid; gap:12px}
+  .hotel-card{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; display:grid; grid-template-columns:1fr auto; gap:18px; align-items:start; transition:all .15s; position:relative; overflow:hidden}
+  .hotel-card:hover{border-color:var(--line-strong); box-shadow:var(--shadow)}
+  .hotel-card::before{content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold); opacity:0; transition:opacity .15s}
+  .hotel-card:hover::before{opacity:1}
+  .hotel-card.under-warning::before{background:var(--warn); opacity:1}
+  .hotel-card.reassessment-required::before{background:var(--bad); opacity:1}
+  .hotel-card.passed::before{background:var(--ok); opacity:1}
+  .hotel-card.rejected::before{background:var(--bad); opacity:1}
+  .hotel-card-head{display:flex; align-items:center; gap:10px; margin-bottom:6px; flex-wrap:wrap}
+  .hotel-card-head h3{font-family:var(--serif); font-size:17px; color:var(--ink); font-weight:700; letter-spacing:-.2px}
+  .hotel-card-star{color:var(--gold); font-size:14px; font-weight:600}
+  .hotel-card-meta{font-size:12.5px; color:var(--ink-mute); display:flex; gap:14px; flex-wrap:wrap}
+  .hotel-card-meta span{display:flex; align-items:center; gap:4px}
+  .hotel-card-meta b{color:var(--ink); font-weight:600}
+  .hotel-card-actions{display:flex; flex-direction:column; gap:6px; align-items:stretch; min-width:140px}
+
+  /* Hotel status badge */
+  .hotel-status{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:600; letter-spacing:.3px; text-transform:uppercase; white-space:nowrap}
+  .hotel-status::before{content:''; width:7px; height:7px; border-radius:50%; flex-shrink:0}
+  .hotel-status.st-registered{background:var(--surface-2); color:var(--ink-mute)}
+  .hotel-status.st-registered::before{background:var(--ink-dim)}
+  .hotel-status.st-awaiting_assessment{background:rgba(128,190,255,.12); color:var(--accent-deep)}
+  .hotel-status.st-awaiting_assessment::before{background:var(--accent-deep); animation:pulse 1.6s infinite}
+  .hotel-status.st-passed{background:rgba(22,163,74,.1); color:var(--ok)}
+  .hotel-status.st-passed::before{background:var(--ok)}
+  .hotel-status.st-under_warning{background:rgba(217,119,6,.1); color:var(--warn)}
+  .hotel-status.st-under_warning::before{background:var(--warn); animation:pulse 1.4s infinite}
+  .hotel-status.st-reassessment_required{background:rgba(220,38,38,.1); color:var(--bad)}
+  .hotel-status.st-reassessment_required::before{background:var(--bad); animation:pulse 1.2s infinite}
+  .hotel-status.st-rejected{background:rgba(220,38,38,.1); color:var(--bad)}
+  .hotel-status.st-rejected::before{background:var(--bad)}
+
+  /* Outstanding issues panel (in inspection form and hotel detail) */
+  .issues-panel{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-sm); margin-bottom:16px; overflow:hidden}
+  .issues-panel-head{padding:14px 20px; background:rgba(217,119,6,.04); border-bottom:1px solid rgba(217,119,6,.15); display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .issues-panel-head.warn{background:rgba(220,38,38,.04); border-bottom-color:rgba(220,38,38,.15)}
+  .issues-panel-head h4{font-family:var(--serif); font-size:15px; font-weight:700; color:var(--ink)}
+  .issues-panel-head .count{font-family:var(--mono); font-size:13px; color:var(--warn); font-weight:600}
+  .issues-panel-head.warn .count{color:var(--bad)}
+  .issue-row{display:grid; grid-template-columns:36px 1fr auto; gap:14px; padding:12px 20px; border-bottom:1px solid var(--line); align-items:start}
+  .issue-row:last-child{border-bottom:none}
+  .issue-row:hover{background:var(--surface)}
+  .issue-num{font-family:var(--mono); color:var(--ink-dim); font-size:12px; padding-top:2px; text-align:right}
+  .issue-text{font-size:13.5px; line-height:1.5}
+  .issue-text .en{color:var(--ink); display:block; margin-bottom:2px}
+  .issue-text .meta{font-size:11.5px; color:var(--ink-mute); display:flex; gap:10px; flex-wrap:wrap; margin-top:4px}
+  .issue-text .meta b{color:var(--ink); font-weight:600}
+  .issue-text .ca{margin-top:6px; padding:6px 10px; background:rgba(217,119,6,.06); border-left:2px solid var(--warn); border-radius:4px; font-size:12.5px; color:var(--ink-mute)}
+  .issue-text .ca b{color:var(--ink)}
+  .issue-status{display:flex; flex-direction:column; gap:4px; align-items:flex-end}
+  .issue-status .pill{font-size:10.5px}
+
+  /* Audit log */
+  .audit-log{display:flex; flex-direction:column; gap:0; padding:0}
+  .audit-entry{display:grid; grid-template-columns:14px 1fr; gap:12px; padding:10px 0; position:relative}
+  .audit-entry::before{content:''; position:absolute; left:6px; top:0; bottom:0; width:1px; background:var(--line)}
+  .audit-entry:first-child::before{top:14px}
+  .audit-entry:last-child::before{bottom:calc(100% - 14px)}
+  .audit-entry .dot{width:13px; height:13px; border-radius:50%; background:var(--gold); border:2px solid var(--bg); margin-top:3px; flex-shrink:0; z-index:1}
+  .audit-entry .body{font-size:13px; line-height:1.5}
+  .audit-entry .body .a{color:var(--ink); font-weight:600}
+  .audit-entry .body .d{color:var(--ink-mute); font-size:12px; margin-top:2px}
+
+  /* Wide modal for hotel detail / register */
+  .modal.wide{max-width:760px}
+  .modal.wide .modal-actions{position:sticky; bottom:0; background:var(--bg); padding-top:14px; margin-top:14px; border-top:1px solid var(--line)}
+
+  /* Dashboard hotel KPIs */
+  .hotel-kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:20px}
+  .hotel-kpi{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-sm); padding:14px 16px; cursor:pointer; transition:all .15s}
+  .hotel-kpi:hover{border-color:var(--line-strong); box-shadow:var(--shadow-sm)}
+  .hotel-kpi .n{font-family:var(--serif); font-size:24px; font-weight:700; color:var(--ink); line-height:1; letter-spacing:-.5px}
+  .hotel-kpi .l{font-size:11px; color:var(--ink-mute); letter-spacing:.5px; text-transform:uppercase; margin-top:5px; font-weight:500}
+  .hotel-kpi.warn .n{color:var(--warn)}
+  .hotel-kpi.bad .n{color:var(--bad)}
+  .hotel-kpi.ok .n{color:var(--ok)}
+  .hotel-kpi.accent .n{color:var(--gold)}
   .reports-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px}
   .report-card{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:20px; cursor:pointer; transition:all .18s ease; display:flex; flex-direction:column; gap:6px; position:relative; overflow:hidden}
   .report-card::before{content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold); opacity:0; transition:opacity .18s}
@@ -500,6 +586,7 @@
   <div class="nav-section-label">Workspace</div>
   <nav class="nav-btns" id="navBtns">
     <button class="btn btn-ghost" data-nav="dashboard" onclick="show('dashboard')"><span class="ic">◷</span> Dashboard</button>
+    <button class="btn btn-ghost" data-nav="hotels" onclick="show('hotels')"><span class="ic">⌂</span> Hotels</button>
     <button class="btn btn-ghost" data-nav="inspections" onclick="show('inspections')"><span class="ic">≣</span> Inspections</button>
     <button class="btn btn-ghost" data-nav="criteria" onclick="show('criteria')"><span class="ic">⚖</span> Criteria</button>
     <button class="btn btn-ghost" data-nav="reports" onclick="show('reports')"><span class="ic">▤</span> Reports</button>
@@ -545,9 +632,10 @@
           <div class="stat"><div class="stat-num" id="hStatInsp">0</div><div class="stat-lbl">My Inspections</div></div>
         </div>
       </div>
+      <div class="hotel-kpi-grid" id="dashboardHotelKpis"></div>
       <div class="grid grid-2" style="margin-top:24px">
-        <div class="card"><div class="card-ic">★</div><h3>Start an inspection</h3><p>Open a fresh checklist against the active criteria set. Answers autosave to local storage; sync to PostgreSQL on submit.</p><button class="btn btn-primary" onclick="newInspection()">Begin inspection →</button></div>
-        <div class="card"><div class="card-ic">≣</div><h3>Review saved inspections</h3><p>Pick up a draft, view a submitted score, or reopen a completed record. Every inspection is frozen once approved.</p><button class="btn" onclick="show('inspections')">Open list →</button></div>
+        <div class="card"><div class="card-ic">⌂</div><h3>Register a hotel</h3><p>Stage 1 · Capture the hotel's identification, contact, room inventory, staff, and mandatory documents. Registration must be completed before an assessment can be started.</p><button class="btn btn-primary" onclick="show('hotels')">Open hotel registry →</button></div>
+        <div class="card"><div class="card-ic">≣</div><h3>Review assessments</h3><p>Pick up a draft assessment, view a submitted score, or reopen a completed record. Every assessment is frozen once approved.</p><button class="btn" onclick="show('inspections')">Open list →</button></div>
         <div class="card"><div class="card-ic">⚖</div><h3>Browse the criteria</h3><p>All criteria across sections, bilingual with weights and mandatory flags. The single source of truth.</p><button class="btn" onclick="show('criteria')">View criteria →</button></div>
       </div>
       <div class="card" style="margin-top:20px">
@@ -560,11 +648,21 @@
       </div>
     </section>
 
+    <!-- HOTELS REGISTRY -->
+    <section id="hotels" class="view">
+      <div class="section-head">
+        <div><h2>Registered Hotels</h2><div class="sub" id="hotelsSub">Stage 1 · Registration must be completed before an assessment can be started</div></div>
+        <button class="btn btn-primary" onclick="openRegisterHotelModal()">+ Register hotel</button>
+      </div>
+      <div class="hotels-filter" id="hotelsFilter"></div>
+      <div id="hotelsList" class="hotels-list"></div>
+    </section>
+
     <!-- INSPECTIONS LIST -->
     <section id="inspections" class="view">
       <div class="section-head">
-        <div><h2>Inspections</h2><div class="sub" id="inspSub">Drafts, submissions, and certified records</div></div>
-        <button class="btn btn-primary" onclick="newInspection()">+ New Inspection</button>
+        <div><h2>Inspections</h2><div class="sub" id="inspSub">Assessment records · start a new assessment from a registered hotel</div></div>
+        <button class="btn" onclick="show('hotels')">← Go to Hotels</button>
       </div>
       <div id="inspList" class="insp-list"></div>
     </section>
@@ -578,6 +676,7 @@
         <div class="meta" id="formMeta">Criteria set v2.0 · 187 criteria</div>
       </div>
       <div id="hotelFields"></div>
+      <div id="prevIssuesPanel"></div>
       <div class="progress-wrap">
         <div>
           <div class="progress-info">
@@ -770,6 +869,30 @@
   </div>
 </div>
 
+<!-- REGISTER HOTEL MODAL -->
+<div class="modal-bg" id="hotelModal">
+  <div class="modal wide">
+    <h3 id="hotelModalTitle">Register hotel</h3>
+    <p style="color:var(--ink-mute); font-size:13px; margin-bottom:16px">Stage 1 · Capture the hotel's baseline information. All six sections must be completed before the hotel becomes eligible for assessment.</p>
+    <div id="hotelFormFields" style="max-height:60vh; overflow-y:auto; padding-right:6px"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeHotelModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveHotelModal()">Register hotel</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOTEL DETAIL MODAL -->
+<div class="modal-bg" id="hotelDetailModal">
+  <div class="modal wide">
+    <div id="hotelDetailBody" style="max-height:75vh; overflow-y:auto; padding-right:6px"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeHotelDetailModal()">Close</button>
+      <button class="btn btn-primary" id="hotelDetailAssessBtn" onclick="startAssessmentFromDetail()">Start assessment</button>
+    </div>
+  </div>
+</div>
+
 <!-- CONFIRM MODAL -->
 <div class="modal-bg" id="modal">
   <div class="modal">
@@ -958,12 +1081,898 @@ function persist(){ localStorage.setItem(STORE_KEY, JSON.stringify(inspections))
 function uid(){ return 'insp-' + Date.now() + '-' + Math.random().toString(36).slice(2,8); }
 function now(){ return new Date().toISOString(); }
 
+
+// ====================================================================
+//  HOTELS REGISTRY — Stage 1 of the two-stage workflow
+//  Hotels are registered first (6 sections of header data), then
+//  assessments (inspections) are linked to a registered hotel.
+// ====================================================================
+const HOTELS_KEY = 'hotel_inspection_hotels';
+let hotels = JSON.parse(localStorage.getItem(HOTELS_KEY) || '[]');
+let hotelsFilterStatus = 'all';
+let editingHotelId = null;
+let detailHotelId = null;
+
+function saveHotels(){ localStorage.setItem(HOTELS_KEY, JSON.stringify(hotels)); }
+function hotelUid(){ return 'hotel-' + Date.now() + '-' + Math.random().toString(36).slice(2,8); }
+function issueUid(){ return 'issue-' + Date.now() + '-' + Math.random().toString(36).slice(2,6); }
+
+function getHotels(){
+  // Refresh from storage in case other tabs changed it
+  hotels = JSON.parse(localStorage.getItem(HOTELS_KEY) || '[]');
+  return hotels;
+}
+
+function findHotel(id){ return hotels.find(h => h.id === id); }
+
+function logAudit(hotel, action, details){
+  if (!hotel) return;
+  const u = currentUser();
+  if (!hotel.auditHistory) hotel.auditHistory = [];
+  hotel.auditHistory.unshift({
+    at: now(),
+    actorId: u ? u.id : null,
+    actorName: u ? u.name : 'system',
+    action,
+    details: details || ''
+  });
+  // Cap at 200 entries to avoid unbounded growth
+  if (hotel.auditHistory.length > 200) hotel.auditHistory.length = 200;
+  saveHotels();
+}
+
+// ====================================================================
+//  Hotel status computation — derives from inspections + outstanding
+//  issues + mandatory documents. Single source of truth for status.
+// ====================================================================
+function computeHotelStatus(hotel){
+  if (!hotel) return 'registered';
+  const linked = (hotel.inspectionIds || [])
+    .map(id => inspections.find(i => i.id === id))
+    .filter(i => i && i.status !== 'draft');
+  const openIssues = (hotel.outstandingIssues || []).filter(i => i.status === 'open');
+
+  if (openIssues.length > 0){
+    // Outstanding failures — hotel is under warning, or requires
+    // reassessment if any deadline has passed.
+    const today = new Date();
+    const overdue = openIssues.some(i => i.deadline && new Date(i.deadline) < today);
+    if (overdue) return 'reassessment_required';
+    return 'under_warning';
+  }
+
+  if (!linked.length){
+    // No submitted inspections yet — eligibility for assessment depends
+    // on mandatory documents being submitted.
+    const docs = hotel.hotel && hotel.hotel.docs || {};
+    const docCount = Object.values(docs).filter(v => v === 'yes' || v === 'na').length;
+    return docCount >= 7 ? 'awaiting_assessment' : 'registered';
+  }
+
+  // Has submitted inspections and no open issues.
+  // If there were previously-failed criteria that have since been
+  // verified by an authorized inspector, the verification stands as
+  // the approval — hotel is 'passed' (business rule 6: warnings stay
+  // until verified, then lifted).
+  const latest = linked.sort((a,b) => (b.submittedAt||'').localeCompare(a.submittedAt||''))[0];
+  const score = latest.score || computeScore(latest);
+  const hadIssues = (hotel.outstandingIssues || []).some(i => i.status === 'verified');
+  if (hadIssues) return 'passed';  // verified resolutions lift the warning
+  // No prior issues ever → use the latest inspection's score directly
+  if (score.mandFail || score.score < 60) return 'rejected';
+  return 'passed';
+}
+
+function refreshHotelStatus(hotel){
+  if (!hotel) return;
+  const prev = hotel.status;
+  const next = computeHotelStatus(hotel);
+  if (prev !== next){
+    hotel.status = next;
+    if (prev) logAudit(hotel, 'status_changed', `${prev.replace(/_/g,' ')} → ${next.replace(/_/g,' ')}`);
+  }
+  return next;
+}
+
+function getHotelInspections(hotelId){
+  return inspections.filter(i => i.hotelId === hotelId);
+}
+
+function getOpenIssues(hotelId){
+  const h = findHotel(hotelId);
+  if (!h) return [];
+  return (h.outstandingIssues || []).filter(i => i.status === 'open');
+}
+
+// ====================================================================
+//  Auto-migrate legacy inspections to hotels (one-time, idempotent)
+// ====================================================================
+function migrateLegacyInspections(){
+  // For each inspection without hotelId, create a hotel entry (one per
+  // unique hotel name) and link it. Idempotent — only runs once.
+  let migrated = 0;
+  inspections.forEach(insp => {
+    if (insp.hotelId) return;
+    const name = (insp.hotel && insp.hotel.name) || '';
+    if (!name) return;
+    let hotel = hotels.find(h => h.hotel && h.hotel.name === name);
+    if (!hotel){
+      hotel = {
+        id: hotelUid(),
+        registeredAt: insp.createdAt || now(),
+        registeredBy: insp.userId,
+        registeredByName: insp.inspectorName || '',
+        declaredStar: insp.hotel.star || 1,
+        status: 'registered',
+        hotel: Object.assign({}, insp.hotel),
+        inspectionIds: [],
+        outstandingIssues: [],
+        auditHistory: []
+      };
+      hotels.push(hotel);
+      logAudit(hotel, 'registered', `Auto-migrated from inspection ${insp.id}`);
+    }
+    insp.hotelId = hotel.id;
+    if (!hotel.inspectionIds.includes(insp.id)){
+      hotel.inspectionIds.push(insp.id);
+    }
+    migrated++;
+  });
+  if (migrated > 0){
+    saveHotels();
+    persist();  // save updated inspections with hotelId
+    // Compute status for each migrated hotel + sync outstanding issues
+    // from their existing submitted inspections (one-time)
+    hotels.forEach(h => {
+      const linked = getHotelInspections(h.id).filter(i => i.status !== 'draft');
+      const latest = linked.sort((a,b) => (b.submittedAt||'').localeCompare(a.submittedAt||''))[0];
+      if (latest){
+        syncOutstandingIssues(h, latest);
+      }
+      refreshHotelStatus(h);
+    });
+    saveHotels();
+  }
+}
+
+// ====================================================================
+//  Outstanding issues sync — called when an inspection is submitted.
+//  Failed criteria become open issues; if a criterion already had an
+//  open issue and is now passing in the latest inspection, the issue
+//  STAYS OPEN until an authorized inspector verifies it (per business
+//  rule 5: "Failed criteria must remain visible until verified as
+//  resolved").
+// ====================================================================
+function syncOutstandingIssues(hotel, submittedInspection){
+  if (!hotel) return;
+  if (!hotel.outstandingIssues) hotel.outstandingIssues = [];
+  // Only sync when a NEW inspection is submitted — never re-sync old
+  // inspections on render (that would resurrect verified issues).
+  if (!submittedInspection) return;
+  const latest = submittedInspection;
+  const latestScore = latest.score || computeScore(latest);
+  const failedKeys = new Set((latestScore.failedCriteria || []).map(f => f.key));
+
+  // Add new open issues for any newly-failed criteria; re-report existing
+  // open issues; never touch verified issues from this path (admin-only).
+  const newIssues = [];
+  failedKeys.forEach(key => {
+    const existingOpen = hotel.outstandingIssues.find(i => i.criterionKey === key && i.status === 'open');
+    if (existingOpen){
+      existingOpen.reportedInInspectionId = latest.id;
+      existingOpen.reportedAt = latest.submittedAt || now();
+    } else {
+      const existingVerified = hotel.outstandingIssues.find(i => i.criterionKey === key && i.status === 'verified');
+      if (existingVerified){
+        // Re-open: the hotel failed this criterion again AFTER it was verified.
+        existingVerified.status = 'open';
+        existingVerified.verifiedBy = null;
+        existingVerified.verifiedByName = null;
+        existingVerified.verifiedAt = null;
+        existingVerified.verifiedInInspectionId = null;
+        existingVerified.reportedInInspectionId = latest.id;
+        existingVerified.reportedAt = latest.submittedAt || now();
+        logAudit(hotel, 'warning_reopened', `Issue ${existingVerified.id} ([${existingVerified.section}]) re-opened — criterion failed again in inspection ${latest.id.slice(0,12)}`);
+      } else {
+        const fc = latestScore.failedCriteria.find(f => f.key === key);
+        newIssues.push({
+          id: issueUid(),
+          criterionKey: key,
+          section: fc.section,
+          criterionText: fc.text,
+          mandatory: fc.mandatory,
+          severity: fc.mandatory ? 'mandatory' : 'major',
+          correctiveAction: '',
+          deadline: null,
+          reportedAt: latest.submittedAt || now(),
+          reportedBy: latest.userId,
+          reportedByName: latest.inspectorName,
+          reportedInInspectionId: latest.id,
+          status: 'open',
+          verifiedBy: null,
+          verifiedByName: null,
+          verifiedAt: null,
+          verifiedInInspectionId: null
+        });
+      }
+    }
+  });
+  if (newIssues.length){
+    hotel.outstandingIssues.push(...newIssues);
+    logAudit(hotel, 'warning_added', `${newIssues.length} new outstanding issue${newIssues.length===1?'':'s'} from inspection ${latest.id.slice(0,12)}`);
+  }
+}
+
+// ====================================================================
+//  Register Hotel modal — reuses the renderHotelFields component
+// ====================================================================
+function openRegisterHotelModal(id){
+  editingHotelId = id || null;
+  const m = document.getElementById('hotelModal');
+  const formFields = document.getElementById('hotelFormFields');
+  if (id){
+    const h = findHotel(id);
+    if (!h) return;
+    document.getElementById('hotelModalTitle').textContent = 'Edit hotel registration';
+    formFields.innerHTML = renderHotelRegistration(h.hotel, false);
+  } else {
+    document.getElementById('hotelModalTitle').textContent = 'Register hotel';
+    const blank = {
+      name:'', star:1, owner:'', license:'', city:'', region:'',
+      inspector:'', date:new Date().toISOString().slice(0,10),
+      brandName:'', ownerNationality:'', yearStarted:'',
+      woreda:'', phone:'', fax:'', email:'',
+      roomsSingle:'', roomsDouble:'', roomsSuite:'', roomsPresidential:'',
+      staffTotal:'', staffPermanent:'', staffTemporary:'', staffKey:'', staffSupport:'',
+      inspectionTime:'',
+      docs: {}
+    };
+    formFields.innerHTML = renderHotelRegistration(blank, false);
+  }
+  wireHotelRegistrationForm();
+  m.classList.add('show');
+}
+
+function closeHotelModal(){
+  document.getElementById('hotelModal').classList.remove('show');
+  editingHotelId = null;
+}
+
+// Render the 6 form sections for hotel registration (reuses the
+// renderHotelFields component but bound to a hotel-data context, not
+// an inspection). Returns HTML string.
+function renderHotelRegistration(hotelData, readOnly){
+  // Build a pseudo-inspection with just .hotel so we can reuse renderHotelFields logic.
+  // Actually we'll write a parallel renderer to avoid coupling to inspection state.
+  const sections = [
+    {
+      num:'01', title:'Hotel identification', hint:'Header items 1–4, 7–9 · Maqaa hoteelichaa',
+      fields:[
+        ['name','Hotel name (Maqaa hoteelichaa)','text'],
+        ['brandName','Brand name / international (Maqaa Addunyaawwaa)','text'],
+        ['star','Star applied (Sadarkaan Urjiin)','select-star'],
+        ['owner','Owner / manager (Abbaa Qabeenyaa)','text'],
+        ['ownerNationality','Owner nationality (Lammi)','select-nationality'],
+        ['yearStarted','Year service started (Bara tajaajila)','number'],
+        ['license','Trade license no. (Hayyama daldalaa)','text']
+      ]
+    },
+    {
+      num:'02', title:'Contact & location', hint:'Header item 5 · Teessoo',
+      fields:[
+        ['city','City (Magaalaa)','text'],
+        ['woreda','Woreda / sub-city (Aanaa)','text'],
+        ['region','Region (Godina)','text'],
+        ['phone','Phone (Lakkoofsa bilbilaa)','tel'],
+        ['fax','Fax (Faaksii)','text'],
+        ['email','Email (Imeelii)','email']
+      ]
+    },
+    {
+      num:'03', title:'Room inventory', hint:'Header items 10–13 · Kutaa ciisichaa',
+      fields:[
+        ['roomsSingle','Single rooms (Tokkoo)','number'],
+        ['roomsDouble','Double rooms (Lama)','number'],
+        ['roomsSuite','Suites (Suite)','number'],
+        ['roomsPresidential','Presidential suites (Pirezidaantii)','number']
+      ]
+    },
+    {
+      num:'04', title:'Staff', hint:'Header item 6 · Baay\'ina hojjettootaa',
+      fields:[
+        ['staffTotal','Total staff (Baay\'ina hojjettootaa)','number'],
+        ['staffPermanent','Permanent staff (Dhaabbataa)','number'],
+        ['staffTemporary','Temporary staff (Yeroo)','number'],
+        ['staffKey','Key staff (Hojiiwwan ijoo)','number'],
+        ['staffSupport','Support staff (Deeggarsa)','number']
+      ]
+    },
+    {
+      num:'05', title:'Assessment metadata', hint:'Header item 9 · Guuyaa madaallii',
+      fields:[
+        ['inspector','Default inspector name','text'],
+        ['date','Default assessment date','date'],
+        ['inspectionTime','Default assessment time','time']
+      ]
+    }
+  ];
+
+  const MANDATORY_DOCS = [
+    ['fire_safety','Fire safety certificate','Ragaa gama ittisa ibiddaa'],
+    ['hygiene','Hygiene / sanitation certificate','Ragaa gama qulqullinaatiin'],
+    ['security_system','Security / surveillance system','Sirna simannaa'],
+    ['trade_license','Trade license renewed','Hayyamni daldalaa haaromfamee'],
+    ['financial_audit','Financial audit (last year)','Ragaan gahumsaa bara faayinaansii'],
+    ['tax_vat','Tax payer ID + VAT certificate','ID kaffalaa gibiraa fi ragaa VAT'],
+    ['plc_legal','PLC legal documents & memorandum','Barreeffama fi Dambii Qaxarrii Seeraa PLC']
+  ];
+
+  const disabled = readOnly;
+  let html = '';
+  sections.forEach(sec => {
+    html += `<div class="form-section">
+      <div class="form-section-h">
+        <span class="code">${sec.num}</span>
+        <div class="titles"><span class="name">${sec.title}</span><small>${sec.hint}</small></div>
+      </div>
+      <div class="form-section-body"><div class="field-grid">`;
+    sec.fields.forEach(([k,l,t]) => {
+      if (t === 'select-star'){
+        html += `<div class="field"><label>${l}</label><select data-rh="${k}"${disabled?' disabled':''}>
+          <option value="1" ${hotelData.star==1?'selected':''}>1 star</option>
+          <option value="2" ${hotelData.star==2?'selected':''}>2 star</option>
+        </select></div>`;
+      } else if (t === 'select-nationality'){
+        const cur = hotelData.ownerNationality || '';
+        html += `<div class="field"><label>${l}</label><select data-rh="${k}"${disabled?' disabled':''}>
+          <option value="">—</option>
+          <option value="ethiopian" ${cur==='ethiopian'?'selected':''}>Ethiopian (Lammi Itoophiyaa)</option>
+          <option value="foreign" ${cur==='foreign'?'selected':''}>Foreign national (Lammii biyya alaa)</option>
+          <option value="joint" ${cur==='joint'?'selected':''}>Joint venture</option>
+        </select></div>`;
+      } else {
+        const val = (hotelData[k] !== undefined && hotelData[k] !== null) ? hotelData[k] : '';
+        html += `<div class="field"><label>${l}</label><input data-rh="${k}" type="${t}" value="${val}" placeholder="${l}"${disabled?' disabled':''}></div>`;
+      }
+    });
+    html += `</div></div></div>`;
+  });
+
+  // Mandatory documents section (06)
+  const docs = hotelData.docs || {};
+  html += `<div class="form-section">
+    <div class="form-section-h">
+      <span class="code">06</span>
+      <div class="titles"><span class="name">Mandatory documents</span><small>Waantoota Dirqama guutamuu qaban · required for assessment eligibility</small></div>
+      <span class="pill pill-mand">gate</span>
+    </div>
+    <div class="docs-list">`;
+  MANDATORY_DOCS.forEach(([k, en, or]) => {
+    const cur = docs[k] || '';
+    html += `<div class="doc-row">
+      <div class="doc-label"><span class="en">${en}</span><span class="or">${or}</span></div>
+      <div class="doc-segmented">
+        <button type="button" class="doc-btn ${cur==='yes'?'sel-ok':''}" data-rdoc="${k}" data-rv="yes"${disabled?' disabled':''}>✓ Yes</button>
+        <button type="button" class="doc-btn ${cur==='no'?'sel-bad':''}" data-rdoc="${k}" data-rv="no"${disabled?' disabled':''}>✕ No</button>
+        <button type="button" class="doc-btn ${cur==='na'?'sel-na':''}" data-rdoc="${k}" data-rv="na"${disabled?' disabled':''}>— N/A</button>
+      </div>
+    </div>`;
+  });
+  html += `</div></div>`;
+  return html;
+}
+
+// Wire up the registration form (uses data-rh and data-rdoc to avoid clashing
+// with the inspection form's data-h and data-doc selectors)
+function wireHotelRegistrationForm(){
+  // Build a live model bound to the form
+  const hotelData = collectHotelRegistrationData();
+  // Inputs / selects
+  document.querySelectorAll('[data-rh]').forEach(el => {
+    const handler = () => {
+      const k = el.dataset.rh;
+      hotelData[k] = el.type === 'number' ? (el.value === '' ? '' : +el.value) : el.value;
+    };
+    el.oninput = handler;
+    if (el.tagName === 'SELECT') el.onchange = handler;
+  });
+  // Doc segmented controls
+  document.querySelectorAll('[data-rdoc]').forEach(btn => {
+    btn.onclick = () => {
+      const k = btn.dataset.rdoc;
+      const v = btn.dataset.rv;
+      const cur = hotelData.docs[k];
+      const next = cur === v ? null : v;
+      hotelData.docs[k] = next;
+      // Re-render just the segmented control state
+      const seg = btn.closest('.doc-segmented');
+      seg.querySelectorAll('.doc-btn').forEach(b => {
+        b.classList.remove('sel-ok','sel-bad','sel-na');
+        const bv = b.dataset.rv;
+        if (hotelData.docs[k] === bv){
+          if (bv === 'yes') b.classList.add('sel-ok');
+          else if (bv === 'no') b.classList.add('sel-bad');
+          else b.classList.add('sel-na');
+        }
+      });
+    };
+  });
+  // Store the live model on the form element so saveHotelModal can read it
+  document.getElementById('hotelFormFields')._liveModel = hotelData;
+}
+
+function collectHotelRegistrationData(){
+  // Read initial values from the rendered form
+  const data = {
+    name:'', brandName:'', star:1, owner:'', ownerNationality:'', yearStarted:'', license:'',
+    city:'', woreda:'', region:'', phone:'', fax:'', email:'',
+    roomsSingle:'', roomsDouble:'', roomsSuite:'', roomsPresidential:'',
+    staffTotal:'', staffPermanent:'', staffTemporary:'', staffKey:'', staffSupport:'',
+    inspector:'', date:new Date().toISOString().slice(0,10), inspectionTime:'',
+    docs:{}
+  };
+  document.querySelectorAll('[data-rh]').forEach(el => {
+    const k = el.dataset.rh;
+    const val = el.type === 'number' ? (el.value === '' ? '' : +el.value) : el.value;
+    data[k] = val;
+  });
+  document.querySelectorAll('[data-rdoc]').forEach(btn => {
+    if (btn.classList.contains('sel-ok')) data.docs[btn.dataset.rdoc] = 'yes';
+    else if (btn.classList.contains('sel-bad')) data.docs[btn.dataset.rdoc] = 'no';
+    else if (btn.classList.contains('sel-na')) data.docs[btn.dataset.rdoc] = 'na';
+  });
+  return data;
+}
+
+function saveHotelModal(){
+  const formFields = document.getElementById('hotelFormFields');
+  const data = formFields._liveModel || collectHotelRegistrationData();
+  if (!data.name || !data.name.trim()){
+    toast('Hotel name is required', 'bad');
+    return;
+  }
+  const u = currentUser();
+  if (editingHotelId){
+    const h = findHotel(editingHotelId);
+    if (!h){ closeHotelModal(); return; }
+    const prevStar = h.declaredStar;
+    h.hotel = Object.assign({}, h.hotel, data);
+    h.declaredStar = +data.star || 1;
+    h.registeredByName = u ? u.name : h.registeredByName;
+    refreshHotelStatus(h);
+    if (prevStar !== h.declaredStar) logAudit(h, 'classification_changed', `Declared star changed from ${prevStar}★ to ${h.declaredStar}★ (preserved for comparison)`);
+    else logAudit(h, 'registration_edited', 'Hotel registration data updated');
+    saveHotels();
+    toast('Hotel registration updated', 'ok');
+  } else {
+    const h = {
+      id: hotelUid(),
+      registeredAt: now(),
+      registeredBy: u ? u.id : null,
+      registeredByName: u ? u.name : '',
+      declaredStar: +data.star || 1,
+      status: 'registered',
+      hotel: Object.assign({}, data),
+      inspectionIds: [],
+      outstandingIssues: [],
+      auditHistory: []
+    };
+    hotels.push(h);
+    refreshHotelStatus(h);
+    logAudit(h, 'registered', `Hotel registered with declared star ${h.declaredStar}★`);
+    saveHotels();
+    toast(`Hotel registered · ${data.name}`, 'ok');
+  }
+  closeHotelModal();
+  renderHotelsList();
+}
+
+// ====================================================================
+//  Hotels list view — filter chips + hotel cards
+// ====================================================================
+const HOTEL_STATUSES = [
+  ['all', 'All'],
+  ['awaiting_assessment', 'Awaiting assessment'],
+  ['passed', 'Passed'],
+  ['under_warning', 'Under warning'],
+  ['reassessment_required', 'Reassessment required'],
+  ['rejected', 'Rejected'],
+  ['registered', 'Registered']
+];
+
+function renderHotelsList(){
+  // Refresh state + statuses (do NOT re-sync outstanding issues — that
+  // happens only at submission time)
+  getHotels();
+  hotels.forEach(h => refreshHotelStatus(h));
+  saveHotels();
+
+  const filterEl = document.getElementById('hotelsFilter');
+  const counts = { all: hotels.length };
+  hotels.forEach(h => { counts[h.status] = (counts[h.status] || 0) + 1; });
+  filterEl.innerHTML = HOTEL_STATUSES.map(([id, label]) => {
+    const c = counts[id] || 0;
+    if (id !== 'all' && c === 0) return '';
+    return `<button class="chip ${hotelsFilterStatus===id?'active':''}" onclick="setHotelsFilter('${id}')">${label}<span class="n">${c}</span></button>`;
+  }).join('');
+
+  document.getElementById('hotelsSub').textContent = `${hotels.length} registered hotel${hotels.length===1?'':'s'} · click a hotel to view detail, history, and start an assessment`;
+
+  const el = document.getElementById('hotelsList');
+  const filtered = hotelsFilterStatus === 'all' ? hotels : hotels.filter(h => h.status === hotelsFilterStatus);
+  if (!filtered.length){
+    el.innerHTML = `<div class="empty"><div class="ic">⌂</div><h3>No hotels ${hotelsFilterStatus==='all'?'registered yet':'matching this filter'}</h3><p style="margin-top:8px">${hotelsFilterStatus==='all'?'Click "Register hotel" to add the first one.':'Try a different filter.'}</p></div>`;
+    return;
+  }
+  el.innerHTML = filtered.map(renderHotelCard).join('');
+}
+
+function setHotelsFilter(s){
+  hotelsFilterStatus = s;
+  renderHotelsList();
+}
+
+function renderHotelCard(h){
+  const openIssues = (h.outstandingIssues || []).filter(i => i.status === 'open');
+  const insp = getHotelInspections(h.id);
+  const submitted = insp.filter(i => i.status !== 'draft');
+  const last = submitted.length ? submitted.sort((a,b) => (b.submittedAt||'').localeCompare(a.submittedAt||''))[0] : null;
+  const lastScore = last ? (last.score || computeScore(last)) : null;
+  const statusCls = (h.status || 'registered').replace(/_/g, '-');
+  const statusLabel = (h.status || 'registered').replace(/_/g, ' ');
+  const cardCls = statusCls;
+  const declaredStar = h.declaredStar || (h.hotel && h.hotel.star) || 1;
+  const hotelCity = h.hotel && h.hotel.city || '—';
+  const hotelRegion = h.hotel && h.hotel.region || '—';
+  const canAssess = h.status !== 'rejected' || currentUser().role === 'admin';
+  return `<div class="hotel-card ${cardCls}">
+    <div>
+      <div class="hotel-card-head">
+        <h3>${(h.hotel.name||'Untitled').replace(/</g,'&lt;')}</h3>
+        <span class="hotel-card-star">${declaredStar}★ declared</span>
+        <span class="hotel-status st-${statusCls}">${statusLabel}</span>
+      </div>
+      <div class="hotel-card-meta">
+        <span><b>${hotelCity}</b> · ${hotelRegion}</span>
+        ${h.hotel.license ? `<span>License <b>${h.hotel.license}</b></span>` : ''}
+        ${submitted.length ? `<span>Assessments <b>${submitted.length}</b></span>` : ''}
+        ${lastScore ? `<span>Last score <b>${Math.round(lastScore.score)}%</b></span>` : ''}
+        ${openIssues.length ? `<span style="color:var(--warn)"><b>${openIssues.length}</b> open issue${openIssues.length===1?'':'s'}</span>` : ''}
+      </div>
+    </div>
+    <div class="hotel-card-actions">
+      <button class="btn btn-sm" onclick="openHotelDetail('${h.id}')">View detail</button>
+      <button class="btn btn-primary btn-sm" onclick="startAssessment('${h.id}')" ${canAssess?'':'disabled title=\"Hotel rejected — contact admin\"'}>Start assessment</button>
+    </div>
+  </div>`;
+}
+
+// ====================================================================
+//  Hotel detail modal — info, outstanding issues, audit history
+// ====================================================================
+function openHotelDetail(id){
+  const h = findHotel(id);
+  if (!h) return;
+  detailHotelId = id;
+  renderHotelDetailBody(h);
+  document.getElementById('hotelDetailModal').classList.add('show');
+}
+
+function closeHotelDetailModal(){
+  document.getElementById('hotelDetailModal').classList.remove('show');
+  detailHotelId = null;
+}
+
+function renderHotelDetailBody(h){
+  const u = currentUser();
+  const isAdmin = u && u.role === 'admin';
+  const insp = getHotelInspections(h.id);
+  const submitted = insp.filter(i => i.status !== 'draft');
+  const drafts = insp.filter(i => i.status === 'draft');
+  const last = submitted.length ? submitted.sort((a,b) => (b.submittedAt||'').localeCompare(a.submittedAt||''))[0] : null;
+  const lastScore = last ? (last.score || computeScore(last)) : null;
+  const openIssues = (h.outstandingIssues || []).filter(i => i.status === 'open');
+  const verifiedIssues = (h.outstandingIssues || []).filter(i => i.status === 'verified');
+  const docs = h.hotel.docs || {};
+  const docLabels = {
+    fire_safety:'Fire safety', hygiene:'Hygiene', security_system:'Security system',
+    trade_license:'Trade license renewed', financial_audit:'Financial audit',
+    tax_vat:'Tax/VAT ID', plc_legal:'PLC legal docs'
+  };
+  const statusCls = (h.status || 'registered').replace(/_/g, '-');
+
+  const body = document.getElementById('hotelDetailBody');
+  body.innerHTML = `
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:14px">
+      <h3 style="font-family:var(--serif); font-size:20px; font-weight:700; margin:0">${(h.hotel.name||'Untitled').replace(/</g,'&lt;')}</h3>
+      <span class="hotel-card-star">${h.declaredStar}★ declared</span>
+      <span class="hotel-status st-${statusCls}">${(h.status||'registered').replace(/_/g,' ')}</span>
+    </div>
+    <div style="color:var(--ink-mute); font-size:12.5px; margin-bottom:18px">
+      Registered ${new Date(h.registeredAt).toLocaleDateString()} by ${h.registeredByName||'—'}${h.hotel.license?` · License ${h.hotel.license}`:''}
+    </div>
+
+    ${lastScore ? `
+      <div class="kpi-grid" style="margin-bottom:18px">
+        <div class="kpi accent"><div class="n">${Math.round(lastScore.score)}%</div><div class="l">Latest score</div></div>
+        <div class="kpi ${lastScore.mandFail?'bad':'ok'}"><div class="n">${lastScore.mandFail?'FAIL':'PASS'}</div><div class="l">Mandatory gate</div></div>
+        <div class="kpi"><div class="n">${lastScore.star?lastScore.star+'★':'—'}</div><div class="l">Recommended star</div></div>
+        <div class="kpi ${openIssues.length?'warn':'ok'}"><div class="n">${openIssues.length}</div><div class="l">Open issues</div></div>
+        <div class="kpi"><div class="n">${submitted.length}</div><div class="l">Assessments</div></div>
+        <div class="kpi"><div class="n">${verifiedIssues.length}</div><div class="l">Resolved issues</div></div>
+      </div>
+    ` : `
+      <div class="card" style="background:var(--surface); border:1px dashed var(--line-strong); padding:18px; margin-bottom:18px; text-align:center; color:var(--ink-mute); font-size:13.5px">
+        No assessments submitted yet. This hotel is awaiting its first assessment.
+      </div>
+    `}
+
+    <div class="report-section" style="margin-bottom:16px">
+      <h3>Outstanding issues (${openIssues.length})</h3>
+      <div class="desc">Failed criteria from previous assessments. Each remains open until verified by an authorized inspector.${isAdmin?' As an admin, you can verify a correction.':''}</div>
+      ${openIssues.length ? `
+        <div class="issues-panel" style="border:none; margin:0">
+          <div class="issues-panel-head warn">
+            <h4>Unresolved</h4>
+            <span class="count">${openIssues.length}</span>
+          </div>
+          ${openIssues.map((iss, idx) => `
+            <div class="issue-row">
+              <div class="issue-num">${idx+1}</div>
+              <div class="issue-text">
+                <span class="en">[${iss.section}] ${iss.criterionText}</span>
+                ${iss.mandatory ? '<span class="pill pill-mand" style="margin-top:4px">mandatory</span>' : ''}
+                <div class="meta">
+                  <span>Reported <b>${new Date(iss.reportedAt).toLocaleDateString()}</b></span>
+                  <span>by <b>${iss.reportedByName||'—'}</b></span>
+                  ${iss.deadline ? `<span>deadline <b style="color:var(--warn)">${new Date(iss.deadline).toLocaleDateString()}</b></span>` : ''}
+                </div>
+                ${iss.correctiveAction ? `<div class="ca"><b>Corrective action:</b> ${iss.correctiveAction}</div>` : ''}
+                ${isAdmin ? `
+                  <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap">
+                    <button class="btn btn-sm" onclick="recordCorrectiveAction('${h.id}','${iss.id}')">✎ Record corrective action</button>
+                    <button class="btn btn-primary btn-sm" onclick="verifyIssue('${h.id}','${iss.id}')">✓ Verify resolved</button>
+                  </div>
+                ` : ''}
+              </div>
+              <div class="issue-status">
+                <span class="pill pill-mand">open</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : `<div style="padding:14px; background:rgba(22,163,74,.05); border:1px solid rgba(22,163,74,.15); border-radius:8px; font-size:13px; color:var(--ok)">No outstanding issues — all previously-failed criteria have been verified as resolved.</div>`}
+    </div>
+
+    ${verifiedIssues.length ? `
+      <div class="report-section" style="margin-bottom:16px">
+        <h3>Verified resolutions (${verifiedIssues.length})</h3>
+        ${verifiedIssues.map(iss => `
+          <div class="issue-row">
+            <div class="issue-num">✓</div>
+            <div class="issue-text">
+              <span class="en">[${iss.section}] ${iss.criterionText}</span>
+              <div class="meta">
+                <span>Reported <b>${new Date(iss.reportedAt).toLocaleDateString()}</b></span>
+                <span>Verified <b style="color:var(--ok)">${new Date(iss.verifiedAt).toLocaleDateString()}</b></span>
+                <span>by <b>${iss.verifiedByName||'—'}</b></span>
+              </div>
+              ${iss.correctiveAction ? `<div class="ca" style="background:rgba(22,163,74,.05); border-left-color:var(--ok)"><b>Corrective action:</b> ${iss.correctiveAction}</div>` : ''}
+            </div>
+            <div class="issue-status"><span class="pill pill-ok">verified</span></div>
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
+
+    <div class="report-section" style="margin-bottom:16px">
+      <h3>Assessment history</h3>
+      ${insp.length ? `
+        <table class="report-table">
+          <thead><tr><th>Date</th><th>Inspector</th><th class="num">Score</th><th>Mandatory</th><th>Star</th><th>Status</th></tr></thead>
+          <tbody>${insp.map(i => {
+            const s = i.score || computeScore(i);
+            return `<tr style="cursor:pointer" onclick="closeHotelDetailModal(); openInspection('${i.id}')">
+              <td>${i.hotel && i.hotel.date || '—'}</td>
+              <td>${i.inspectorName||'—'}</td>
+              <td class="num">${i.status==='draft'?'—':Math.round(s.score)+'%'}</td>
+              <td>${s.mandFail?'<span style="color:var(--bad)">FAIL</span>':'<span style="color:var(--ok)">PASS</span>'}</td>
+              <td>${s.star?s.star+'★':'—'}</td>
+              <td style="text-transform:capitalize">${i.status}${i.status==='draft'?' (draft)':''}</td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>
+      ` : `<div class="muted" style="font-size:13px">No assessments recorded.</div>`}
+    </div>
+
+    <div class="report-section" style="margin-bottom:16px">
+      <h3>Mandatory documents</h3>
+      <div class="doc-summary">
+        ${Object.keys(docLabels).map(k => {
+          const v = docs[k] || 'unset';
+          const cls = v === 'yes' ? 'yes' : v === 'no' ? 'no' : v === 'na' ? 'na' : 'unset';
+          const ic = v === 'yes' ? '✓' : v === 'no' ? '✕' : v === 'na' ? '—' : '?';
+          return `<div class="ds-item ${cls}"><div class="ic">${ic}</div><div>${docLabels[k]}</div></div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="report-section">
+      <h3>Audit history</h3>
+      <div class="audit-log">
+        ${(h.auditHistory || []).slice(0, 20).map(a => `
+          <div class="audit-entry">
+            <div class="dot"></div>
+            <div class="body">
+              <div><span class="a">${a.action.replace(/_/g,' ')}</span> <span style="color:var(--ink-dim); font-size:11.5px">· ${new Date(a.at).toLocaleString()}</span></div>
+              ${a.details ? `<div class="d">${a.details}</div>` : ''}
+              ${a.actorName ? `<div class="d">by ${a.actorName}</div>` : ''}
+            </div>
+          </div>
+        `).join('') || '<div class="muted" style="font-size:13px">No audit events.</div>'}
+      </div>
+    </div>
+  `;
+
+  // Toggle the start-assessment button visibility based on hotel state
+  const assessBtn = document.getElementById('hotelDetailAssessBtn');
+  if (assessBtn){
+    assessBtn.style.display = (h.status === 'rejected' && !isAdmin) ? 'none' : '';
+  }
+}
+
+function startAssessmentFromDetail(){
+  if (!detailHotelId) return;
+  closeHotelDetailModal();
+  startAssessment(detailHotelId);
+}
+
+// ====================================================================
+//  Issue verification + corrective action recording (admin only)
+// ====================================================================
+function verifyIssue(hotelId, issueId){
+  const u = currentUser();
+  if (!u || u.role !== 'admin'){
+    toast('Only an admin can verify issue resolutions', 'bad');
+    return;
+  }
+  const h = findHotel(hotelId);
+  if (!h) return;
+  const iss = (h.outstandingIssues || []).find(i => i.id === issueId);
+  if (!iss) return;
+  openModal('Verify issue as resolved?',
+    `Mark "[${iss.section}] ${iss.criterionText}" as verified? This requires an authorized inspector signature and will be recorded in the audit log.`,
+    () => {
+      iss.status = 'verified';
+      iss.verifiedBy = u.id;
+      iss.verifiedByName = u.name;
+      iss.verifiedAt = now();
+      logAudit(h, 'issue_verified', `Issue ${iss.id} ([${iss.section}]) verified by ${u.name}`);
+      refreshHotelStatus(h);
+      saveHotels();
+      toast('Issue verified · hotel status updated', 'ok');
+      renderHotelDetailBody(h);
+      renderHotelsList();
+    });
+}
+
+function recordCorrectiveAction(hotelId, issueId){
+  const h = findHotel(hotelId);
+  if (!h) return;
+  const iss = (h.outstandingIssues || []).find(i => i.id === issueId);
+  if (!iss) return;
+  const action = prompt(`Record corrective action for:\n[${iss.section}] ${iss.criterionText}\n\nDescribe the corrective action taken:`, iss.correctiveAction || '');
+  if (action === null) return;
+  iss.correctiveAction = action.trim();
+  // Optionally ask for a deadline
+  const dl = prompt('Set a deadline for verification (YYYY-MM-DD, leave blank for none):', iss.deadline ? iss.deadline.slice(0,10) : '');
+  if (dl !== null && dl.trim()){
+    const d = new Date(dl.trim());
+    if (!isNaN(d)) iss.deadline = d.toISOString();
+  } else if (dl !== null) {
+    iss.deadline = null;
+  }
+  logAudit(h, 'corrective_action_recorded', `Corrective action recorded for issue ${iss.id}`);
+  saveHotels();
+  toast('Corrective action recorded', 'ok');
+  renderHotelDetailBody(h);
+}
+
+// ====================================================================
+//  Start a new assessment linked to a registered hotel
+// ====================================================================
+function startAssessment(hotelId){
+  const h = findHotel(hotelId);
+  if (!h){ toast('Hotel not found', 'bad'); return; }
+  // Business rule 1: registration must be completed
+  if (h.status === 'registered'){
+    toast('Complete registration (mandatory documents) before starting an assessment', 'bad');
+    openHotelDetail(hotelId);
+    return;
+  }
+  // Business rule 7: rejected hotels — only admin can re-assess
+  if (h.status === 'rejected' && currentUser().role !== 'admin'){
+    toast('Hotel rejected · only an admin can authorise a reassessment', 'bad');
+    return;
+  }
+  const u = currentUser();
+  // Snapshot the hotel data into the inspection (preserves original
+  // registered classification for comparison — business rule 4)
+  const insp = {
+    id: uid(),
+    hotelId: h.id,
+    userId: u ? u.id : null,
+    inspectorName: u ? u.name : (h.hotel.inspector || ''),
+    type: (h.outstandingIssues || []).some(i => i.status === 'open') ? 'followup' : 'initial',
+    previousInspectionId: null,
+    hotel: Object.assign({}, h.hotel, {
+      inspector: u ? u.name : (h.hotel.inspector || ''),
+      date: new Date().toISOString().slice(0,10)
+    }),
+    answers: {},
+    findings: { strength:'', correction:'' },
+    status: 'draft',
+    createdAt: now(),
+    updatedAt: now(),
+    submittedAt: null,
+    approvedAt: null,
+    approvedBy: null,
+    score: null
+  };
+  inspections.unshift(insp);
+  h.inspectionIds = h.inspectionIds || [];
+  h.inspectionIds.unshift(insp.id);
+  persist();
+  saveHotels();
+  logAudit(h, 'assessment_started', `${insp.type} assessment ${insp.id.slice(0,12)} started by ${u ? u.name : '—'}`);
+  openInspection(insp.id);
+  // Show any outstanding issues from previous assessments at the top of the form
+  renderPrevIssuesPanel(h);
+  toast(`${insp.type === 'followup' ? 'Follow-up' : 'Initial'} assessment started for ${h.hotel.name}`, 'ok');
+}
+
+function renderPrevIssuesPanel(h){
+  const el = document.getElementById('prevIssuesPanel');
+  if (!el) return;
+  const openIssues = (h.outstandingIssues || []).filter(i => i.status === 'open');
+  if (!openIssues.length){
+    el.innerHTML = '';
+    return;
+  }
+  el.innerHTML = `
+    <div class="issues-panel">
+      <div class="issues-panel-head warn">
+        <h4>Outstanding issues from previous assessments</h4>
+        <span class="count">${openIssues.length}</span>
+        <span style="margin-left:auto; font-size:11.5px; color:var(--ink-mute)">Verify each in this assessment — failed items below must be marked Yes to resolve.</span>
+      </div>
+      ${openIssues.map((iss, idx) => `
+        <div class="issue-row">
+          <div class="issue-num">${idx+1}</div>
+          <div class="issue-text">
+            <span class="en">[${iss.section}] ${iss.criterionText}</span>
+            ${iss.mandatory ? '<span class="pill pill-mand" style="margin-top:4px">mandatory</span>' : ''}
+            <div class="meta">
+              <span>Reported <b>${new Date(iss.reportedAt).toLocaleDateString()}</b></span>
+              ${iss.deadline ? `<span>deadline <b style="color:var(--warn)">${new Date(iss.deadline).toLocaleDateString()}</b></span>` : ''}
+              ${iss.correctiveAction ? `<span><b>CA:</b> ${iss.correctiveAction.slice(0,80)}${iss.correctiveAction.length>80?'…':''}</span>` : ''}
+            </div>
+          </div>
+          <div class="issue-status"><span class="pill pill-mand">open</span></div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+
 // ====================================================================
 //  NAVIGATION
 // ====================================================================
 const PAGE_TITLES = {
   dashboard: ['Dashboard', 'Hotel Inspection System'],
-  inspections: ['Inspections', 'Drafts, submissions, and certified records'],
+  hotels: ['Hotels', 'Registered hotels · Stage 1'],
+  inspections: ['Inspections', 'Assessment records · Stage 2'],
   form: ['Inspection form', 'Answer criteria to compute the rating'],
   criteria: ['Criteria', 'Browse the active criteria set'],
   reports: ['Reports', 'Decision support analytics from inspection data'],
@@ -992,6 +2001,7 @@ function show(view){
   if (view === 'inspections') renderInspList();
   if (view === 'criteria') renderCriteria();
   if (view === 'dashboard') renderDashboard();
+  if (view === 'hotels') renderHotelsList();
   if (view === 'reports') backToReports();
   if (view === 'admin-overview') renderAdminOverview();
   if (view === 'admin-users') renderUsersTable();
@@ -1007,6 +2017,39 @@ function renderDashboard(){
   document.getElementById('hStatSec').textContent = stats.sections;
   document.getElementById('hStatMand').textContent = stats.criteria_mandatory;
   document.getElementById('hStatInsp').textContent = myInspections.length;
+
+  // Hotel KPIs for the two-stage workflow
+  getHotels();
+  hotels.forEach(h => refreshHotelStatus(h));
+  saveHotels();
+
+  const awaiting = hotels.filter(h => h.status === 'awaiting_assessment' || h.status === 'registered').length;
+  const passed = hotels.filter(h => h.status === 'passed').length;
+  const warned = hotels.filter(h => h.status === 'under_warning').length;
+  const reassess = hotels.filter(h => h.status === 'reassessment_required').length;
+  const rejected = hotels.filter(h => h.status === 'rejected').length;
+  const openIssuesAll = hotels.reduce((a, h) => a + ((h.outstandingIssues||[]).filter(i => i.status==='open').length), 0);
+  const star1 = hotels.filter(h => h.declaredStar === 1).length;
+  const star2 = hotels.filter(h => h.declaredStar === 2).length;
+
+  const kpiEl = document.getElementById('dashboardHotelKpis');
+  if (kpiEl){
+    kpiEl.innerHTML = `
+      <div class="hotel-kpi" onclick="show('hotels')"><div class="n">${hotels.length}</div><div class="l">Registered hotels</div></div>
+      <div class="hotel-kpi accent" onclick="setHotelsFilterAndShow('awaiting_assessment')"><div class="n">${awaiting}</div><div class="l">Awaiting assessment</div></div>
+      <div class="hotel-kpi ok" onclick="setHotelsFilterAndShow('passed')"><div class="n">${passed}</div><div class="l">Passed</div></div>
+      <div class="hotel-kpi warn" onclick="setHotelsFilterAndShow('under_warning')"><div class="n">${warned}</div><div class="l">Under warning</div></div>
+      <div class="hotel-kpi bad" onclick="setHotelsFilterAndShow('reassessment_required')"><div class="n">${reassess}</div><div class="l">Reassessment required</div></div>
+      <div class="hotel-kpi" onclick="setHotelsFilterAndShow('rejected')"><div class="n">${rejected}</div><div class="l">Rejected</div></div>
+      <div class="hotel-kpi warn"><div class="n">${openIssuesAll}</div><div class="l">Open corrective actions</div></div>
+      <div class="hotel-kpi"><div class="n">${star1}★ / ${star2}★</div><div class="l">Distribution by star</div></div>
+    `;
+  }
+}
+
+function setHotelsFilterAndShow(status){
+  hotelsFilterStatus = status;
+  show('hotels');
 }
 
 // ====================================================================
@@ -1292,11 +2335,16 @@ function updateProgress(insp){
 
 function computeScore(insp){
   let yesW=0, noW=0, mandFail=false, yesCnt=0, noCnt=0, naCnt=0;
+  const failedCriteria = [];
   ALL_CRIT.forEach(c => {
     const a = insp.answers[`${c.sid}:${c.idx}`];
     if (!a || !a.result) return;
     if (a.result === 'yes'){ yesW += c.w; yesCnt++; }
-    else if (a.result === 'no'){ noW += c.w; noCnt++; if (c.m) mandFail = true; }
+    else if (a.result === 'no'){
+      noW += c.w; noCnt++;
+      if (c.m) mandFail = true;
+      failedCriteria.push({ key: `${c.sid}:${c.idx}`, section: c.sid, text: c.e, mandatory: c.m, weight: c.w });
+    }
     else { naCnt++; }
   });
   const denom = yesW + noW;
@@ -1305,7 +2353,7 @@ function computeScore(insp){
   let star = null;
   if (!mandFail && score >= 75) star = 2;
   else if (!mandFail && score >= 60) star = 1;
-  return { score, mandFail, eligible, star, yesCnt, noCnt, naCnt, yesW, noW };
+  return { score, mandFail, eligible, star, yesCnt, noCnt, naCnt, yesW, noW, failedCriteria };
 }
 
 function updateScore(insp){
@@ -1356,6 +2404,24 @@ function submitInspection(){
 
 function doSubmit(insp, s){
   insp.status = 'submitted'; insp.submittedAt = now(); insp.score = s; insp.updatedAt = now(); persist();
+  // Stage 2 outcome: sync hotel status, create outstanding issues for failed criteria,
+  // and log the assessment in the hotel's audit history.
+  if (insp.hotelId){
+    const h = findHotel(insp.hotelId);
+    if (h){
+      // Ensure this inspection is linked
+      if (!h.inspectionIds.includes(insp.id)){
+        h.inspectionIds = h.inspectionIds || [];
+        h.inspectionIds.unshift(insp.id);
+      }
+      syncOutstandingIssues(h, insp);
+      const prevStatus = h.status;
+      refreshHotelStatus(h);
+      logAudit(h, 'assessment_submitted',
+        `Score ${Math.round(s.score)}% · ${s.mandFail?'mandatory gate failed':'mandatory pass'} · ${s.star?s.star+'★ recommended':(s.score<60?'below threshold':'no star')} · ${s.failedCriteria.length} failed criteria`);
+      saveHotels();
+    }
+  }
   toast(`Submitted · score ${Math.round(s.score)}% · ${s.star?s.star+'-star':'not eligible'}`, s.eligible?'ok':'bad');
   show('inspections');
 }
@@ -1712,6 +2778,8 @@ function closeModal(){ document.getElementById('modal').classList.remove('show')
 document.getElementById('modalConfirm').onclick = () => { if (modalCb) modalCb(); closeModal(); };
 document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
 document.getElementById('userModal').onclick = e => { if (e.target.id === 'userModal') closeUserModal(); };
+document.getElementById('hotelModal').onclick = e => { if (e.target.id === 'hotelModal') closeHotelModal(); };
+document.getElementById('hotelDetailModal').onclick = e => { if (e.target.id === 'hotelDetailModal') closeHotelDetailModal(); };
 
 let toastT = null;
 function toast(msg, kind){
@@ -2411,6 +3479,8 @@ function wireReportControls(id){
 //  INIT
 // ====================================================================
 seedDefaultAdmin();
+// One-time migration of legacy inspections (no hotelId) to hotel entries
+migrateLegacyInspections();
 if (currentUser()){
   showAppShell();
 } else {
