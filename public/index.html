@@ -305,21 +305,41 @@
   a{color:var(--accent-deep)}
 
   /* ==================== INSPECTION FORM SECTIONS ==================== */
-  .form-section{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-sm); padding:18px 20px; margin-bottom:14px}
-  .form-section-title{font-family:var(--serif); font-size:14px; font-weight:700; color:var(--ink); margin-bottom:14px; display:flex; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px solid var(--line); letter-spacing:-.2px}
-  .form-section-title .pill{margin-left:auto}
-  .form-section-title small{font-family:var(--sans); font-size:11px; color:var(--ink-mute); font-weight:400}
-  .docs-grid{display:grid; gap:8px}
-  .doc-row{display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center; padding:10px 14px; background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-xs)}
-  .doc-row:hover{border-color:var(--line-strong)}
-  .doc-label{font-size:13.5px; color:var(--ink)}
-  .doc-label small{display:block; font-size:11px; color:var(--ink-mute); margin-top:1px}
-  .doc-actions{display:flex; gap:4px}
-  .doc-btn{padding:6px 12px; border:1px solid var(--line-strong); border-radius:6px; cursor:pointer; background:var(--bg); color:var(--ink-mute); font-size:12px; font-weight:500; transition:all .12s; font-family:var(--sans)}
-  .doc-btn:hover{border-color:var(--ink-dim); background:var(--surface-2)}
-  .doc-btn.sel-ok{background:rgba(22,163,74,.1); color:var(--ok); border-color:rgba(22,163,74,.4); font-weight:600}
-  .doc-btn.sel-bad{background:rgba(220,38,38,.1); color:var(--bad); border-color:rgba(220,38,38,.4); font-weight:600}
-  .doc-btn.sel-na{background:var(--surface-2); color:var(--ink-mute); border-color:var(--ink-dim); font-weight:600}
+  /* Form-head — polished with gold accent stripe */
+  .form-head{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius); padding:24px 28px; margin-bottom:18px; position:relative; overflow:hidden}
+  .form-head::before{content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(180deg, var(--gold) 0%, var(--gold-soft) 100%)}
+  .form-head-eyebrow{font-size:10px; letter-spacing:1.8px; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:6px}
+  .form-head h2{font-family:var(--serif); font-size:24px; color:var(--ink); margin-bottom:6px; font-weight:700; letter-spacing:-.4px}
+  .form-head .meta{color:var(--ink-mute); font-size:13px}
+
+  /* Form-section — uniform pattern matching the criteria-section style */
+  .form-section{background:var(--bg); border:1px solid var(--line); border-radius:var(--radius-sm); margin-bottom:14px; overflow:hidden}
+  .form-section-h{display:flex; align-items:center; gap:14px; padding:14px 20px; background:var(--surface); border-bottom:1px solid var(--line)}
+  .form-section-h .code{font-family:var(--mono); color:var(--gold); font-weight:700; font-size:13px; min-width:24px; letter-spacing:.5px}
+  .form-section-h .titles{flex:1; min-width:0}
+  .form-section-h .titles .name{font-family:var(--serif); color:var(--ink); font-size:15px; font-weight:600; display:block; letter-spacing:-.2px; line-height:1.3}
+  .form-section-h .titles small{display:block; font-family:var(--sans); font-size:11.5px; color:var(--ink-mute); font-weight:400; margin-top:2px}
+  .form-section-h .pill{margin-left:auto; flex-shrink:0}
+  .form-section-body{padding:18px 20px}
+  .form-section-body .field-grid{gap:14px}
+
+  /* Mandatory documents — row layout with segmented control */
+  .docs-list{display:flex; flex-direction:column}
+  .doc-row{display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center; padding:13px 20px; border-bottom:1px solid var(--line); transition:background .12s}
+  .doc-row:last-child{border-bottom:none}
+  .doc-row:hover{background:var(--surface)}
+  .doc-label{display:flex; flex-direction:column; gap:2px; min-width:0}
+  .doc-label .en{font-size:13.5px; color:var(--ink); font-weight:500}
+  .doc-label .or{font-size:11.5px; color:var(--ink-mute); font-style:italic}
+  .doc-segmented{display:inline-flex; background:var(--bg); border:1px solid var(--line-strong); border-radius:8px; padding:3px; gap:0; flex-shrink:0}
+  .doc-segmented .doc-btn{padding:6px 14px; border:none; background:transparent; color:var(--ink-mute); font-size:12px; font-weight:500; cursor:pointer; border-radius:5px; transition:all .12s; font-family:var(--sans); display:flex; align-items:center; gap:4px; min-width:60px; justify-content:center}
+  .doc-segmented .doc-btn:hover{color:var(--ink); background:var(--surface-2)}
+  .doc-segmented .doc-btn.sel-ok{background:var(--ok); color:#fff; font-weight:600}
+  .doc-segmented .doc-btn.sel-bad{background:var(--bad); color:#fff; font-weight:600}
+  .doc-segmented .doc-btn.sel-na{background:var(--ink-mute); color:#fff; font-weight:600}
+  .doc-segmented .doc-btn:disabled{opacity:.4; cursor:not-allowed}
+
+  /* Doc summary (used in certification memo report) */
   .doc-summary{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:10px}
   .doc-summary .ds-item{display:flex; gap:8px; align-items:center; padding:8px 12px; background:var(--bg); border:1px solid var(--line); border-radius:6px; font-size:12.5px}
   .doc-summary .ds-item .ic{width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0}
@@ -553,10 +573,11 @@
     <section id="form" class="view">
       <button class="btn btn-ghost btn-sm" onclick="show('inspections')" style="margin-bottom:12px">← Back to list</button>
       <div class="form-head">
+        <div class="form-head-eyebrow">Inspection record</div>
         <h2 id="formTitle">New Inspection</h2>
         <div class="meta" id="formMeta">Criteria set v2.0 · 187 criteria</div>
-        <div class="field-grid" id="hotelFields"></div>
       </div>
+      <div id="hotelFields"></div>
       <div class="progress-wrap">
         <div>
           <div class="progress-info">
@@ -1032,10 +1053,12 @@ function openInspection(id){
 
 function renderHotelFields(insp){
   // All fields from the inspection header (Tài liệu-0.docx) — 22 inputs + 7 mandatory doc checks
+  // Each section uses a uniform header pattern matching the criteria-section style.
   const sections = [
     {
+      num: '01',
       title: 'Hotel identification',
-      hint: 'Header items 1–4, 7–9',
+      hint: 'Header items 1–4, 7–9 · Maqaa hoteelichaa',
       fields: [
         ['name',          'Hotel name (Maqaa hoteelichaa)',           'text'],
         ['brandName',     'Brand name / international (Maqaa Addunyaawwaa)', 'text'],
@@ -1047,8 +1070,9 @@ function renderHotelFields(insp){
       ]
     },
     {
+      num: '02',
       title: 'Contact & location',
-      hint: 'Header item 5',
+      hint: 'Header item 5 · Teessoo',
       fields: [
         ['city',    'City (Magaalaa)',           'text'],
         ['woreda',  'Woreda / sub-city (Aanaa)', 'text'],
@@ -1059,8 +1083,9 @@ function renderHotelFields(insp){
       ]
     },
     {
+      num: '03',
       title: 'Room inventory',
-      hint: 'Header items 10–13',
+      hint: 'Header items 10–13 · Kutaa ciisichaa',
       fields: [
         ['roomsSingle',        'Single rooms (Tokkoo)',         'number'],
         ['roomsDouble',        'Double rooms (Lama)',           'number'],
@@ -1069,8 +1094,9 @@ function renderHotelFields(insp){
       ]
     },
     {
+      num: '04',
       title: 'Staff',
-      hint: 'Header item 6',
+      hint: 'Header item 6 · Baay\'ina hojjettootaa',
       fields: [
         ['staffTotal',       'Total staff (Baay\'ina hojjettootaa)',     'number'],
         ['staffPermanent',   'Permanent staff (Dhaabbataa)',             'number'],
@@ -1080,8 +1106,9 @@ function renderHotelFields(insp){
       ]
     },
     {
+      num: '05',
       title: 'Inspection',
-      hint: 'Header item 9',
+      hint: 'Header item 9 · Guuyaa madaallii',
       fields: [
         ['inspector',       'Inspector name', 'text'],
         ['date',            'Inspection date (Guyyaa madaallii)', 'date'],
@@ -1100,20 +1127,29 @@ function renderHotelFields(insp){
     ['plc_legal',        'PLC legal documents & memorandum',   'Barreeffama fi Dambii Qaxarrii Seeraa PLC']
   ];
 
+  const disabled = insp.status !== 'draft';
+
   let html = '';
   sections.forEach(sec => {
     html += `<div class="form-section">
-      <div class="form-section-title">${sec.title}<small>${sec.hint}</small></div>
-      <div class="field-grid">`;
+      <div class="form-section-h">
+        <span class="code">${sec.num}</span>
+        <div class="titles">
+          <span class="name">${sec.title}</span>
+          <small>${sec.hint}</small>
+        </div>
+      </div>
+      <div class="form-section-body">
+        <div class="field-grid">`;
     sec.fields.forEach(([k, l, t]) => {
       if (t === 'select-star'){
-        html += `<div class="field"><label>${l}</label><select data-h="${k}">
+        html += `<div class="field"><label>${l}</label><select data-h="${k}"${disabled?' disabled':''}>
           <option value="1" ${insp.hotel.star==1?'selected':''}>1 star</option>
           <option value="2" ${insp.hotel.star==2?'selected':''}>2 star</option>
         </select></div>`;
       } else if (t === 'select-nationality'){
         const cur = insp.hotel.ownerNationality || '';
-        html += `<div class="field"><label>${l}</label><select data-h="${k}">
+        html += `<div class="field"><label>${l}</label><select data-h="${k}"${disabled?' disabled':''}>
           <option value="">—</option>
           <option value="ethiopian" ${cur==='ethiopian'?'selected':''}>Ethiopian (Lammi Itoophiyaa)</option>
           <option value="foreign"   ${cur==='foreign'?'selected':''}>Foreign national (Lammii biyya alaa)</option>
@@ -1121,25 +1157,35 @@ function renderHotelFields(insp){
         </select></div>`;
       } else {
         const val = (insp.hotel[k] !== undefined && insp.hotel[k] !== null) ? insp.hotel[k] : '';
-        html += `<div class="field"><label>${l}</label><input data-h="${k}" type="${t}" value="${val}" placeholder="${l}"></div>`;
+        html += `<div class="field"><label>${l}</label><input data-h="${k}" type="${t}" value="${val}" placeholder="${l}"${disabled?' disabled':''}></div>`;
       }
     });
-    html += `</div></div>`;
+    html += `</div></div></div>`;
   });
 
-  // Mandatory documents section
+  // Mandatory documents — section 06
   const docs = insp.hotel.docs || {};
   html += `<div class="form-section">
-    <div class="form-section-title">Mandatory documents <span class="pill pill-mand">all required · gate</span><small>Header items "Waantoota Dirqama guutamuu qaban"</small></div>
-    <div class="docs-grid">`;
+    <div class="form-section-h">
+      <span class="code">06</span>
+      <div class="titles">
+        <span class="name">Mandatory documents</span>
+        <small>Waantoota Dirqama guutamuu qaban · required for certification</small>
+      </div>
+      <span class="pill pill-mand">gate</span>
+    </div>
+    <div class="docs-list">`;
   MANDATORY_DOCS.forEach(([k, en, or]) => {
     const cur = docs[k] || '';
     html += `<div class="doc-row">
-      <div class="doc-label">${en}<small>${or}</small></div>
-      <div class="doc-actions">
-        <button type="button" class="doc-btn ${cur==='yes'?'sel-ok':''}" data-doc="${k}" data-v="yes">✓ Yes</button>
-        <button type="button" class="doc-btn ${cur==='no'?'sel-bad':''}" data-doc="${k}" data-v="no">✕ No</button>
-        <button type="button" class="doc-btn ${cur==='na'?'sel-na':''}" data-doc="${k}" data-v="na">— N/A</button>
+      <div class="doc-label">
+        <span class="en">${en}</span>
+        <span class="or">${or}</span>
+      </div>
+      <div class="doc-segmented">
+        <button type="button" class="doc-btn ${cur==='yes'?'sel-ok':''}" data-doc="${k}" data-v="yes"${disabled?' disabled':''}>✓ Yes</button>
+        <button type="button" class="doc-btn ${cur==='no'?'sel-bad':''}" data-doc="${k}" data-v="no"${disabled?' disabled':''}>✕ No</button>
+        <button type="button" class="doc-btn ${cur==='na'?'sel-na':''}" data-doc="${k}" data-v="na"${disabled?' disabled':''}>— N/A</button>
       </div>
     </div>`;
   });
@@ -1147,32 +1193,34 @@ function renderHotelFields(insp){
 
   document.getElementById('hotelFields').innerHTML = html;
 
-  // Wire up field inputs / selects
-  document.querySelectorAll('[data-h]').forEach(el => {
-    const handler = () => {
-      const key = el.dataset.h;
-      const val = el.type === 'number' ? (el.value === '' ? '' : +el.value) : el.value;
-      insp.hotel[key] = val;
-      if (key === 'name') document.getElementById('formTitle').textContent = val || 'New Inspection';
-      insp.updatedAt = now(); persist();
-    };
-    el.oninput = handler;
-    if (el.tagName === 'SELECT') el.onchange = handler;
-  });
+  // Wire up field inputs / selects (only if not disabled)
+  if (!disabled){
+    document.querySelectorAll('[data-h]').forEach(el => {
+      const handler = () => {
+        const key = el.dataset.h;
+        const val = el.type === 'number' ? (el.value === '' ? '' : +el.value) : el.value;
+        insp.hotel[key] = val;
+        if (key === 'name') document.getElementById('formTitle').textContent = val || 'New Inspection';
+        insp.updatedAt = now(); persist();
+      };
+      el.oninput = handler;
+      if (el.tagName === 'SELECT') el.onchange = handler;
+    });
 
-  // Wire up mandatory doc buttons (three-way toggle)
-  document.querySelectorAll('.doc-btn').forEach(btn => {
-    btn.onclick = () => {
-      if (insp.status !== 'draft'){ toast('Locked: inspection submitted', 'bad'); return; }
-      const key = btn.dataset.doc;
-      const v = btn.dataset.v;
-      if (!insp.hotel.docs) insp.hotel.docs = {};
-      const cur = insp.hotel.docs[key];
-      insp.hotel.docs[key] = cur === v ? null : v;
-      insp.updatedAt = now(); persist();
-      renderHotelFields(insp);
-    };
-  });
+    // Wire up mandatory doc segmented control (three-way toggle)
+    document.querySelectorAll('.doc-btn').forEach(btn => {
+      btn.onclick = () => {
+        if (insp.status !== 'draft'){ toast('Locked: inspection submitted', 'bad'); return; }
+        const key = btn.dataset.doc;
+        const v = btn.dataset.v;
+        if (!insp.hotel.docs) insp.hotel.docs = {};
+        const cur = insp.hotel.docs[key];
+        insp.hotel.docs[key] = cur === v ? null : v;
+        insp.updatedAt = now(); persist();
+        renderHotelFields(insp);
+      };
+    });
+  }
 }
 
 function renderCriteriaForm(insp){
