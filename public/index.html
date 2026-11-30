@@ -2424,6 +2424,7 @@ function renderHotelFields(insp){
 
 function renderCriteriaForm(insp){
   let html = '';
+  let globalNum = 0;  // continuous numbering across all sections (1 → 187)
   DATA.sections.forEach(s => {
     const mandCount = s.c.filter(c => c.m).length;
     html += `<div class="crit-section">
@@ -2433,12 +2434,13 @@ function renderCriteriaForm(insp){
         <span class="cnt">${s.c.length} items${mandCount?` · ${mandCount} mandatory`:''}</span>
       </div>`;
     s.c.forEach((c, i) => {
+      globalNum++;
       const key = `${s.code}:${i}`;
       const ans = insp.answers[key] || {};
       const cls = ans.result ? `answered-${ans.result}` : '';
       const badge = c.m ? `<span class="badge badge-mand">mandatory</span>` : '';
       html += `<div class="crit-row ${cls}" data-key="${key}" data-mand="${c.m?1:0}" data-w="${c.w}">
-        <div class="crit-num">${i+1}</div>
+        <div class="crit-num">${globalNum}</div>
         <div class="crit-text"><span class="or">${c.o}${badge}</span><span class="en">${c.e}</span></div>
         <div class="crit-actions">
           <button class="rbtn ${ans.result==='yes'?'sel':''}" data-r="yes" title="Yes">✓</button>
@@ -2664,6 +2666,9 @@ function filterTo(code){
   const el = document.getElementById('secGrid');
   const s = DATA.sections.find(x => x.code === code);
   if (!s) return;
+  // Compute the starting global number for this section (continuous 1 → 187)
+  const sectionIndex = DATA.sections.indexOf(s);
+  const startNum = DATA.sections.slice(0, sectionIndex).reduce((a, sec) => a + sec.c.length, 0);
   el.innerHTML = `<div style="grid-column:1/-1" class="crit-section">
     <div class="crit-section-h">
       <span class="code">${s.code}</span>
@@ -2672,7 +2677,7 @@ function filterTo(code){
     </div>
     ${s.c.map((c,i) => `
       <div class="crit-row">
-        <div class="crit-num">${i+1}</div>
+        <div class="crit-num">${startNum + i + 1}</div>
         <div class="crit-text"><span class="or">${c.o}${c.m?'<span class="badge badge-mand">mandatory</span>':''}</span><span class="en">${c.e}</span></div>
         <div class="crit-actions"><span class="pill">weight ${c.w}</span></div>
       </div>`).join('')}
