@@ -90,21 +90,23 @@ async def main():
         await page.evaluate("(id) => openInspection(id)", draft_id)
         await page.wait_for_timeout(500)
         ui = await page.evaluate("""() => {
-            const groups = {};
+            const rows = {};
             document.querySelectorAll('.crit-row[data-esagroup]').forEach(row => {
                 const g = row.dataset.esagroup;
-                groups[g] = (groups[g] || 0) + [...row.querySelectorAll('button.valbtn')].length;
+                (rows[g] = rows[g] || []).push([...row.querySelectorAll('button.valbtn')].map(b => b.dataset.val).length);
             });
             const sel = [...document.querySelectorAll('button.valbtn.sel')].map(b => b.dataset.val);
-            return { groups: Object.keys(groups).length,
-                     f1: groups['f1|Building Exterior'] || 0,
-                     f2: groups['f2|Decoration'] || 0,
+            return { groups: Object.keys(rows).length,
+                     f1: rows['f1|Building Exterior'] || [],
+                     f2: rows['f2|Decoration'] || [],
                      selected: sel };
         }""")
         print("UI:", ui)
         assert ui["groups"] > 40, f"not all groups render palettes: {ui['groups']}"
-        assert ui["f1"] == 6 and ui["f2"] == 6, "palette missing"
-        assert ui["selected"] == ["20"], f"preserved answer not selected: {ui['selected']}"
+        # every row of a group carries the full 6-button palette
+        assert ui["f1"] == [6] * 6, f"f1 per-row palette: {ui['f1']}"
+        assert ui["f2"] == [6] * 6, f"f2 per-row palette: {ui['f2']}"
+        assert ui["selected"] == ["20"] * 6, f"preserved answer not selected on every row: {ui['selected']}"
 
         # scoring with the preserved answer
         sc = await page.evaluate("""(id) => {

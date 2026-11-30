@@ -3394,13 +3394,13 @@ function renderEsaSurveyForm(insp, snap, disabled){
       const descShown = isPicked ? `<div style="margin-top:4px; padding:8px 10px; background:var(--surface-2); border-left:2px solid var(--gold); border-radius:4px; font-size:11.5px; color:var(--ink)"><b>Selected: level ${q.level} — ${q.levelLabel} · ${pickedPts} pts.</b> ${esc(q.text)}</div>` : '';
       // Value palette: the group's own rubric values, distinct per group
       // (Form 1 Exterior 25/20/15/10/5/0, Form 2 Bedding 20/16/12/10/8/0,
-      // Form 5 Dinner Quality 50/35/20/10/5/0 ...). Rendered on the FIRST
-      // row of each group (usually level 1; Form 11 Fire Safety uses levels
-      // 6-8) so a value is picked once per group; every button shows the
+      // Form 5 Dinner Quality 50/35/20/10/5/0 ...). Rendered on EVERY level
+      // row of the group — the full palette is the same for all rows, a
+      // value is picked once per group, and a value clicked on ANY row
+      // selects that level for the whole group. Every button shows the
       // potential points and, on hover, the reason (that level's
       // performance description).
-      const isPaletteRow = isLevel && grp && grp[0] && grp[0].id === q.id;
-      const palette = isPaletteRow ? (grp || []).slice().sort((x,y) => (y.points||0) - (x.points||0)) : null;
+      const palette = isLevel ? (grp || []).slice().sort((x,y) => (y.points||0) - (x.points||0)) : null;
       const awarded = picked ? ((insp.answers[picked.id]||{}).points !== undefined && (insp.answers[picked.id]||{}).points !== null ? (insp.answers[picked.id]||{}).points : (picked.points||0)) : null;
       html += `<div class="crit-row ${cls}" data-qid="${q.id}" ${isLevel ? `data-esagroup="${esaGroupKey(q)}"` : ''}>
         <div class="crit-num">${isLevel ? (q.level || '') : nextNo()}</div>
@@ -3412,7 +3412,7 @@ function renderEsaSurveyForm(insp, snap, disabled){
         </div>
         <div class="crit-actions">
           ${scoreChip}
-          ${isPaletteRow
+          ${isLevel
             ? palette.map(x => {
                 const xv = x.points || 0;
                 // highlight the value actually awarded on this group (equals
@@ -3423,8 +3423,6 @@ function renderEsaSurveyForm(insp, snap, disabled){
                 const reason = esc((x.text || '').slice(0, 180));
                 return `<button class="rbtn valbtn ${isSel?'sel':''}" data-r="yes" data-val="${xv}" data-lvlq="${x.id}" title="${xv} pts — Level ${x.level} (${x.levelLabel}): ${reason}"${disabled?' disabled':''}>${xv}</button>`;
               }).join('')
-            : isLevel
-            ? `<button class="rbtn ${isPicked?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="Level ${q.level} — ${q.levelLabel} · ${pts} pts: ${esc((q.text||'').slice(0,140))}"${disabled?' disabled':''}>${pts}</button>`
             : isEntry
               ? `<button class="rbtn ${a.value==='yes'?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="Pass — requirement met"${disabled?' disabled':''}>✓</button>
                  <button class="rbtn ${a.value==='no'?'sel':''}" data-r="no" data-lvlq="${q.id}" title="Fail — requirement not met"${disabled?' disabled':''}>✕</button>`

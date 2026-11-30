@@ -44,24 +44,30 @@ async def main():
             ("f2|Furniture",                            25),
         ]
         for group, want in picks:
-            pal = await page.evaluate("""(g) => {
-                const row = document.querySelector('.crit-row[data-esagroup="' + g + '"]');
-                if (!row) return null;
-                return [...row.querySelectorAll('button.valbtn')].map(b => b.dataset.val);
+            # EVERY level row of the group must carry the full palette now
+            perRow = await page.evaluate("""(g) => {
+                const rows = [...document.querySelectorAll('.crit-row[data-esagroup="' + g + '"]')];
+                return rows.map(r => [...r.querySelectorAll('button.valbtn')].map(b => b.dataset.val));
             }""", group)
-            assert pal, f"no palette rendered for {group}"
+            assert perRow and all(len(p) == 6 for p in perRow), \
+                f"{group}: not every row has the 6-button palette: {[len(p) for p in perRow]}"
+            pal = perRow[0]
+            # select from the LAST row (a non-first row) — must still work
             clicked = await page.evaluate("""([g, want]) => {
-                const row = document.querySelector('.crit-row[data-esagroup="' + g + '"]');
+                const rows = [...document.querySelectorAll('.crit-row[data-esagroup="' + g + '"]')];
+                const row = rows[rows.length - 1];
                 const btn = [...row.querySelectorAll('button.valbtn')].find(b => b.dataset.val === String(want));
                 btn.click(); return true;
             }""", [group, want])
             await page.wait_for_timeout(150)
-            sel = await page.evaluate("""(g) => {
+            # every row of the group must now show the picked value selected
+            selRows = await page.evaluate("""(g) => {
                 const rows = [...document.querySelectorAll('.crit-row[data-esagroup="' + g + '"]')];
-                return rows.flatMap(r => [...r.querySelectorAll('button.sel')].map(b => b.dataset.val));
+                return rows.map(r => r.querySelectorAll('button.valbtn.sel').length);
             }""", group)
-            assert sel == [str(want)], f"{group}: selected {sel}, want [{want}]"
-            print(f"[group] {group:<44} palette={len(pal)} picked={sel[0]}")
+            assert all(n == 1 for n in selRows), \
+                f"{group}: selected count per row {selRows}, want 1 on every row"
+            print(f"[group] {group:<44} rows={len(perRow)} palette/row={len(pal)} sel on all rows")
 
         # additional-points rows: Form 1 surveillance (+5) and Form 2 (+5 items)
         adds = await page.evaluate("""() => {

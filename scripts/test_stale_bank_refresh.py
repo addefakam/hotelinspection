@@ -82,12 +82,13 @@ async def main():
         }""")
         await page.wait_for_timeout(800)
         ui = await page.evaluate("""() => {
-            const btns = [...document.querySelectorAll('.crit-row[data-esagroup="f1|Building Exterior"] .rbtn.valbtn')]
-                .map(b => b.textContent.trim());
-            return { btns, groups: document.querySelectorAll('.crit-row[data-esagroup]').length };
+            const rows = [...document.querySelectorAll('.crit-row[data-esagroup="f1|Building Exterior"]')];
+            const perRow = rows.map(r => [...r.querySelectorAll('.rbtn.valbtn')].map(b => b.textContent.trim()));
+            return { perRow, groups: document.querySelectorAll('.crit-row[data-esagroup]').length };
         }""")
-        print("[4] UI palette (stale browser after reload):", ui["btns"])
-        assert ui["btns"] == ["20", "16", "12", "10", "8", "0"], f"UI not corrected: {ui}"
+        print("[4] UI palette per row (stale browser after reload):", ui["perRow"])
+        want = ["20", "16", "12", "10", "8", "0"]
+        assert ui["perRow"] == [want] * 6, f"UI not corrected: {ui['perRow']}"
 
         # 5. Scoring exactness: pick level 1 => 20 points.
         await page.evaluate("""() => {
