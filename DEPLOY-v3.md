@@ -1,6 +1,13 @@
 # Fix the deployment: the live site is serving the OLD app
 
-## v3.2.3 — "only the first question has buttons" is now fixed in-app
+## v3.2.4 — full palette on EVERY question row
+
+Every level row of a group now renders the group's FULL value palette
+(e.g. 20/16/12/10/8/0) — previously only the first row of a group had
+the buttons and other rows a single button. Clicking a value on ANY
+row selects that level for the whole group.
+
+## v3.2.3 — stale drafts auto-upgrade ("only the first question has buttons")
 
 If the site shows the right commit but an old assessment still renders
 buttons on only the first question: that assessment was **started under
