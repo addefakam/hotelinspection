@@ -5188,9 +5188,56 @@ function wireReportControls(id){
 // ====================================================================
 //  INIT
 // ====================================================================
+// ====================================================================
+//  STALE DRAFT-SNAPSHOT UPGRADE
+//  A v3 assessment freezes its questionnaire at start. That is correct
+//  for submitted/approved records (audit integrity) but a DRAFT left
+//  over from an older dataset kept the old structure forever — e.g.
+//  level rows only in Form 1, so only the first question showed value
+//  buttons. Here, DRAFTS whose snapshot version differs from the
+//  current content-signed dataset version are re-frozen from the
+//  current bank; answers carry over by question id.
+// ====================================================================
+function upgradeDraftSnapshots(){
+  const esa = window.ESA_BANK;
+  if (!esa || !esa.version) return 0;
+  let upgraded = 0;
+  inspections.forEach(insp => {
+    if (insp.status !== 'draft' || !insp.questionnaireSnapshot) return;
+    const snap = insp.questionnaireSnapshot;
+    if (snap.scoring && snap.scoring.engine === 'esa' && snap.version === esa.version) return;
+    const star = snap.star || insp.declaredStar || 1;
+    const fresh = allQuestionsForStar(star);
+    if (!fresh || !fresh.length) return;
+    // preserve answers: keep only ids that still exist in the new bank
+    const freshIds = new Set(fresh.map(q => q.id));
+    const keptAnswers = {};
+    Object.entries(insp.answers || {}).forEach(([qid, a]) => {
+      if (freshIds.has(qid)) keptAnswers[qid] = a;
+    });
+    const bank = getQuestionnaireBank();
+    snap.version = bank.version;
+    snap.star = star;
+    snap.questions = JSON.parse(JSON.stringify(fresh));
+    snap.thresholds = JSON.parse(JSON.stringify(bank.thresholds[String(star)]));
+    snap.scoring = JSON.parse(JSON.stringify(bank.scoring));
+    snap.upgradedAt = now();
+    insp.answers = keptAnswers;
+    upgraded++;
+    logAudit(findHotel(insp.hotelId) || { auditHistory: [] }, 'snapshot_upgraded',
+      `draft ${insp.id} re-frozen to questionnaire ${bank.version} (${Object.keys(keptAnswers).length} answers preserved)`);
+  });
+  if (upgraded > 0) persist();
+  return upgraded;
+}
+
 seedDefaultAdmin();
 // One-time migration of legacy inspections (no hotelId) to hotel entries
 migrateLegacyInspections();
+// Re-freeze stale DRAFT snapshots to the current dataset (answers kept).
+// Must run AFTER the ESA bank init script (bottom of the page) installs
+// window.ESA_BANK — deferred there.
+window.__upgradeDraftSnapshots = upgradeDraftSnapshots;
 if (currentUser()){
   showAppShell();
 } else {
@@ -5355,6 +5402,15 @@ if (currentUser()){
   if (badge){
     badge.textContent = ESA_VERSION;
     badge.classList.add('show');
+  }
+
+  // Re-freeze any stale DRAFT inspection snapshots (defined earlier in the
+  // page, before window.ESA_BANK existed) to THIS dataset version. Answers
+  // are preserved by question id; submitted/approved records are never
+  // touched — their snapshots are the frozen audit record.
+  if (typeof window.__upgradeDraftSnapshots === 'function'){
+    const n = window.__upgradeDraftSnapshots();
+    if (n > 0) console.log('[ESA] stale draft snapshots upgraded:', n);
   }
 })();
 </script>
