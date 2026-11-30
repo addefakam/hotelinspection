@@ -28,7 +28,8 @@ async def main():
         # 1. ESA bank installed
         bank = await page.evaluate("JSON.parse(localStorage.getItem('hotelinspection_questionnaire_bank_v3'))")
         assert isinstance(bank, dict), "bank missing"
-        assert bank.get("version") == "ES 3808-1:2014", f"version: {bank.get('version')}"
+        # content-signed version: 'ES 3808-1:2014/<dataset hash>'
+        assert bank.get("version", "").startswith("ES 3808-1:2014/"), f"version: {bank.get('version')}"
         assert bank.get("scoring", {}).get("engine") == "esa", "engine not esa"
         q1 = bank["questionnaires"]["1"]["categories"]
         names = [c["name"] for c in q1]

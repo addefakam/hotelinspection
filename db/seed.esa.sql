@@ -12,8 +12,9 @@ DELETE FROM questionnaire_categories qc USING questionnaires q
 DELETE FROM questionnaires WHERE star_level = 0;
 
 -- One bank for all stars (levels carry quality, star = % thresholds).
+-- version is content-signed: re-seeding after any rubric change bumps it.
 INSERT INTO questionnaires (star_level, version, max_points, updated_by)
-VALUES (0, 'ES 3808-1:2014', 2273, 'esa-seed')
+VALUES (0, 'ES 3808-1:2014/3f5908738d44', 2273, 'esa-seed')
 ON CONFLICT (star_level) DO UPDATE SET version = EXCLUDED.version,
   max_points = EXCLUDED.max_points, updated_at = now();
 

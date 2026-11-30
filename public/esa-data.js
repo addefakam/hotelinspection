@@ -6982,7 +6982,8 @@ window.ESA_DATA = {
   "Form 3 (Bathroom): printed max 168 vs computed 173",
   "Form 6 (General Services & Service): printed max 305 vs computed 282",
   "Form 9 (Sustainability): printed max 85 vs computed 83"
- ]
+ ],
+ "dataset_version": "ES 3808-1:2014/3f5908738d44"
 };
 
 if (typeof module !== 'undefined' && module.exports) module.exports = window.ESA_DATA;

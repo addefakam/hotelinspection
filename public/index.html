@@ -2975,8 +2975,14 @@ function defaultQuestionnaireBank(){
 function getQuestionnaireBank(){
   let bank = JSON.parse(localStorage.getItem(QB_KEY) || 'null');
   // ESA REPLACEMENT: any pre-ESA bank (or legacy default seeding) is upgraded
-  // to the official ES 3808-1:2014 questionnaire on first load.
-  if (!bank || !bank.scoring || bank.scoring.engine !== 'esa'){
+  // to the official ES 3808-1:2014 questionnaire on first load. The version
+  // must match the CURRENT dataset signature (window.ESA_BANK.version is
+  // content-signed) — otherwise a stale bank from an older dataset is
+  // discarded and rebuilt, exactly like a pre-ESA bank.
+  const esaCurrent = window.ESA_BANK && bank && bank.scoring
+    && bank.scoring.engine === 'esa'
+    && bank.version !== window.ESA_BANK.version;
+  if (!bank || !bank.scoring || bank.scoring.engine !== 'esa' || esaCurrent){
     if (window.ESA_BANK){
       bank = window.ESA_BANK.rebuild();
     } else {
@@ -5237,7 +5243,11 @@ if (currentUser()){
   if (!ESA){ console.error('ESA_DATA missing — esa-data.js not loaded'); return; }
 
   const BANK_KEY = 'hotelinspection_questionnaire_bank_v3';
-  const ESA_VERSION = 'ES 3808-1:2014';
+  // Content-signed version: changes whenever the regenerated dataset changes
+  // (any points/rows/text edit). A browser holding a stale localStorage bank
+  // from an older dataset (e.g. the pre-2014-retranscription rubric) fails
+  // this version check and the corrected bank replaces it automatically.
+  const ESA_VERSION = (ESA.dataset_version || 'ES 3808-1:2014');
 
   // Build the ESA questionnaire in the v3 bank format (per-star same bank).
   function buildEsaBank(){
@@ -5300,8 +5310,10 @@ if (currentUser()){
   function replaceBankWithEsa(){
     try {
       const existing = JSON.parse(localStorage.getItem(BANK_KEY) || 'null');
+      // Only reuse the cached bank when it was built from THIS dataset
+      // version — the content-signed version catches every rubric change.
       if (existing && existing.version === ESA_VERSION && existing.scoring && existing.scoring.engine === 'esa'){
-        return existing; // already the ESA bank
+        return existing; // already this dataset's ESA bank
       }
       const bank = buildEsaBank();
       localStorage.setItem(BANK_KEY, JSON.stringify(bank));
