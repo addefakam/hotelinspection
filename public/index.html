@@ -186,7 +186,7 @@
   .rbtn[data-r="no"].sel{background:var(--bad); color:#fff; border-color:var(--bad)}
   .rbtn[data-r="na"].sel{background:var(--ink-mute); color:#fff; border-color:var(--ink-mute)}
   .rbtn[data-r="yes"][data-lvlq]{width:auto; padding:0 12px; font-size:12.5px}
-  /* Form 1 value ladders: compact numbered buttons 0 -> row max (5-pt steps) */
+  /* value palettes: one compact numbered button per rubric value, on each group's first row (all forms) */
   .rbtn.valbtn{width:34px; height:34px; padding:0; font-size:12px; font-family:var(--mono)}
   .rbtn.valbtn.sel{background:var(--ok); color:#fff; border-color:var(--ok)}
   .crit-row.lvl-dimmed .crit-text{opacity:.55}
@@ -3403,10 +3403,13 @@ function renderEsaSurveyForm(insp, snap, disabled){
                 // highlight the value actually awarded on this group (equals
                 // the owner row's own value, or a legacy exact a.points)
                 const isSel = picked && xv === awarded;
-                return `<button class="rbtn valbtn ${isSel?'sel':''}" data-r="yes" data-val="${xv}" data-lvlq="${x.id}" title="${xv} pts — Level ${x.level} (${x.levelLabel}): ${esc(x.text).slice(0,180)}"${disabled?' disabled':''}>${xv}</button>`;
+                // truncate the raw text BEFORE escaping so an HTML entity
+                // (&amp; &gt; ...) is never sliced mid-sequence
+                const reason = esc((x.text || '').slice(0, 180));
+                return `<button class="rbtn valbtn ${isSel?'sel':''}" data-r="yes" data-val="${xv}" data-lvlq="${x.id}" title="${xv} pts — Level ${x.level} (${x.levelLabel}): ${reason}"${disabled?' disabled':''}>${xv}</button>`;
               }).join('')
             : isLevel
-            ? `<button class="rbtn ${isPicked?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="Level ${q.level} — ${q.levelLabel} · ${pts} pts: ${esc(q.text).slice(0,140)}"${disabled?' disabled':''}>${pts}</button>`
+            ? `<button class="rbtn ${isPicked?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="Level ${q.level} — ${q.levelLabel} · ${pts} pts: ${esc((q.text||'').slice(0,140))}"${disabled?' disabled':''}>${pts}</button>`
             : isEntry
               ? `<button class="rbtn ${a.value==='yes'?'sel':''}" data-r="yes" data-lvlq="${q.id}" title="Pass — requirement met"${disabled?' disabled':''}>✓</button>
                  <button class="rbtn ${a.value==='no'?'sel':''}" data-r="no" data-lvlq="${q.id}" title="Fail — requirement not met"${disabled?' disabled':''}>✕</button>`
