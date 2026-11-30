@@ -1,6 +1,22 @@
 # Fix the deployment: the live site is serving the OLD app
 
-## What is wrong (verified today)
+## v3.2.3 — "only the first question has buttons" is now fixed in-app
+
+If the site shows the right commit but an old assessment still renders
+buttons on only the first question: that assessment was **started under
+the old bank**. Its questionnaire was frozen into the inspection record
+at start, and drafts never refreshed — even after the bank itself
+self-healed (v3.2.1).
+
+v3.2.3 fixes this: on every load, any **draft** whose snapshot version
+differs from the current dataset is automatically re-frozen from the
+current bank, and recorded answers carry over by question id.
+Submitted/approved assessments are never altered (audit integrity).
+
+So after redeploying v3.2.3, simply open the old draft — it will show
+value buttons on **every** group.
+
+## What is wrong with the deployment (verified)
 
 Your live site **https://hotelinspection.vercel.app** is serving the
 **legacy v2.0 app** — the old criteria engine with 187 questions and **no
@@ -32,9 +48,11 @@ only.
 2. **Disconnect** the current Git repository (`addefakam/hotelinspection-`).
 3. **Connect** the correct one: **`addefakam/hotelinspection`**
    (no trailing hyphen), branch `main`.
-4. **Deployments → … (top-right menu) → Redeploy** (or just make any
-   empty commit and push: `git commit --allow-empty -m "redeploy" && git push`).
-5. Wait for the build to go green.
+4. **Deployments → … (top-right menu) → Redeploy** (or push an empty
+   commit: `git commit --allow-empty -m "redeploy" && git push`).
+5. If the build fails, open its **Build Logs** — the most likely error
+   is `@neondatabase/serverless` failing to install; if so, delete
+   `package-lock.json` from the repo, commit, and redeploy again.
 
 ## Post-deploy checklist — verify you are on v3
 
@@ -49,11 +67,12 @@ only.
    - Parking/Access/Signage: **20 16 12 10 8 0**
    - Safety and Security: **12 10 8 6 5 0**
    Clicking any value selects exactly that value for its group.
-4. `/api/health` returns `{"ok": true, ...}` (needs `DATABASE_URL` set in
-   Vercel → Settings → Environment Variables; if you only use the static
-   questionnaire flow, the app works without it, but reports/inspections
-   APIs will 503 like they do today).
-5. If your Neon DB was seeded before v3.2, re-run the seed so the DB bank
+4. Open an **old draft** assessment → it now shows buttons on every group
+   too (v3.2.3 auto-upgrades stale drafts; answers preserved).
+5. `/api/health` returns `{"ok": true, ...}` (needs `DATABASE_URL` set in
+   Vercel → Settings → Environment Variables; the static questionnaire
+   flow works without it, but reports/inspections APIs will 503).
+6. If your Neon DB was seeded before v3.2, re-run the seed so the DB bank
    matches (the front-end self-heals from `esa-data.js` regardless):
    `psql "$DATABASE_URL" -f db/seed.esa.sql`
 
@@ -61,6 +80,7 @@ only.
 
 The bank version is content-signed (`ES 3808-1:2014/<hash>`). Any browser
 holding a pre-fix bank in localStorage fails the version check on next
-load and the corrected bank replaces it automatically — no cache clearing,
-no user action. The topbar badge makes the active dataset version visible
-at all times so a stale deploy is instantly recognizable.
+load and the corrected bank replaces it automatically. Stale DRAFT
+assessments are re-frozen from the current bank on load with answers
+preserved. The topbar badge makes the active dataset version visible at
+all times so a stale deploy is instantly recognizable.
