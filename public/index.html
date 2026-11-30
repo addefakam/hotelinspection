@@ -76,6 +76,11 @@
   .topbar .page-title{font-family:var(--serif); font-size:18px; font-weight:600; color:var(--ink)}
   .topbar .page-sub{font-size:12.5px; color:var(--ink-mute)}
   .topbar-spacer{flex:1}
+  /* dataset version badge — proves which questionnaire bank a deployment
+     actually serves (content-signed, e.g. ES 3808-1:2014/3f5908738d44) */
+  .esa-badge{display:none; font-family:var(--mono); font-size:11px; color:var(--ink-mute);
+    border:1px solid var(--line); border-radius:99px; padding:3px 10px; white-space:nowrap}
+  .esa-badge.show{display:inline-block}
   .wrap{max-width:880px; margin:0 auto; padding:32px 28px 100px; width:100%; flex:1}
   .view{display:none; animation:fade .3s ease}
   .view.active{display:block}
@@ -686,6 +691,10 @@
       <div class="page-title" id="pageTitle">Dashboard</div>
       <div class="page-sub" id="pageSub">Hotel Inspection System</div>
     </div>
+    <!-- dataset badge: shows the CONTENT-SIGNED dataset version actually
+         loaded (see esa-data.js). If this badge is missing or shows v2.0,
+         you are looking at a stale deployment, not the ESA v3 engine. -->
+    <div class="esa-badge" id="esaBadge" title="Questionnaire dataset version — content-signed; changes with every rubric update"></div>
     <div class="topbar-spacer"></div>
   </header>
 
@@ -5338,6 +5347,15 @@ if (currentUser()){
     computed: ESA.computed,
     rebuild: function(){ const b = buildEsaBank(); localStorage.setItem(BANK_KEY, JSON.stringify(b)); this.bank = b; return b; }
   };
+
+  // Topbar badge: makes the ACTIVE dataset version visible at a glance.
+  // On a stale v2 deployment this script never runs, so the badge stays
+  // hidden — "no badge" itself is the tell that the deploy predates ESA v3.
+  const badge = document.getElementById('esaBadge');
+  if (badge){
+    badge.textContent = ESA_VERSION;
+    badge.classList.add('show');
+  }
 })();
 </script>
 </body>
