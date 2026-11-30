@@ -1,5 +1,13 @@
 # Fix the deployment: the live site is serving the OLD app
 
+## v3.2.5 — single 'mandatory' badge + documented-maximum cap
+
+Every row shows at most ONE 'mandatory' badge (no more 'mandatory
+mandatory'), level rows state the GROUP's documented maximum ('7 of
+max 15 pts' · chip '7 / 15 pts'), and no value can ever be selected,
+rendered, or scored above the group's documented maximum — a forged or
+legacy answer is clamped to the max at scoring time.
+
 ## v3.2.4 — full palette on EVERY question row
 
 Every level row of a group now renders the group's FULL value palette
