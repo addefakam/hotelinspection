@@ -3087,8 +3087,11 @@ function computeSurveyScore(questions, answers){
         if (a && a.value === 'yes' && g.picked === null){
           g.picked = q;
           // Form 1 ladders store the exact awarded value on the answer; other
-          // level rows award their own indicative score
-          g.awarded = (a.points !== undefined && a.points !== null) ? a.points : (q.maxScore || 0);
+          // level rows award their own indicative score. HARD CAP: an answer
+          // can never credit more than the group's documented maximum —
+          // a value above it (legacy or forged) is clamped to the max.
+          const raw = (a.points !== undefined && a.points !== null) ? a.points : (q.maxScore || 0);
+          g.awarded = Math.min(raw, g.max);
           achieved += g.awarded;
           g.questions.forEach(x => { if (x.id !== q.id) failed.push(x); });
         }
@@ -3375,6 +3378,9 @@ function renderEsaSurveyForm(insp, snap, disabled){
       const picked = grp ? grp.find(x => (insp.answers[x.id]||{}).value === 'yes') : null;
       const isPicked = isLevel && picked && picked.id === q.id;
       const mandBadge = (isEntry || q.mandatory || (q.requirements && isLevel)) ? ` <span class="badge badge-mand">mandatory</span>` : '';
+      // ONE badge per row — the second conditional badge that used to
+      // follow mandBadge produced "mandatory mandatory" on level rows.
+      const groupMax = isLevel && grp ? Math.max(...grp.map(x => (x.points||0))) : null;
       const cls = isEntry ? (a.value === 'yes' ? 'answered-yes' : 'answered-no') :
                   isLevel ? (isPicked ? 'answered-yes' : (picked ? 'lvl-dimmed' : '')) :
                   (a.value ? `answered-${a.value}` : '');
@@ -3388,7 +3394,7 @@ function renderEsaSurveyForm(insp, snap, disabled){
       const scoreChip = isEntry
         ? `<span class="pill ${a.value === 'yes' ? 'pill-ok' : 'pill-mand'}" style="white-space:nowrap">${a.value === 'yes' ? 'pass' : 'fail'}</span>`
         : isLevel
-          ? `<span class="pill ${isPicked ? 'pill-ok' : ''}" style="white-space:nowrap">${isPicked && pickedPts !== pts ? pickedPts + ' / ' + pts + ' pts' : pts + ' pts'}</span>`
+          ? `<span class="pill ${isPicked ? 'pill-ok' : ''}" style="white-space:nowrap">${pts} / ${groupMax} pts</span>`
           : `<span class="pill" style="white-space:nowrap">${pts !== undefined && pts !== null ? pts + ' pts' : ''}</span>`;
       // level 1..6 of a group -> the picked level shows its full description
       const descShown = isPicked ? `<div style="margin-top:4px; padding:8px 10px; background:var(--surface-2); border-left:2px solid var(--gold); border-radius:4px; font-size:11.5px; color:var(--ink)"><b>Selected: level ${q.level} — ${q.levelLabel} · ${pickedPts} pts.</b> ${esc(q.text)}</div>` : '';
@@ -3400,14 +3406,18 @@ function renderEsaSurveyForm(insp, snap, disabled){
       // selects that level for the whole group. Every button shows the
       // potential points and, on hover, the reason (that level's
       // performance description).
-      const palette = isLevel ? (grp || []).slice().sort((x,y) => (y.points||0) - (x.points||0)) : null;
+      // HARD CAP: a value above the group's documented maximum (its
+      // max_points) can never be offered, rendered, or recorded.
+      const palette = isLevel
+        ? (grp || []).filter(x => (x.points||0) <= groupMax).sort((x,y) => (y.points||0) - (x.points||0))
+        : null;
       const awarded = picked ? ((insp.answers[picked.id]||{}).points !== undefined && (insp.answers[picked.id]||{}).points !== null ? (insp.answers[picked.id]||{}).points : (picked.points||0)) : null;
       html += `<div class="crit-row ${cls}" data-qid="${q.id}" ${isLevel ? `data-esagroup="${esaGroupKey(q)}"` : ''}>
         <div class="crit-num">${isLevel ? (q.level || '') : nextNo()}</div>
         <div class="crit-text">
-          <span class="or" style="${isLevel ? 'font-size:12.5px' : ''}">${esc(q.text)}${mandBadge}${isLevel && q.requirements ? ` <span class="badge badge-mand">mandatory</span>` : ''}</span>
+          <span class="or" style="${isLevel ? 'font-size:12.5px' : ''}">${esc(q.text)}${mandBadge}</span>
           ${isLevel && q.requirements ? `<span class="en" style="font-style:normal; color:var(--ink-mute); font-size:12px">${esc(q.requirements)}</span>` : ''}
-          ${isLevel ? `<span class="en" style="font-style:normal; font-size:11px; color:var(--ink-dim)">${q.title} · level ${q.level} (${q.levelLabel}) · max ${pts} pts — one level per group; hover a value to see its reason</span>` : ''}
+          ${isLevel ? `<span class="en" style="font-style:normal; font-size:11px; color:var(--ink-dim)">${q.title} · level ${q.level} (${q.levelLabel}) · ${pts} of max ${groupMax} pts — one level per group; hover a value to see its reason</span>` : ''}
           ${descShown}
         </div>
         <div class="crit-actions">
@@ -3450,7 +3460,11 @@ function renderEsaSurveyForm(insp, snap, disabled){
           // row that earns its value. Clicking it selects that level for the
           // whole group at its exact rubric value; clicking the value that is
           // already selected clears the group (toggle).
+          // HARD CAP: refuse any value above the group's documented
+          // maximum, whatever the button claims.
           const grp = snap.questions.filter(x => x.kind === 'level' && esaGroupKey(x) === esaGroupKey(q));
+          const cap = Math.max(...grp.map(x => (x.max_points !== undefined && x.max_points !== null ? x.max_points : x.points) || 0));
+          if ((q.points||0) > cap){ toast(`Value ${q.points} exceeds the group maximum ${cap}`, 'bad'); return; }
           const cur = insp.answers[qid] || {};
           const reClick = cur.value === 'yes';
           grp.forEach(x => { delete insp.answers[x.id]; });
