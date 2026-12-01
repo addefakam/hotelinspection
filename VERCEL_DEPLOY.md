@@ -98,6 +98,33 @@ Expected output:
 If you see `✗ DATABASE_URL is not set`, the env var isn't exported in your
 current shell — re-export it and retry.
 
+### Step 3b — Install the cross-device sync table (required for multi-device data sharing)
+
+After seeding the criteria, install the `app_kv` key-value store that the
+front-end uses to sync hotels, inspections, and users across devices:
+
+```bash
+psql "$DATABASE_URL" -f db/schema.app_kv.sql
+```
+
+Expected output:
+
+```
+CREATE TABLE
+CREATE INDEX
+CREATE VIEW
+```
+
+This creates a single `app_kv(key text PK, value jsonb, updated_at timestamptz)`
+table. The front-end stores each localStorage collection (hotels, inspections,
+users, criteria override) as a JSON blob in this table. When any device opens
+the deployed URL, it pulls the latest data from this table and pushes its own
+changes back — so every device sees the same data.
+
+**Without this step**, the app will still work but each device will show its
+own local data (the sync badge in the sidebar will show "Local" instead of
+"Synced").
+
 ---
 
 ## Step 4 — Deploy on Vercel
